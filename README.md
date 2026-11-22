@@ -19,6 +19,22 @@ npm run serve     # solo servidor (sin rebuild)
 
 Sin `npm install`: el proyecto no tiene dependencias. Node 18 o superior.
 
+## Repositorio y despliegue
+
+**Repo público:** https://github.com/devopvila-hue/recomplex (rama `main`).
+**Sitio en vivo (GitHub Pages):** https://devopvila-hue.github.io/recomplex/
+
+Cada `push` a `main` dispara `.github/workflows/pages.yml`, que compila y publica
+automáticamente en GitHub Pages. El workflow es el que crea y actualiza el sitio: no hay
+que hacer nada más que subir cambios.
+
+Las rutas internas del sitio son **relativas**, así que el mismo build vale para la raíz
+del dominio (`recomplex.hu/`) y para una subcarpeta (`/recomplex/`). Eso permite publicar
+en GitHub Pages hoy y apuntar `recomplex.hu` al mismo repo mañana sin tocar nada.
+
+Si prefieres Vercel: build command `npm run build`, output directory `dist`, y el
+auto-deploy se conecta al push a `main` desde el panel.
+
 ## Publicar en recomplex.hu
 
 `dist/` contiene el sitio completo y estático. Súbelo tal cual a la raíz del dominio:
