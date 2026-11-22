@@ -1,0 +1,15 @@
+{
+  "name": "recomplex-landing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Landing estática de ReComplex Kft (recomplex.hu) — Departify",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && node server.mjs",
+    "serve": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

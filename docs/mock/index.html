@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<title>Direcciones de diseño — ReComplex landing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:'IBM Plex Sans',sans-serif}
+.v{display:none}
+body[data-v="a"] .va,body[data-v="b"] .vb,body[data-v="c"] .vc{display:block}
+.frame{width:1440px;height:900px;overflow:hidden}
+
+/* ===================== A · BLANCO EDITORIAL ===================== */
+.va{background:#fff;color:#0B1B2B}
+.va .top{display:flex;align-items:center;gap:40px;padding:20px 64px;border-bottom:1px solid #E4E9EF}
+.va .logo{height:34px}
+.va .word{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;letter-spacing:-.02em}
+.va .word i{font-style:normal;color:#F0761B}
+.va .word s{text-decoration:none;color:#8494A6;font-weight:500}
+.va nav{display:flex;gap:28px;margin-left:auto;font-size:14px;color:#5A6B7C}
+.va nav a{text-decoration:none;color:inherit}
+.va .cta{display:inline-block;background:#0B1B2B;color:#fff;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:13px 20px;border-radius:3px;text-decoration:none}
+.va .lang{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;color:#8494A6;display:flex;gap:10px}
+.va .lang b{color:#0B1B2B}
+.va .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;padding:78px 64px 70px;align-items:center}
+.va .eye{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#1F6B3A;display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.va .eye::before{content:'';width:30px;height:1px;background:currentColor}
+.va h1{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:78px;line-height:1.02;letter-spacing:-.04em;margin-bottom:26px}
+.va h1 u{text-decoration:none;color:#1F6B3A}
+.va .lead{font-size:19px;line-height:1.5;color:#5A6B7C;max-width:44ch}
+.va .acts{display:flex;align-items:center;gap:26px;margin-top:36px}
+.va .acts .cta{font-size:13px;padding:16px 26px}
+.va .acts .alt{font-size:16px;color:#0B1B2B;border-bottom:2px solid #9BD22B;padding-bottom:2px;text-decoration:none}
+.va .panel{border:1px solid #E4E9EF;border-radius:6px;background:#fff}
+.va .pbar{display:flex;justify-content:space-between;padding:13px 18px;border-bottom:1px solid #E4E9EF;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8494A6}
+.va .pbar em{font-style:normal;color:#1F6B3A;letter-spacing:.14em;text-transform:uppercase;font-size:10.5px}
+.va .row{display:flex;align-items:center;gap:14px;padding:15px 18px;border-bottom:1px solid #F0F3F6}
+.va .row:last-child{border-bottom:0}
+.va .tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#1F6B3A;border:1px solid #CFE6D8;border-radius:2px;padding:3px 6px}
+.va .txt{font-size:15px;color:#0B1B2B}
+.va .ok{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#F0761B;border:1px solid #F6C79C;border-radius:3px;padding:6px 12px}
+.va .pfoot{display:flex;justify-content:space-between;padding:13px 18px;border-top:1px solid #E4E9EF;background:#FBFCFD;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8494A6}
+.va .band{background:#F5F8FA;border-top:1px solid #E4E9EF;padding:56px 64px;display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.va .band h4{font-family:'Space Grotesk',sans-serif;font-size:34px;letter-spacing:-.03em;margin-bottom:8px}
+.va .band p{font-size:15px;color:#5A6B7C}
+
+/* ===================== B · HUESO CÁLIDO ===================== */
+.vb{background:#FAF7F2;color:#16191C}
+.vb .top{display:flex;align-items:center;gap:36px;padding:18px 64px;background:#fff;border-bottom:1px solid #EDE6DC}
+.vb .logo{height:34px}
+.vb .word{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px}
+.vb .word i{font-style:normal;color:#F0761B}
+.vb .word s{text-decoration:none;color:#8B8578;font-weight:500}
+.vb nav{display:flex;gap:26px;margin-left:auto;font-size:14px;color:#6B6558}
+.vb nav a{text-decoration:none;color:inherit}
+.vb .cta{display:inline-block;background:#F0761B;color:#231204;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:13px 22px;border-radius:8px;text-decoration:none;box-shadow:0 2px 0 #C25C0E}
+.vb .lang{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8B8578;display:flex;gap:10px}
+.vb .lang b{color:#16191C}
+.vb .hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:66px 64px 60px;align-items:center}
+.vb .pill{display:inline-flex;align-items:center;gap:9px;background:#F0E9DC;border-radius:100px;padding:6px 14px 6px 8px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6B6558;margin-bottom:24px}
+.vb .pill i{width:18px;height:18px;border-radius:50%;background:#F0761B;display:block}
+.vb h1{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:66px;line-height:1.04;letter-spacing:-.035em;margin-bottom:22px}
+.vb h1 u{text-decoration:none;color:#E0640A}
+.vb .lead{font-size:18px;line-height:1.55;color:#6B6558;max-width:46ch}
+.vb .acts{display:flex;align-items:center;gap:22px;margin-top:32px}
+.vb .acts .cta{font-size:13px;padding:16px 26px;border-radius:8px}
+.vb .acts .alt{font-size:15px;color:#16191C;text-decoration:none;border-bottom:1px solid #16191C;padding-bottom:2px}
+.vb .proof{display:flex;gap:28px;margin-top:34px;padding-top:26px;border-top:1px solid #EDE6DC;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8B8578}
+.vb .proof b{display:block;font-family:'Space Grotesk',sans-serif;font-size:22px;color:#16191C;margin-bottom:2px}
+.vb .panel{background:#fff;border-radius:14px;box-shadow:0 30px 60px -30px rgba(60,40,20,.35),0 2px 6px rgba(60,40,20,.06);padding:20px}
+.vb .pbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #F0EAE0;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8B8578}
+.vb .pbar em{font-style:normal;background:#EDF6E3;color:#3F7A22;border-radius:100px;padding:3px 10px;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.vb .row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #F5F1EA}
+.vb .row:last-of-type{border-bottom:0}
+.vb .tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#3F7A22;background:#EDF6E3;border-radius:100px;padding:3px 8px}
+.vb .txt{font-size:14.5px;color:#16191C}
+.vb .ok{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#E0640A;background:#FDF0E4;border-radius:6px;padding:6px 12px}
+.vb .pfoot{padding-top:14px;margin-top:2px;border-top:1px solid #F0EAE0;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8B8578;display:flex;justify-content:space-between}
+.vb .band{background:#fff;border-top:1px solid #EDE6DC;padding:52px 64px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.vb .band h4{font-family:'Space Grotesk',sans-serif;font-size:32px;margin-bottom:8px;letter-spacing:-.03em}
+.vb .band p{font-size:15px;color:#6B6558}
+
+/* ===================== C · OSCURO OVERHAUL ===================== */
+.vc{background:#071A14;color:#EAF3EE}
+.vc .top{display:flex;align-items:center;gap:40px;padding:22px 64px;border-bottom:1px solid rgba(255,255,255,.1)}
+.vc .logo{height:32px}
+.vc .word{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px}
+.vc .word i{font-style:normal;color:#D8FF62}
+.vc nav{display:flex;gap:28px;margin-left:auto;font-size:14px;color:#9FB5AC}
+.vc nav a{text-decoration:none;color:inherit}
+.vc .cta{display:inline-block;background:#D8FF62;color:#071A14;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.07em;text-transform:uppercase;padding:13px 22px;border-radius:3px;text-decoration:none}
+.vc .lang{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#7E948B;display:flex;gap:10px}
+.vc .lang b{color:#D8FF62}
+.vc .hero{padding:84px 64px 60px;text-align:center;background:radial-gradient(90% 120% at 50% 0%,rgba(216,255,98,.11),transparent 60%)}
+.vc .eye{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#D8FF62;margin-bottom:30px}
+.vc h1{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:92px;line-height:1;letter-spacing:-.045em;max-width:16ch;margin:0 auto 28px}
+.vc .lead{font-size:19px;line-height:1.55;color:#9FB5AC;max-width:58ch;margin:0 auto}
+.vc .acts{display:flex;justify-content:center;gap:20px;margin-top:34px}
+.vc .acts .cta{font-size:13px;padding:16px 28px}
+.vc .acts .alt{font-size:15px;color:#EAF3EE;border-bottom:1px solid rgba(216,255,98,.5);padding-bottom:2px;text-decoration:none;align-self:center}
+.vc .strip{margin:14px 64px 0;border:1px solid rgba(255,255,255,.12);border-radius:10px;display:grid;grid-template-columns:240px repeat(4,1fr);overflow:hidden;background:rgba(255,255,255,.02)}
+.vc .strip .lbl{padding:20px;border-right:1px solid rgba(255,255,255,.1);font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9FB5AC}
+.vc .strip .lbl b{display:block;color:#D8FF62;font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.vc .strip .cell{padding:20px;border-right:1px solid rgba(255,255,255,.1)}
+.vc .strip .cell:last-child{border-right:0}
+.vc .strip .cell em{font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#D8FF62}
+.vc .strip .cell p{font-size:13.5px;color:#C6D6CE;margin-top:6px;line-height:1.4}
+.vc .band{padding:52px 64px;display:grid;grid-template-columns:repeat(3,1fr);gap:44px;border-top:1px solid rgba(255,255,255,.08);margin-top:52px}
+.vc .band h4{font-family:'Space Grotesk',sans-serif;font-size:30px;margin-bottom:8px;letter-spacing:-.03em}
+.vc .band p{font-size:15px;color:#9FB5AC}
+</style>
+</head>
+<body data-v="a">
+<script>document.body.dataset.v = new URLSearchParams(location.search).get('v') || 'a';</script>
+
+<!-- ============ A ============ -->
+<div class="frame v va">
+  <div class="top">
+    <img class="logo" src="/assets/img/rcx-mark-color.png" alt="">
+    <span class="word"><i>Re</i>Complex<s> Kft</s></span>
+    <nav><a href="#">Por qué ahora</a><a href="#">El producto</a><a href="#">El estudio</a><a href="#">Inversores</a></nav>
+    <span class="lang"><b>EN</b> HU RO ES</span>
+    <a class="cta" href="#">Reservar demo</a>
+  </div>
+  <div class="hero">
+    <div>
+      <p class="eye">Software studio · Dunaszeg, Hungría</p>
+      <h1>Tu empresa.<br><u>Más equipo.</u></h1>
+      <p class="lead">ReComplex crea Departify: el sistema operativo de las empresas pequeñas. Diez departamentos de IA que hacen el trabajo mientras el dueño aprueba lo que importa.</p>
+      <div class="acts"><a class="cta" href="#">Reservar demo →</a><a class="alt" href="#">Abrir departify.app</a></div>
+    </div>
+    <div class="panel">
+      <div class="pbar"><span>app.departify.app / aprobaciones</span><em>● En vivo</em></div>
+      <div class="row"><span class="tag">Email</span><span class="txt">Respuesta a Martech Ltd — borrador listo</span><span class="ok">OK</span></div>
+      <div class="row"><span class="tag">Redes</span><span class="txt">Publicación en Instagram · semana 12</span><span class="ok">OK</span></div>
+      <div class="row"><span class="tag">CRM</span><span class="txt">Cliente nuevo — Nagybáza Kft</span><span class="ok">OK</span></div>
+      <div class="row"><span class="tag">Facturación</span><span class="txt">Factura 2026-0142 · 1.480 €</span><span class="ok">OK</span></div>
+      <div class="pfoot"><span>4 esperando tu OK</span><span>Nada sale sin tu OK</span></div>
+    </div>
+  </div>
+  <div class="band">
+    <div><h4>9</h4><p>herramientas desconectadas</p></div>
+    <div><h4>283 €</h4><p>al mes en software, antes de trabajar</p></div>
+    <div><h4>0</h4><p>personas en las que delegar</p></div>
+  </div>
+</div>
+
+<!-- ============ B ============ -->
+<div class="frame v vb">
+  <div class="top">
+    <img class="logo" src="/assets/img/rcx-mark-color.png" alt="">
+    <span class="word"><i>Re</i>Complex<s> Kft</s></span>
+    <nav><a href="#">Por qué ahora</a><a href="#">El producto</a><a href="#">El estudio</a><a href="#">Inversores</a></nav>
+    <span class="lang"><b>EN</b> HU RO ES</span>
+    <a class="cta" href="#">Reservar demo</a>
+  </div>
+  <div class="hero">
+    <div>
+      <span class="pill"><i></i>Producto construido · beta abierta</span>
+      <h1>Tu empresa.<br><u>Más equipo.</u></h1>
+      <p class="lead">Diez departamentos de IA que hacen el trabajo de tu empresa mientras tú decides qué sale. Construido por ReComplex en Hungría.</p>
+      <div class="acts"><a class="cta" href="#">Reservar demo →</a><a class="alt" href="#">Ver departify.app</a></div>
+      <div class="proof"><span><b>10</b>departamentos</span><span><b>21</b>integraciones</span><span><b>1 año</b>de desarrollo</span></div>
+    </div>
+    <div class="panel">
+      <div class="pbar"><span>app.departify.app / aprobaciones</span><em>En vivo</em></div>
+      <div class="row"><span class="tag">Email</span><span class="txt">Respuesta a Martech Ltd</span><span class="ok">OK</span></div>
+      <div class="row"><span class="tag">Redes</span><span class="txt">Publicación · semana 12</span><span class="ok">OK</span></div>
+      <div class="row"><span class="tag">CRM</span><span class="txt">Cliente nuevo — Nagybáza</span><span class="ok">OK</span></div>
+      <div class="row"><span class="tag">Facturación</span><span class="txt">Factura 2026-0142 · 1.480 €</span><span class="ok">OK</span></div>
+      <div class="pfoot"><span>4 esperando tu OK</span><span>Nada sale sin tu OK</span></div>
+    </div>
+  </div>
+  <div class="band">
+    <div><h4>9</h4><p>herramientas desconectadas</p></div>
+    <div><h4>283 €</h4><p>al mes en software, antes de trabajar</p></div>
+    <div><h4>0</h4><p>personas en las que delegar</p></div>
+  </div>
+</div>
+
+<!-- ============ C ============ -->
+<div class="frame v vc">
+  <div class="top">
+    <img class="logo" src="/assets/img/rcx-mark-mono-white.png" alt="">
+    <span class="word"><i>Re</i>Complex<s> Kft</s></span>
+    <nav><a href="#">Por qué ahora</a><a href="#">El producto</a><a href="#">El estudio</a><a href="#">Inversores</a></nav>
+    <span class="lang"><b>EN</b> HU RO ES</span>
+    <a class="cta" href="#">Reservar demo</a>
+  </div>
+  <div class="hero">
+    <p class="eye">Software studio · Dunaszeg, Hungría</p>
+    <h1>Tu empresa. Más equipo.</h1>
+    <p class="lead">Departify es el sistema operativo de las empresas pequeñas: diez departamentos de IA que hacen el trabajo mientras el dueño aprueba lo que importa.</p>
+    <div class="acts"><a class="cta" href="#">Reservar demo →</a><a class="alt" href="#">Abrir departify.app</a></div>
+  </div>
+  <div class="strip">
+    <div class="lbl"><b>Aprobaciones</b>app.departify.app</div>
+    <div class="cell"><em>Email</em><p>Respuesta a Martech Ltd</p></div>
+    <div class="cell"><em>Redes</em><p>Publicación · semana 12</p></div>
+    <div class="cell"><em>CRM</em><p>Cliente nuevo</p></div>
+    <div class="cell"><em>Facturación</em><p>Factura · 1.480 €</p></div>
+  </div>
+  <div class="band">
+    <div><h4>9</h4><p>herramientas desconectadas</p></div>
+    <div><h4>283 €</h4><p>al mes en software, antes de trabajar</p></div>
+    <div><h4>0</h4><p>personas en las que delegar</p></div>
+  </div>
+</div>
+</body></html>
