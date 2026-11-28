@@ -84,8 +84,8 @@ export function footer(site, base = '') {
     </div>
   </div>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 pt-4 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-zinc-600 font-mono">
-    <span>Verzió: v${esc(site.buildInfo?.version || '1.0.0')}</span>
-    <span>Branch: ${esc(site.buildInfo?.branch || 'preview')} · Commit: ${esc(site.buildInfo?.commit || 'dev')}</span>
+    <span>&copy; 2026 ReComplex Kft. | Engineered by OMTG</span>
+    <span>VERSION: v${esc(site.buildInfo?.version || '1.0.0')} | BRANCH: ${esc(site.buildInfo?.branch || 'preview')} | COMMIT: ${esc(site.buildInfo?.commit || 'dev')}</span>
   </div>
 </footer>
 <script>
