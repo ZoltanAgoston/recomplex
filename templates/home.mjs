@@ -32,14 +32,6 @@ export function renderHome(site, { base = '', path = '/' }) {
     </a>`;
   }).join('');
 
-  const heroChips = site.serviceBar.map(s => {
-    const col = colorMap[s.color] || colorMap.sky;
-    return `<div class="bg-white/10 border border-white/20 rounded-xl px-3 py-2.5 flex items-center gap-2.5">
-      <span class="w-7 h-7 rounded-lg bg-white/15 flex items-center justify-center text-white text-xs"><i class="fa-solid ${s.icon}"></i></span>
-      <span class="leading-tight"><span class="block text-[11px] font-bold text-white">${esc(s.name)}</span><span class="block text-[9px] text-white/60">${esc(s.sub)}</span></span>
-    </div>`;
-  }).join('');
-
   const features = h.features.map(f => {
     const col = colorMap[f.color] || colorMap.sky;
     return `<div class="flex items-center gap-3 px-4 py-3"><div class="w-10 h-10 rounded-xl ${col.bg} flex items-center justify-center ${col.icon}"><i class="fa-solid ${f.icon}"></i></div><span class="text-sm font-semibold text-slate-700">${esc(f.title)}</span></div>`;
@@ -73,23 +65,9 @@ ${header(site, path, base)}
         </div>
       </div>
       <div class="relative">
-        <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-blue-600 via-violet-600 to-teal-500 p-5 sm:p-7 soft-shadow">
-          <div class="absolute -top-20 -right-16 w-60 h-60 rounded-full bg-white/10"></div>
-          <div class="absolute -bottom-24 -left-16 w-56 h-56 rounded-full bg-black/10"></div>
-          <div class="relative z-10">
-            <div class="flex items-center justify-between gap-3 mb-5">
-              <div>
-                <p class="text-[10px] font-bold tracking-[0.2em] text-white/60">EGY ÖKOSZISZTÉMA</p>
-                <p class="text-white font-black text-xl leading-tight">Hat irány. Egy rendszer.</p>
-              </div>
-              <span class="shrink-0 bg-white/15 border border-white/25 text-white text-[10px] font-bold px-3 py-1.5 rounded-full">6 DIVÍZIÓ</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">${heroChips}</div>
-            <div class="mt-5 flex items-center justify-between text-[10px] text-white/60 font-medium">
-              <span><i class="fa-solid fa-location-dot mr-1"></i>ReComplex Kft. · Dunaszeg</span>
-              <span>Engineered by OMTG</span>
-            </div>
-          </div>
+        <div class="relative rounded-[2rem] overflow-hidden soft-shadow border border-slate-200/80 bg-white">
+          <img src="${attr(base + 'assets/img/home-hero.jpg')}" alt="ReComplex 3D karakter és színes szolgáltatási ökoszisztéma" class="w-full h-[430px] lg:h-[500px] object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"></div>
         </div>
         <div class="absolute -bottom-5 -left-2 sm:-left-5 bg-white rounded-2xl soft-shadow border border-slate-100 px-4 py-3 flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-500 flex items-center justify-center"><i class="fa-solid fa-shield-heart"></i></div>

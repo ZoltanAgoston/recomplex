@@ -56,9 +56,13 @@ export function renderDivision(site, page, { base = '', path = '/' }) {
     </div>
   </section>` : '';
 
+  const statusText = page.status || 'Kialakítás alatt';
+  const statusCls = page.statusTone === 'live' ? 'text-emerald-600 bg-emerald-50 border border-emerald-200' : 'text-amber-600 bg-amber-50 border border-amber-200';
+  const statusDot = page.statusTone === 'live' ? 'bg-emerald-500' : 'bg-amber-500 animate-pulse';
+  const statusLabel = page.statusTone === 'live' ? statusText : `${statusText} · Hamarosan nyitunk`;
   const status = isDep
     ? `<div class="mt-5 inline-flex items-center gap-2 text-xs font-bold text-violet-600 bg-violet-50 border border-violet-200 px-3 py-1.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span> Önálló digitális ágazat · Powered by ReComplex</div>`
-    : `<div class="mt-5 inline-flex items-center gap-2 text-xs font-bold text-amber-600 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Kialakítás alatt · Hamarosan nyitunk</div>`;
+    : `<div class="mt-5 inline-flex items-center gap-2 text-xs font-bold ${statusCls} px-3 py-1.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full ${statusDot}"></span> ${esc(statusLabel)}</div>`;
 
   const heroMedia = isDep ? `
         <div class="relative overflow-hidden rounded-3xl soft-shadow border border-white/60 bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-600 p-9 sm:p-12 text-white">
