@@ -66,7 +66,7 @@ ${header(site, path, base)}
   </div>
 </section>
 
-<section id="reszlegek" class="py-24 bg-zinc-900/50 border-t border-zinc-800">
+<section id="szolgaltatasok" class="py-24 bg-zinc-900/50 border-t border-zinc-800">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center max-w-3xl mx-auto mb-16">
       <h2 class="text-xs font-semibold text-orange-500 uppercase tracking-widest mb-3">ReComplex Portfólió</h2>
@@ -142,5 +142,5 @@ ${footer(site, base)}
 }
 
 function iconFor(slug) {
-  return { reactive: 'fa-dumbbell', removepain: 'fa-hand-holding-medical', resauna: 'fa-hot-tub-person', refuel: 'fa-bowl-food', departify: 'fa-rocket' }[slug] || 'fa-circle';
+  return { reactive: 'fa-dumbbell', removepain: 'fa-hand-holding-medical', resauna: 'fa-hot-tub-person', refuel: 'fa-bowl-food', renter: 'fa-key', departify: 'fa-rocket' }[slug] || 'fa-circle';
 }
