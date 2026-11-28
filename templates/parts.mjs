@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { esc, attr } from '../lib/html.mjs';
 
 export function head(site, { title, description, path, base = '' }) {
@@ -43,6 +45,11 @@ export function header(site, activePath = '/', base = '') {
 </header>`;
 }
 
+const version = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
+const git = (...args) => { try { return execFileSync('git', args, {cwd: new URL('../', import.meta.url), encoding: 'utf8', stdio: ['ignore','pipe','ignore']}).trim(); } catch { return ''; } };
+const branch = process.env.VERCEL_GIT_COMMIT_REF || process.env.GITHUB_HEAD_REF || process.env.GITHUB_REF_NAME || git('branch','--show-current') || 'unknown';
+const commit = process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA || git('rev-parse','HEAD') || 'unknown';
+
 export function footer(site, base = '') {
   return `<footer class="site-footer">
   <div class="footer-glass">
@@ -57,6 +64,7 @@ export function footer(site, base = '') {
     </div>
   </div>
   <div class="footer-bottom"><span>© 2026 ReComplex Kft</span><span>${esc(site.legalLine)}</span></div>
+  <div class="build-info" style="text-align:center;padding:12px 16px;font:12px/1.6 ui-monospace,monospace;opacity:.72;overflow-wrap:anywhere;">Version: v${esc(version)} &middot; Branch: ${esc(branch)} &middot; Commit: <span title="${attr(commit)}">${esc(commit.slice(0,7))}</span></div>
 </footer>
 <script>
 const t=document.querySelector('.nav-toggle'),n=document.querySelector('.main-nav');
