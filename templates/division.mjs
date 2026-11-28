@@ -1,67 +1,145 @@
 import { esc, attr } from '../lib/html.mjs';
-import { head, header, footer } from './parts.mjs';
+import { head, header, footer, colorMap } from './parts.mjs';
 
 export function renderDivision(site, page, { base = '', path = '/' }) {
+  const col = colorMap[page.color] || colorMap.sky;
   const isDep = !!page.separate;
-  const accent = isDep ? 'emerald' : 'orange';
-  const accentText = isDep ? 'text-emerald-400' : 'text-orange-400';
-  const accentBg = isDep ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-orange-500/10 border-orange-500/20';
-  const accentBtn = isDep ? 'bg-emerald-600 hover:bg-emerald-500 shadow-emerald-600/30' : 'bg-orange-600 hover:bg-orange-500 shadow-orange-600/30';
-  const glow = isDep ? 'bg-emerald-500/10' : 'bg-orange-600/10';
+  const mailto = `mailto:${site.email}?subject=${encodeURIComponent(page.logo + ' – érdeklődés')}`;
 
-  const highlights = page.highlights.map(x => `
-    <div class="glass-panel rounded-2xl p-6 border border-zinc-800 hover:border-${accent}-500/40 transition-all">
-      <div class="w-12 h-12 rounded-xl ${accentBg} border flex items-center justify-center ${accentText} text-xl mb-4"><i class="fa-solid fa-check"></i></div>
-      <h3 class="text-lg font-bold text-white mb-2">${esc(x.title)}</h3>
-      <p class="text-zinc-400 text-sm leading-relaxed">${esc(x.text)}</p>
-    </div>`).join('');
+  const ctas = (page.ctas || []).map((b, i) => {
+    const primary = b.primary;
+    const href = primary
+      ? (page.external?.href || mailto)
+      : (page.specialties ? '#szakertuletek' : (page.external?.href || '#szolgaltatasok'));
+    const ext = /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '';
+    const cls = primary
+      ? `bg-gradient-to-r ${col.grad} text-white shadow-lg`
+      : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50';
+    return `<a href="${attr(href)}"${ext} class="${cls} font-semibold px-6 py-3.5 rounded-xl transition-all flex items-center gap-2"><i class="fa-solid ${b.icon}"></i> ${esc(b.label)}</a>`;
+  }).join('');
 
-  const details = page.details.map(d => `<div class="flex items-start gap-3 text-zinc-300"><i class="fa-solid fa-circle-check ${accentText} mt-1"></i><span>${esc(d)}</span></div>`).join('');
-  const extBtn = page.external ? `<a href="${attr(page.external.href)}" target="_blank" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-semibold px-7 py-3.5 rounded-xl transition-all flex items-center gap-2"><i class="fa-solid fa-arrow-up-right-from-square"></i> ${esc(page.external.label)}</a>` : '';
-  const ctaTarget = page.cta.external ? ' target="_blank"' : '';
+  const stats = (page.stats || []).map(s => `<div class="bg-white/80 rounded-2xl border border-slate-200/70 p-4 text-center"><div class="text-lg font-black ${col.text}">${esc(s.value)}</div><div class="text-[11px] text-slate-500 font-medium">${esc(s.label)}</div></div>`).join('');
 
-  return `${head(site, { title: page.title, description: page.lead, path, base })}
-<body class="bg-[#0a0a0a] text-zinc-100 antialiased selection:bg-orange-500 selection:text-white">
-${header(site, path, base)}
+  const features = (page.features || []).map(f => `<div class="bg-white rounded-2xl border border-slate-200/80 p-6 soft-shadow card-hover"><div class="w-12 h-12 rounded-xl ${col.bg} flex items-center justify-center ${col.icon} text-xl mb-4"><i class="fa-solid ${f.icon}"></i></div><h3 class="font-extrabold text-slate-900 mb-2">${esc(f.title)}</h3><p class="text-slate-500 text-sm leading-relaxed">${esc(f.text)}</p></div>`).join('');
 
-<section class="relative pt-20 pb-16 md:pt-28 md:pb-20 overflow-hidden">
-  <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] ${glow} rounded-full blur-[120px] pointer-events-none"></div>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-      <div>
-        <div class="inline-flex items-center gap-2 ${accentBg} border px-4 py-1.5 rounded-full text-xs font-bold ${accentText} mb-6"><i class="fa-solid fa-layer-group"></i> ${esc(page.eyebrow)}</div>
-        <div class="mb-4"><span class="bg-zinc-900 border border-zinc-700 text-zinc-300 text-xs font-semibold px-3 py-1 rounded-full">${esc(page.status)}</span></div>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-4">${esc(page.title)}</h1>
-        <p class="text-xl ${accentText} font-medium mb-5">${esc(page.subtitle)}</p>
-        <p class="text-zinc-400 text-lg leading-relaxed mb-8">${esc(page.lead)}</p>
-        <div class="flex flex-wrap gap-4">
-          <a href="${attr(page.cta.href)}"${ctaTarget} class="${accentBtn} text-white font-semibold px-7 py-3.5 rounded-xl shadow-lg transition-all flex items-center gap-2">${esc(page.cta.label)}</a>
-          ${extBtn}
+  const specialties = (page.specialties || []).map(s => `<div class="bg-white rounded-2xl border border-slate-200/80 p-6 soft-shadow flex gap-4 items-start"><div class="w-12 h-12 rounded-xl ${col.bg} flex items-center justify-center ${col.icon} text-xl shrink-0"><i class="fa-solid ${s.icon}"></i></div><div><h3 class="font-extrabold text-slate-900 mb-1">${esc(s.title)}</h3><p class="text-slate-500 text-sm">${esc(s.text)}</p></div></div>`).join('');
+
+  const featureCols = (page.features || []).length % 4 === 0 ? 'lg:grid-cols-4' : 'lg:grid-cols-3';
+  const isCover = page.fit === 'cover';
+  const isPhoto = page.fit === 'photo';
+  const statsCols = (page.stats || []).length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-4';
+
+  const doctor = page.doctor ? `
+  <section id="foglalas" class="py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-white rounded-3xl border border-slate-200/80 p-6 soft-shadow flex flex-col items-center text-center">
+          <div class="w-24 h-24 rounded-full bg-gradient-to-br ${col.grad} flex items-center justify-center text-white text-3xl font-black mb-4">${esc(page.doctor.name.split(' ').map(w=>w[0]).join(''))}</div>
+          <h3 class="font-extrabold text-slate-900 text-lg">${esc(page.doctor.name)}</h3>
+          <p class="text-slate-500 text-sm mb-4">${esc(page.doctor.role)}</p>
+          <div class="space-y-2 text-sm text-slate-600 w-full text-left">
+            <p><i class="fa-solid fa-phone ${col.icon} mr-2"></i>${esc(page.doctor.phone)}</p>
+            <p><i class="fa-solid fa-envelope ${col.icon} mr-2"></i>${esc(page.doctor.email)}</p>
+            <p><i class="fa-solid fa-location-dot ${col.icon} mr-2"></i>${esc(page.doctor.address)}</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-200/80 p-6 soft-shadow">
+          <h3 class="font-extrabold text-slate-900 mb-4"><i class="fa-solid fa-clock ${col.icon} mr-2"></i>Rendelési idő</h3>
+          <div class="space-y-2 text-sm">${page.doctor.hours.map(h => `<div class="flex justify-between border-b border-slate-100 pb-1.5"><span class="text-slate-600">${esc(h.d)}</span><span class="font-semibold ${h.h === 'zárva' ? 'text-slate-400' : 'text-slate-800'}">${esc(h.h)}</span></div>`).join('')}</div>
+        </div>
+        <div class="rounded-3xl bg-gradient-to-br ${col.grad} p-6 text-white soft-shadow flex flex-col justify-center">
+          <h3 class="text-2xl font-black mb-2">Foglalj időpontot online!</h3>
+          <p class="text-white/80 text-sm mb-5">Gyors, egyszerű és biztonságos.</p>
+          <a href="https://removepain.hu" target="_blank" rel="noopener" class="bg-white text-slate-900 font-semibold px-5 py-3 rounded-xl inline-flex items-center gap-2 self-start"><i class="fa-solid fa-calendar-check"></i> Időpontfoglalás</a>
         </div>
       </div>
-      <div class="glass-panel rounded-3xl p-3 border border-zinc-800 ${isDep ? 'glow-green' : 'glow-orange'}">
-        <img src="${attr(base + page.image)}" alt="${attr(page.title)}" class="w-full h-[360px] sm:h-[440px] object-cover rounded-2xl">
+    </div>
+  </section>` : '';
+
+  const status = isDep
+    ? `<div class="mt-5 inline-flex items-center gap-2 text-xs font-bold text-violet-600 bg-violet-50 border border-violet-200 px-3 py-1.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span> Önálló digitális ágazat · Powered by ReComplex</div>`
+    : `<div class="mt-5 inline-flex items-center gap-2 text-xs font-bold text-amber-600 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Kialakítás alatt · Hamarosan nyitunk</div>`;
+
+  const heroMedia = isDep ? `
+        <div class="relative overflow-hidden rounded-3xl soft-shadow border border-white/60 bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-600 p-9 sm:p-12 text-white">
+          <div class="absolute -top-20 -right-16 w-64 h-64 rounded-full bg-white/10"></div>
+          <div class="absolute -bottom-24 -left-16 w-56 h-56 rounded-full bg-black/10"></div>
+          <div class="relative z-10">
+            <div class="w-16 h-16 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl mb-7"><i class="fa-solid fa-layer-group"></i></div>
+            <p class="text-3xl sm:text-4xl font-black tracking-tight leading-none">DEPARTIFY</p>
+            <p class="text-[10px] font-bold tracking-[0.25em] text-white/70 mt-2">BUSINESS OPERATING SYSTEM</p>
+            <div class="mt-10 flex items-center gap-2 text-[10px] font-semibold text-white/75">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span> Powered by ReComplex
+            </div>
+          </div>
+        </div>` : `
+        <div class="rounded-3xl overflow-hidden soft-shadow border border-white/60 ${isCover ? 'bg-white/40' : isPhoto ? 'bg-white' : `bg-gradient-to-br ${col.soft} to-white`}">
+          <img src="${attr(base + page.image)}" alt="${attr(page.title)}" class="w-full ${isCover ? 'h-[320px] lg:h-[400px] object-cover' : isPhoto ? 'h-[320px] lg:h-[400px] object-contain' : 'h-[320px] lg:h-[400px] object-contain mix-blend-multiply'}">
+        </div>`;
+
+  const ecoText = isDep
+    ? { title: 'A Departify önálló digitális ágazat', text: 'Teljesen külön márkaként működik, a technológiai hátteret a ReComplex biztosítja.' }
+    : { title: `A ${page.logo} a ReComplex ökoszisztéma része`, text: 'Fedezd fel a többi szolgáltatásunkat is.' };
+
+  return `${head(site, { title: page.title, description: page.lead, path, base })}
+<body class="bg-slate-50 text-slate-900 antialiased">
+${header(site, path, base)}
+
+<section class="hero-mesh relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 lg:pt-14 lg:pb-16">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 ${col.bg} border ${col.border} px-4 py-1.5 rounded-full text-xs font-bold ${col.text} mb-5"><i class="fa-solid fa-layer-group"></i> ${esc(page.eyebrow)}</div>
+        <div class="mb-4">
+          <span class="block text-2xl font-black tracking-tight ${col.text}">${esc(page.logo)}</span>
+          <span class="block text-[10px] font-bold tracking-[0.2em] text-slate-400">${esc(page.logoSub)}</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.08] text-slate-900 mb-4">${esc(page.title)}</h1>
+        <p class="text-slate-600 text-lg leading-relaxed mb-7 max-w-xl">${esc(page.lead)}</p>
+        <div class="flex flex-wrap gap-3">${ctas}</div>
+        ${status}
+      </div>
+      <div class="relative">
+        ${heroMedia}
       </div>
     </div>
+    ${stats ? `<div class="grid grid-cols-2 ${statsCols} gap-3 mt-10">${stats}</div>` : ''}
   </div>
 </section>
 
-<section class="py-20 bg-zinc-900/40 border-t border-zinc-800">
+${features ? `<section id="szolgaltatasok" class="py-14">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-3xl mx-auto mb-12">
-      <h2 class="text-xs font-semibold ${accentText} uppercase tracking-widest mb-3">A részleg fő területei</h2>
-      <h3 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">${esc(page.title)} – amit kínál</h3>
-      <p class="text-zinc-400">A részleg jelenleg kialakítás alatt áll, az alábbi irányok mentén épül.</p>
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <p class="text-[11px] font-extrabold tracking-[0.2em] text-slate-500 mb-2">AMIT KÍNÁL</p>
+      <h2 class="text-3xl font-black tracking-tight text-slate-900">Fő területek</h2>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">${highlights}</div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 ${featureCols} gap-5">${features}</div>
   </div>
-</section>
+</section>` : ''}
 
-<section class="py-20 border-t border-zinc-800">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="glass-panel rounded-2xl p-8 sm:p-10 border border-zinc-800">
-      <h2 class="text-2xl font-bold text-white mb-6">Fókuszpontok</h2>
-      <div class="space-y-4 text-sm sm:text-base">${details}</div>
+${specialties ? `<section id="szakertuletek" class="py-14 bg-white border-y border-slate-200/70">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+      <h2 class="text-3xl font-black tracking-tight text-slate-900">Fő szakterületeink</h2>
+      <a href="${attr(page.external?.href || 'https://removepain.hu')}" target="_blank" rel="noopener" class="text-sm font-semibold ${col.text} flex items-center gap-2">Összes szolgáltatás <i class="fa-solid fa-arrow-right text-xs"></i></a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">${specialties}</div>
+  </div>
+</section>` : ''}
+
+${doctor}
+
+<section class="py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white rounded-3xl border border-slate-200/80 p-6 soft-shadow flex flex-col sm:flex-row items-center justify-between gap-5">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl ${col.bg} flex items-center justify-center ${col.icon} text-xl"><i class="fa-solid ${isDep ? 'fa-bolt' : 'fa-link'}"></i></div>
+        <div>
+          <p class="font-bold text-slate-900">${esc(ecoText.title)}</p>
+          <p class="text-slate-500 text-sm">${esc(ecoText.text)}</p>
+        </div>
+      </div>
+      <a href="${attr(base)}" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-6 py-3 rounded-xl transition-all text-sm">Vissza a főoldalra</a>
     </div>
   </div>
 </section>

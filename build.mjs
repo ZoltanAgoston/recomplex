@@ -10,10 +10,11 @@ import { renderDivision } from './templates/division.mjs';
 import { renderLegal } from './templates/legal.mjs';
 
 const git = (cmd) => { try { return execSync(cmd, {encoding:'utf8'}).trim(); } catch { return 'unknown'; } };
+const env = process.env;
 site.buildInfo = {
   version: JSON.parse(fs.readFileSync(new URL('./package.json', import.meta.url))).version,
-  branch: git('git rev-parse --abbrev-ref HEAD'),
-  commit: git('git rev-parse --short HEAD'),
+  branch: env.VERCEL_GIT_COMMIT_REF || git('git rev-parse --abbrev-ref HEAD'),
+  commit: env.VERCEL_GIT_COMMIT_SHA ? env.VERCEL_GIT_COMMIT_SHA.slice(0, 7) : git('git rev-parse --short HEAD'),
 };
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));

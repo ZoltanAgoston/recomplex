@@ -1,11 +1,21 @@
 import { esc, attr } from '../lib/html.mjs';
 
+const colorMap = {
+  orange: { grad:'from-orange-500 to-amber-500', text:'text-orange-600', bg:'bg-orange-50', border:'border-orange-200', soft:'bg-orange-100', icon:'text-orange-500' },
+  teal: { grad:'from-teal-500 to-emerald-500', text:'text-teal-600', bg:'bg-teal-50', border:'border-teal-200', soft:'bg-teal-100', icon:'text-teal-500' },
+  amber: { grad:'from-amber-500 to-orange-500', text:'text-amber-600', bg:'bg-amber-50', border:'border-amber-200', soft:'bg-amber-100', icon:'text-amber-500' },
+  lime: { grad:'from-lime-500 to-green-500', text:'text-lime-600', bg:'bg-lime-50', border:'border-lime-200', soft:'bg-lime-100', icon:'text-lime-500' },
+  sky: { grad:'from-sky-500 to-blue-500', text:'text-sky-600', bg:'bg-sky-50', border:'border-sky-200', soft:'bg-sky-100', icon:'text-sky-500' },
+  violet: { grad:'from-violet-500 to-purple-500', text:'text-violet-600', bg:'bg-violet-50', border:'border-violet-200', soft:'bg-violet-100', icon:'text-violet-500' },
+  indigo: { grad:'from-indigo-500 to-violet-500', text:'text-indigo-600', bg:'bg-indigo-50', border:'border-indigo-200', soft:'bg-indigo-100', icon:'text-indigo-500' },
+};
+
 export function head(site, { title, description, path, base = '' }) {
   const fullTitle = title ? `${title} | ReComplex Kft.` : site.seo.title;
   const desc = description || site.seo.description;
   const url = `https://recomplex.hu${path}`;
   return `<!DOCTYPE html>
-<html lang="hu" class="dark scroll-smooth">
+<html lang="hu" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,75 +30,113 @@ export function head(site, { title, description, path, base = '' }) {
   <link rel="icon" href="${attr(base)}assets/img/favicon.png" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { darkMode:'class', theme:{ extend:{ colors:{ brand:{ dark:'#0a0a0a', card:'#141416', border:'#27272a', orange:'#ff6b00', green:'#10b981', blue:'#0284c7' } } } } }
+    tailwind.config = { theme:{ extend:{ fontFamily:{ sans:['Inter','sans-serif'] }, colors:{ brand:{ orange:'#ff6b00', teal:'#10b981', blue:'#0284c7', violet:'#8b5cf6' } } } } }
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    body { font-family:'Inter',sans-serif; background:#0a0a0a; color:#f4f4f5; }
-    .glow-orange { box-shadow:0 0 35px -5px rgba(255,107,0,.25); }
-    .glow-green { box-shadow:0 0 35px -5px rgba(16,185,129,.25); }
-    .glass-panel { background:rgba(20,20,22,.75); backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,.08); }
-    .gradient-text { background:linear-gradient(135deg,#ff6b00 0%,#10b981 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    body { font-family:'Inter',sans-serif; }
+    .glass-light { background:rgba(255,255,255,.72); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
+    .gradient-text { background:linear-gradient(135deg,#3b82f6 0%,#8b5cf6 50%,#14b8a6 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .hero-mesh { background:radial-gradient(900px 500px at 15% 10%,rgba(59,130,246,.14),transparent 55%),radial-gradient(700px 400px at 85% 20%,rgba(139,92,246,.12),transparent 55%),radial-gradient(600px 400px at 50% 100%,rgba(20,184,166,.1),transparent 60%); }
+    .soft-shadow { box-shadow:0 10px 40px -12px rgba(15,23,42,.12); }
+    .card-hover { transition:transform .25s ease, box-shadow .25s ease; }
+    .card-hover:hover { transform:translateY(-4px); box-shadow:0 20px 50px -12px rgba(15,23,42,.18); }
   </style>
 </head>`;
 }
 
 export function header(site, activePath = '/', base = '') {
-  const nav = site.nav.map(n => {
-    const active = n.href === activePath ? ' text-orange-400' : ' hover:text-orange-400';
-    const dep = n.href === '/departify/' ? ' flex items-center gap-1.5' : '';
-    const dot = n.href === '/departify/' ? '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>' : '';
-    return `<a href="${attr(base + n.href.replace(/^\//,''))}" class="${active}${dep} transition-colors">${dot}${esc(n.label)}</a>`;
+  const serviceItems = site.serviceBar.map(s => {
+    const c = colorMap[s.color] || colorMap.sky;
+    return `<a href="${attr(base + s.href.replace(/^\//,''))}" class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50 transition-colors">
+      <span class="w-8 h-8 rounded-lg ${c.bg} ${c.icon} flex items-center justify-center text-xs shrink-0"><i class="fa-solid ${s.icon}"></i></span>
+      <span class="leading-tight"><span class="block text-sm font-semibold text-slate-800">${esc(s.name)}</span><span class="block text-[10px] text-slate-400">${esc(s.sub)}</span></span>
+    </a>`;
   }).join('');
-  return `<div class="bg-gradient-to-r from-orange-600 via-amber-600 to-emerald-600 text-xs font-semibold py-1.5 px-4 text-center tracking-wide text-white shadow-md">
-  <i class="fa-solid fa-code-branch mr-2"></i> PREVIEW DEPLOYMENT: <span class="underline">test.recomplex.hu</span> — Vercel Git Branch: <code class="bg-black/30 px-1.5 py-0.5 rounded text-orange-200">preview</code> — Kivitelező: <a href="https://omtg.hu" target="_blank" class="underline hover:text-white">OMTG (omtg.hu)</a>
-</div>
-<header class="sticky top-0 z-50 glass-panel border-b border-zinc-800">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-    <a href="${attr(base)}" class="flex items-center space-x-3 group">
-      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-orange-500 to-emerald-500 p-0.5 shadow-lg group-hover:scale-105 transition-transform">
-        <div class="w-full h-full bg-zinc-950 rounded-[10px] flex items-center justify-center font-black text-xl tracking-tighter text-white">RC<span class="text-orange-500">X</span></div>
+
+  const nav = site.nav.map(n => {
+    const active = n.href === activePath;
+    const cls = active ? 'text-slate-900 font-semibold' : 'text-slate-600 hover:text-slate-900';
+    const chev = n.dropdown ? ' <i class="fa-solid fa-chevron-down text-[9px] ml-1"></i>' : '';
+    if (n.dropdown) {
+      return `<div class="relative group">
+        <a href="${attr(base + n.href.replace(/^\//,''))}" class="${cls} transition-colors flex items-center">${esc(n.label)}${chev}</a>
+        <div class="absolute left-1/2 -translate-x-1/2 top-full pt-4 hidden group-hover:block z-50">
+          <div class="w-72 bg-white rounded-2xl border border-slate-200 soft-shadow p-2">${serviceItems}</div>
+        </div>
+      </div>`;
+    }
+    return `<a href="${attr(base + n.href.replace(/^\//,''))}" class="${cls} transition-colors">${esc(n.label)}${chev}</a>`;
+  }).join('');
+
+  const bar = site.serviceBar.map(s => {
+    const c = colorMap[s.color] || colorMap.sky;
+    const active = activePath === s.href;
+    const activeCls = active ? `bg-gradient-to-br ${c.grad} text-white shadow-lg` : `bg-white/80 hover:bg-white ${c.text} border border-slate-200/80`;
+    return `<a href="${attr(base + s.href.replace(/^\//,''))}" class="${activeCls} rounded-2xl px-4 py-3 flex items-center gap-3 min-w-[170px] card-hover">
+      <i class="fa-solid ${s.icon} text-lg ${active ? 'text-white' : c.icon}"></i>
+      <span class="leading-tight"><span class="block text-sm font-bold">${esc(s.name)}</span><span class="block text-[11px] ${active?'text-white/80':'text-slate-400'}">${esc(s.sub)}</span></span>
+    </a>`;
+  }).join('');
+
+  return `<header class="sticky top-0 z-50 glass-light border-b border-slate-200/70">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="h-[72px] flex items-center justify-between gap-4">
+      <a href="${attr(base)}" class="flex items-center gap-2.5 shrink-0">
+        <img src="${attr(base)}assets/img/rcx-mark-color.png" alt="ReComplex" class="w-10 h-10 rounded-xl object-contain">
+        <span class="text-xl font-extrabold tracking-tight text-slate-900">ReComplex <span class="text-[10px] font-bold text-orange-500 bg-orange-100 px-1.5 py-0.5 rounded-md align-middle">KFT.</span></span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-7 text-sm">${nav}</nav>
+      <div class="hidden lg:flex items-center gap-3">
+        <a href="mailto:${attr(site.email)}" class="bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-blue-500/20 transition-all flex items-center gap-2"><i class="fa-solid fa-envelope"></i> Kapcsolat</a>
       </div>
-      <div>
-        <span class="text-lg font-bold tracking-tight text-white block">ReComplex <span class="text-xs font-medium text-orange-400 bg-orange-950/60 px-2 py-0.5 rounded border border-orange-800/50">Kft.</span></span>
-        <span class="text-[10px] text-zinc-400 tracking-wider uppercase">Ecosystem & Ventures</span>
-      </div>
-    </a>
-    <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium text-zinc-300">${nav}</nav>
-    <div class="hidden lg:flex items-center space-x-4">
-      <a href="mailto:${attr(site.email)}" class="bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-semibold text-xs uppercase tracking-wider px-5 py-2.5 rounded-xl shadow-lg shadow-orange-500/20 transition-all hover:scale-105">Kapcsolat</a>
+      <button onclick="toggleMobileMenu()" class="lg:hidden text-slate-600 p-2 text-xl"><i class="fa-solid fa-bars" id="menu-icon"></i></button>
     </div>
-    <button onclick="toggleMobileMenu()" class="lg:hidden text-zinc-400 hover:text-white p-2 text-xl focus:outline-none"><i class="fa-solid fa-bars" id="menu-icon"></i></button>
+    <div class="hidden md:flex items-center gap-2.5 overflow-x-auto pb-3 -mx-1 px-1">${bar}</div>
   </div>
-  <div id="mobile-menu" class="hidden lg:hidden bg-zinc-950 border-b border-zinc-800 px-6 py-4 space-y-3">
-    ${site.nav.map(n => `<a href="${attr(base + n.href.replace(/^\//,''))}" onclick="toggleMobileMenu()" class="block text-zinc-300 hover:text-orange-400 py-1">${esc(n.label)}</a>`).join('')}
-    <div class="pt-2 border-t border-zinc-800"><a href="mailto:${attr(site.email)}" class="block w-full bg-orange-600 text-white text-center py-2 rounded-lg font-medium text-sm">Kapcsolat</a></div>
+  <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-6 py-4 space-y-3">
+    ${site.nav.map(n => `<a href="${attr(base + n.href.replace(/^\//,''))}" onclick="toggleMobileMenu()" class="block text-slate-600 hover:text-slate-900 py-1 font-medium">${esc(n.label)}</a>`).join('')}
+    <div class="pt-2 border-t border-slate-100">
+      <p class="text-[10px] font-bold tracking-[0.2em] text-slate-400 py-2">SZOLGÁLTATÁSOK</p>
+      <div class="grid grid-cols-2 gap-2">
+        ${site.serviceBar.map(s => {
+          const c = colorMap[s.color] || colorMap.sky;
+          return `<a href="${attr(base + s.href.replace(/^\//,''))}" onclick="toggleMobileMenu()" class="flex items-center gap-2 bg-slate-50 rounded-xl px-3 py-2.5">
+            <i class="fa-solid ${s.icon} ${c.icon}"></i>
+            <span class="text-xs font-semibold text-slate-700">${esc(s.name)}</span>
+          </a>`;
+        }).join('')}
+      </div>
+    </div>
+    <a href="mailto:${attr(site.email)}" class="block w-full bg-gradient-to-r from-blue-600 to-violet-600 text-white text-center py-2.5 rounded-xl font-semibold text-sm">Kapcsolat</a>
   </div>
 </header>`;
 }
 
 export function footer(site, base = '') {
-  return `<footer class="bg-zinc-950 border-t border-zinc-900 text-zinc-500 text-sm py-12">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-    <div class="flex items-center space-x-3">
-      <div class="w-8 h-8 rounded-lg bg-orange-600 flex items-center justify-center font-bold text-white text-xs">RCX</div>
-      <div>
-        <p class="text-zinc-300 font-semibold text-xs">&copy; 2026 ReComplex Kft. Minden jog fenntartva.</p>
-        <p class="text-[11px] text-zinc-500">${esc(site.legalLine)} | Kivitelező: <a href="https://omtg.hu" target="_blank" class="text-orange-400 hover:underline">OMTG (omtg.hu)</a></p>
+  return `<footer class="bg-slate-950 text-slate-400 text-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <img src="${attr(base)}assets/img/rcx-mark-color.png" alt="ReComplex" class="w-9 h-9 rounded-lg object-contain">
+        <div>
+          <p class="text-slate-200 font-bold text-sm">ReComplex Kft.</p>
+          <p class="text-[11px] text-slate-500">LIFESTYLE · WELLNESS · BUSINESS</p>
+        </div>
+      </div>
+      <p class="text-xs text-slate-500">&copy; 2026 ReComplex Kft. | Engineered by <a href="https://omtg.hu" target="_blank" class="text-orange-400 hover:underline">OMTG</a></p>
+      <div class="flex flex-wrap items-center gap-2 text-[10px] font-mono">
+        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">VERSION:</span> <span class="text-orange-400">v${esc(site.buildInfo?.version || '1.0.0')}</span></span>
+        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">BRANCH:</span> <span class="text-sky-400">${esc(site.buildInfo?.branch || 'preview')}</span></span>
+        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">COMMIT:</span> <span class="text-emerald-400">${esc(site.buildInfo?.commit || 'dev')}</span></span>
       </div>
     </div>
-    <div class="flex items-center flex-wrap gap-x-6 gap-y-2 text-xs">
-      ${site.nav.filter(n=>n.href!=='/').map(n=>`<a href="${attr(base + n.href.replace(/^\//,''))}" class="hover:text-zinc-300 transition-colors">${esc(n.label)}</a>`).join('')}
-      <a href="${attr(base)}legal/" class="hover:text-zinc-300 transition-colors">Jogi tájékoztató</a>
-    </div>
-  </div>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 pt-4 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-zinc-600 font-mono">
-    <span>&copy; 2026 ReComplex Kft. | Engineered by OMTG</span>
-    <span>VERSION: v${esc(site.buildInfo?.version || '1.0.0')} | BRANCH: ${esc(site.buildInfo?.branch || 'preview')} | COMMIT: ${esc(site.buildInfo?.commit || 'dev')}</span>
   </div>
 </footer>
 <script>
 function toggleMobileMenu(){const m=document.getElementById('mobile-menu'),i=document.getElementById('menu-icon');m.classList.toggle('hidden');i.className=m.classList.contains('hidden')?"fa-solid fa-bars":"fa-solid fa-xmark";}
 </script>`;
 }
+
+export { colorMap };
