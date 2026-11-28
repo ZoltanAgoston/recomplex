@@ -83,6 +83,10 @@ export function footer(site, base = '') {
       <a href="${attr(base)}legal/" class="hover:text-zinc-300 transition-colors">Jogi tájékoztató</a>
     </div>
   </div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 pt-4 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-zinc-600 font-mono">
+    <span>Verzió: v${esc(site.buildInfo?.version || '1.0.0')}</span>
+    <span>Branch: ${esc(site.buildInfo?.branch || 'preview')} · Commit: ${esc(site.buildInfo?.commit || 'dev')}</span>
+  </div>
 </footer>
 <script>
 function toggleMobileMenu(){const m=document.getElementById('mobile-menu'),i=document.getElementById('menu-icon');m.classList.toggle('hidden');i.className=m.classList.contains('hidden')?"fa-solid fa-bars":"fa-solid fa-xmark";}

@@ -1,12 +1,20 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 import site from './content/hu.js';
 import { renderHome } from './templates/home.mjs';
 import { renderDivision } from './templates/division.mjs';
 import { renderLegal } from './templates/legal.mjs';
+
+const git = (cmd) => { try { return execSync(cmd, {encoding:'utf8'}).trim(); } catch { return 'unknown'; } };
+site.buildInfo = {
+  version: JSON.parse(fs.readFileSync(new URL('./package.json', import.meta.url))).version,
+  branch: git('git rev-parse --abbrev-ref HEAD'),
+  commit: git('git rev-parse --short HEAD'),
+};
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(ROOT, 'dist');
