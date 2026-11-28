@@ -44,7 +44,8 @@ ${extra}</head>`;
 }
 
 export function header(c, base = '') {
-  const demoHref = mailto('hello@recomplex.hu', c.ui.demoSubject, c.ui.demoBody);
+  const ctaHref = c.ui.headerCtaHref || mailto('hello@recomplex.hu', c.ui.demoSubject || '', c.ui.demoBody || '');
+  const ctaLabel = c.ui.headerCta || c.ui.demo || 'Contact';
   const langLinks = c.languages
     .map(
       (l) =>
@@ -70,7 +71,7 @@ ${navLinks}
         <div class="lang" role="group" aria-label="${attr(c.ui.language)}">
 ${langLinks}
         </div>
-        <div class="header__cta"><a class="btn btn--primary" href="${attr(demoHref)}">${esc(c.ui.demo)}</a></div>
+        <div class="header__cta"><a class="btn btn--primary" href="${attr(ctaHref)}">${esc(ctaLabel)}</a></div>
       </div>
     </div>
   </header>`;
@@ -93,13 +94,16 @@ export function footer(c, base = '') {
     )
     .join('\n');
 
+  const productHref = c.footer.productHref || 'https://departify.app';
+  const productNote = c.footer.productNote ? `<br><span class="mono">${esc(c.footer.productNote)}</span>` : '';
+
   return `  <footer class="site-footer">
     <div class="wrap">
       <div class="footer__top">
         <div class="footer__brand">
           <img class="footer__logo" src="${attr(base)}assets/img/rcx-mark-color.png" alt="ReComplex Kft" width="56" height="56">
           <p class="footer__blurb">${esc(c.footer.blurb)}</p>
-          <p class="footer__product"><strong>${esc(c.footer.product)}</strong> · <a href="https://departify.app">departify.app</a><br><span class="mono">${esc(c.footer.productNote)}</span></p>
+          <p class="footer__product"><strong>${esc(c.footer.product)}</strong> · <a href="${attr(productHref)}">${esc(c.footer.productHrefLabel || productHref.replace(/^https?:\/\//, ''))}</a>${productNote}</p>
         </div>
         <dl class="footer__legal">
 ${legalRows}
@@ -109,7 +113,7 @@ ${legalRows}
         <span>© <span data-year>2026</span> ReComplex Kft. ${esc(c.footer.rights)}</span>
         <div class="footer__links">
           <a href="${attr(base + c.legalUrl.replace(/^\//, ''))}">${esc(c.footer.legalTitle)}</a>
-          <a href="https://departify.app">departify.app</a>
+          <a href="https://omtg.hu" target="_blank" rel="noopener noreferrer">omtg.hu</a>
           <a href="#top">${esc(c.footer.backToTop)}</a>
         </div>
         <div class="lang" role="group" aria-label="${attr(c.ui.language)}">
@@ -120,4 +124,6 @@ ${langLinks}
   </footer>`;
 }
 
-export const scripts = (base = '') => `<script src="${base}assets/js/site.js" defer></script>`;
+export function scripts(base = '') {
+  return `  <script type="module" src="${attr(base)}assets/js/site.js"></script>`;
+}

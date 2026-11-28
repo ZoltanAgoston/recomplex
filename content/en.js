@@ -1,6 +1,3 @@
-// ReComplex Kft — landing content. English (master copy).
-// Strings reused verbatim from the Departify deck so both products speak the same voice.
-
 export default {
   code: 'en',
   htmlLang: 'en',
@@ -9,10 +6,10 @@ export default {
   locale: 'en_GB',
 
   seo: {
-    title: 'ReComplex Kft — Software studio from Hungary, building Departify',
+    title: 'ReComplex Kft — Complex services, under one brand',
     description:
-      'ReComplex Kft is a software company in Dunaszeg, Hungary. We build Departify, the business operating system where ten AI departments do the work and the owner approves what matters.',
-    ogAlt: 'ReComplex Kft — software studio, Dunaszeg, Hungary',
+      'ReComplex Kft builds complex services: ReActive Fitness GYM, ReMovePain, ReSauna, ReFuel, and Departify, a digital business operating system. Service branches are currently under development.',
+    ogAlt: 'ReComplex Kft — complex services in Hungary',
   },
 
   ui: {
@@ -20,21 +17,15 @@ export default {
     menu: 'Menu',
     close: 'Close',
     language: 'Language',
-    demo: 'Book a demo',
-    demoSubject: 'Demo request — Departify',
-    demoBody:
-      'Hello,\n\nI would like to book a 20-minute demo of Departify.\n\nCompany:\nSize (employees):\nWhat we would like to delegate first:\n\nBest,\n',
-    readDeck: 'Read the pre-seed deck',
-    loading: 'Loading',
-    live: 'Live',
-    newBadge: 'New',
+    headerCta: 'Contact',
+    headerCtaHref: '#contact',
   },
 
   nav: [
-    { label: 'Why now', href: '#why-now' },
-    { label: 'The product', href: '#product' },
-    { label: 'The studio', href: '#studio' },
-    { label: 'Investors', href: '#investors' },
+    { label: 'About', href: '#about' },
+    { label: 'Services', href: '#services' },
+    { label: 'Departify', href: '#departify' },
+    { label: 'Partner', href: '#partner' },
   ],
 
   languages: [
@@ -45,318 +36,157 @@ export default {
   ],
 
   hero: {
-    eyebrow: 'Software studio · Dunaszeg, Hungary',
-    title: 'Your business. More team.',
-    titleLead: 'Your business.',
-    titleAccent: 'More team.',
+    eyebrow: 'ReComplex Kft · Dunaszeg, Hungary',
+    titleLead: 'Complex services.',
+    titleAccent: 'In one place.',
     lead:
-      'ReComplex builds Departify: the business operating system for small companies. Ten AI departments that do the work, while the owner approves what matters.',
-    ctaPrimary: 'Book a demo',
-    ctaSecondary: 'Open departify.app',
-    note: 'Product shipped and running. Beta access by request.',
+      'ReComplex is a company building multiple, mutually reinforcing service branches under one brand — from movement and recovery to healthy nutrition and digital business solutions.',
+    ctaPrimary: 'Explore services',
+    ctaSecondary: 'Get in touch',
+    note: 'Service branches are currently under development and being set up — coming soon.',
+    image: 'assets/img/upload-2.png',
+    imageAlt: 'ReComplex visual identity',
+    badge: 'Under development',
   },
 
-  queue: {
-    title: 'Approvals',
-    subtitle: 'app.departify.app / approvals',
+  about: {
+    eyebrow: 'About',
+    title: 'One brand, multiple well-built service branches.',
+    lead:
+      'ReComplex aims to create thoughtful, high-quality services that can also connect with each other. Each branch delivers standalone value, while together they form a coherent ecosystem.',
+    points: [
+      {
+        kicker: '01 / Vision',
+        title: 'A complex approach',
+        body:
+          'We don’t build isolated services — we build areas that strengthen each other: movement, recovery, nutrition, and digital operations.',
+      },
+      {
+        kicker: '02 / Quality',
+        title: 'Built with intention',
+        body:
+          'Every service branch is developed with its own concept, identity, and clear customer experience — not from templates, but with purpose.',
+      },
+      {
+        kicker: '03 / Future',
+        title: 'A growing ecosystem',
+        body:
+          'ReComplex branches launch step by step. What is under development today will soon become real, available services.',
+      },
+    ],
+  },
+
+  services: {
+    eyebrow: 'Services',
+    title: 'ReComplex service branches',
+    lead:
+      'Four complementary areas — from physical wellbeing to healthy nutrition. Every branch is currently under development.',
     items: [
-      { tag: 'Email', text: 'Reply to Martech Ltd — draft ready' },
-      { tag: 'Social', text: 'Instagram post · week 12' },
-      { tag: 'CRM', text: 'New customer — Nagybáza Kft' },
-      { tag: 'Finance', text: 'Invoice 2026-0142 · €1,480' },
-    ],
-    approve: 'OK',
-    approved: 'Approved',
-    waiting: 'waiting for your OK',
-    footer: 'Nothing leaves the company without this screen.',
-  },
-
-  problem: {
-    eyebrow: 'The problem',
-    title: 'In a small company, the owner is the bottleneck.',
-    tiles: [
       {
-        value: '9',
-        label: 'disconnected tools',
-        note: 'customers, invoices, email, calendar, social, shop, HR',
-      },
-      {
-        value: '€283',
-        label: 'per month in software',
-        note: 'before anyone has done any actual work',
-      },
-      {
-        value: '0',
-        label: 'people to delegate to',
-        note: 'at 3–30 employees there is no budget for a department per area',
-      },
-    ],
-    source:
-      'Public list prices, monthly billing, verified 19 November 2026. VAT excluded. One company, one bill, from €49 a month.',
-  },
-
-  whyNow: {
-    eyebrow: 'Why now',
-    title: 'Three things became true at once — and none of them was true in 2023.',
-    pillars: [
-      {
-        n: '01',
-        kicker: 'Economics',
-        title: 'A unit of work got ~100× cheaper',
+        brand: 'ReActive',
+        title: 'ReActive Fitness GYM',
         body:
-          'Frontier-class inference fell by orders of magnitude per token between 2023 and 2026. That is what turns “an AI department” from a demo into a €49 subscription with a 78% gross margin.',
-        proof: '€0.0625 — our modelled AI cost per completed task',
+          'A modern gym concept focused on functional training, strength development, and conscious movement. A place where performance and wellbeing meet.',
+        image: 'assets/img/upload-1.png',
+        imageAlt: 'ReActive Fitness GYM',
+        status: 'Coming Soon',
+        href: '',
+        linkLabel: 'Under development',
       },
       {
-        n: '02',
-        kicker: 'Capability',
-        title: 'Agents became accountable, not just conversational',
+        brand: 'ReMovePain',
+        title: 'ReMovePain',
         body:
-          'Reliable tool-calling plus a hard approval gate is the difference between a chatbot that suggests and a department that delivers. We built the gate first: 61 tools delivered to the model, every outbound action queued for the owner.',
-        proof: '61 tools · 21 connections · nothing sends without an OK',
+          'Personalized physiotherapy and therapeutic exercise for pain-free movement. The goal: restoring freedom of movement with professional, human-centered support.',
+        image: 'assets/img/upload-3.png',
+        imageAlt: 'ReMovePain physiotherapy',
+        status: 'Coming Soon',
+        href: 'https://removepain.hu',
+        linkLabel: 'removepain.hu',
       },
       {
-        n: '03',
-        kicker: 'Demand',
-        title: 'The market educated itself — and then got upsold a seat',
+        brand: 'ReSauna',
+        title: 'ReSauna',
         body:
-          'Microsoft put an AI assistant in front of hundreds of millions of office workers and charges per person for it. Small companies now understand the idea and have discovered the bill. They do not want an assistant each. They want the work done.',
-        proof: 'Copilot: $18–21 per user / month, per public pricing',
-      },
-    ],
-    windowLabel: 'The window:',
-    windowBody:
-      'the capability arrived at the same moment as the price. A company that builds the approval layer now owns the trust relationship before the horizontal assistants work out that small businesses do not want an assistant each.',
-    source:
-      'Directional claims about the market. The per-task cost and the tool count are ours and measurable.',
-  },
-
-  solution: {
-    eyebrow: 'Why Departify',
-    title: 'One place for the whole company, with a digital team that does the work.',
-    steps: [
-      {
-        n: '01',
-        title: 'Ask for what you need',
-        body:
-          'In the chat, in your own words. The team already knows your prices, your calendar, your customers and your tone.',
+          'A premium sauna and recovery experience supporting post-workout recharge and conscious rest. Recovery is not an extra — it’s part of the process.',
+        image: 'assets/img/upload-4.png',
+        imageAlt: 'ReSauna recovery',
+        status: 'Coming Soon',
+        href: '',
+        linkLabel: 'Under development',
       },
       {
-        n: '02',
-        title: 'Approve what matters',
+        brand: 'ReFuel',
+        title: 'ReFuel',
         body:
-          'Emails, posts, new customers and anything touching money wait in Approvals. Nothing leaves without your OK.',
-      },
-      {
-        n: '03',
-        title: 'See what got done',
-        body:
-          'Home shows what is waiting on your decision and what the team finished while you were elsewhere.',
+          'Healthy food and drinks in street food form — fast, conscious, without compromise. Nutrition that fits an active lifestyle.',
+        image: 'assets/img/upload-5.png',
+        imageAlt: 'ReFuel healthy street food',
+        status: 'Coming Soon',
+        href: '',
+        linkLabel: 'Under development',
       },
     ],
   },
 
-  control: {
-    eyebrow: 'Control & trust',
-    title: 'The team does the work. You keep every decision that matters.',
-    columns: [
-      {
-        tone: 'auto',
-        title: 'Does on its own',
-        items: [
-          'Reads and sorts email',
-          'Prepares drafts and proposals',
-          'Creates tasks and appointments',
-          'Analyses your website',
-          'Keeps records up to date',
-        ],
-      },
-      {
-        tone: 'ask',
-        title: 'Asks you first',
-        items: [
-          'Sending any email',
-          'Posting on social media',
-          'Saving a new customer',
-          'Writing to your documents',
-          'Anything involving money',
-        ],
-      },
-      {
-        tone: 'owner',
-        title: 'Always yours',
-        items: [
-          'Your prices and your terms',
-          'Who you sell to',
-          'What gets published in your name',
-          'Your data, exportable',
-          'The code we build for you',
-        ],
-      },
-    ],
-    compliance: [
-      'Every action logged, attributable and reversible',
-      'EU-hosted data, GDPR by design',
-      'Human-in-the-loop by architecture, not by policy — which is how the EU AI Act asks you to build it',
-    ],
-  },
-
-  product: {
-    eyebrow: 'The product',
-    title: 'Ten departments. One direction.',
-    sub:
-      'Named digital employees with a job description, not a prompt box. Management shares out the work; you see one queue.',
-    departments: [
-      { name: 'Sales', person: 'Marcos', does: 'Spots potential customers and prepares proposals.' },
-      { name: 'Support', person: 'Julio', does: 'Sorts enquiries and drafts replies.' },
-      { name: 'Admin', person: 'Ana', does: 'Email, calendar, documents and follow-ups.' },
-      { name: 'Marketing', person: 'Elvira', does: 'Content, social media and campaigns.' },
-      { name: 'SEO', person: 'Sandra', does: 'Website improvements for Google, by priority.' },
-      { name: 'Web & tech', person: 'Alberto', does: 'Websites, shops and the custom tools you are missing.' },
-      { name: 'Operations', person: '', does: 'Processes, suppliers and orders.' },
-      { name: 'Human resources', person: '', does: 'Hiring, onboarding, absences and the employee portal.', isNew: true },
-      { name: 'Finance & admin', person: '', does: 'Quotes, invoices, purchasing and stock.' },
-      { name: 'Management', person: '', does: 'Shares out the work and gives you the big picture.' },
-    ],
-    includedKicker: 'All included',
-    includedTitle: 'No separate tools to pay for.',
-    includedSub:
-      'CRM, ERP, HR, social publishing and the shop live inside Departify, with the digital team working on top of them. Import your data and start.',
-    included: [
-      { name: 'CRM', does: 'Customers, deals and follow-ups' },
-      { name: 'ERP', does: 'Quotes, invoices, purchasing and stock' },
-      { name: 'HR', does: 'Hiring, absences and the employee portal', isNew: true },
-      { name: 'Social', does: 'Create, schedule and publish' },
-      { name: 'Chat', does: 'Assign work in your own words' },
-      { name: 'Tasks', does: 'Tasks, appointments and reminders' },
-      { name: 'Shop', does: 'Catalogue and orders (in testing)' },
-      { name: 'Studio', does: 'Images, video and posts' },
-    ],
-    connectionsLine: 'live connections — the work happens in the tools the company already uses',
-    connections: [
-      'Gmail', 'Outlook', 'Google Workspace', 'Facebook', 'Instagram', 'Meta Ads',
-      'Google Ads', 'Shopify', 'WordPress', 'GitHub', 'Vercel', 'Supabase', 'Zoho FSM',
-    ],
-    connectionsNote: 'and more',
-  },
-
-  studio: {
-    eyebrow: 'The studio',
-    title: 'We build software that stays yours.',
+  departify: {
+    eyebrow: 'Digital branch',
+    title: 'Departify — the digital business system.',
     lead:
-      'ReComplex Kft is a software company in Dunaszeg, Hungary. We design, build and ship products for companies that cannot staff a department for everything — and we hand over the code, not a dependency.',
-    cards: [
-      {
-        title: 'Products from zero',
-        body:
-          'Discovery, architecture, interface and build, shipped and maintained. One team, from the first sketch to the release.',
-      },
-      {
-        title: 'The missing internal tool',
-        body:
-          'The spreadsheet nobody wants to touch, the process that lives in one person’s head. We turn it into software that runs on its own.',
-      },
-      {
-        title: 'Web, shop and integrations',
-        body:
-          'Sites, catalogues and the connections between the tools a company is already paying for — one stack that talks to itself.',
-      },
-      {
-        title: 'Ownership from day one',
-        body:
-          'Your repository, your hosting, your domain. We work inside your accounts and the code stays yours when we are gone.',
-      },
+      'Departify is ReComplex’s fully separate digital branch: a business operating system where digital departments do the work and the owner approves what matters. Powered by ReComplex.',
+    points: [
+      'CRM, tasks, content, and operational workflows in one place',
+      'A digital team that takes over background work',
+      'The owner stays in control through approvals',
+      'A separate product, separate identity — built on ReComplex foundations',
     ],
-    note:
-      'Every engagement is scoped in writing, in plain language, and delivered with the source code. No lock-in, no hostage.',
+    cta: 'Explore Departify',
+    powered: 'Powered by ReComplex',
+    badge: 'Separate branch',
+    image: 'assets/img/upload-1.png',
+    imageAlt: 'Departify digital business system',
   },
 
-  traction: {
-    eyebrow: 'Where we are',
-    title: 'Product built. Beta open. Nothing invoiced yet — on purpose.',
-    tiles: [
-      { value: '1 year', label: 'of development', note: 'Portal, ten departments and our own engine, live at app.departify.app' },
-      { value: '10', label: 'departments shipped', note: 'HR and the employee portal landed last' },
-      { value: '21', label: 'live connections', note: 'Gmail, Workspace, Meta, Google Ads, Shopify, WordPress, GitHub, Vercel…' },
-      { value: '7', label: 'languages', note: 'Site in ES, EN, FR, DE, IT, RO, HU · app in ES, EN, RO' },
-    ],
-    timeline: [
-      { when: 'Q4 2025', what: 'First line of code. Architecture before features.' },
-      { when: 'Q1 2026', what: 'Own engine, department model and approval gate.' },
-      { when: 'Q2 2026', what: 'CRM and ERP inside the product. 21 connections.' },
-      { when: 'Q3 2026', what: 'Studio: images, video and social publishing. BYOK encrypted.' },
-      { when: 'Q4 2026', what: 'Human Resources + Employee Portal. Beta open by request.' },
-      { when: 'Next', what: 'The first 50 paying customers.' },
-    ],
-    prerevenueTitle: 'We have not asked anyone to pay yet.',
-    prerevenueBody:
-      'That was a decision, not a failure. A one-person company does not get a second chance at a first impression with a small business owner. The product is finished, the margin is designed in, and the round is what turns a built product into revenue. The first milestone we are underwriting is 50 paying customers in 90 days.',
-  },
-
-  team: {
-    eyebrow: 'Team',
-    title: 'Two founders. One builds, one sells.',
-    people: [
+  partner: {
+    eyebrow: 'Delivery & partner',
+    title: 'Technology background and implementation.',
+    lead:
+      'OMTG is ReComplex’s partner for digital presence and technology implementation — from concept to working solutions.',
+    name: 'OMTG',
+    role: 'Partner company · implementation · digital solutions',
+    body:
+      'OMTG (One Man Tech Guru) is responsible for ReComplex’s web presence, technical implementation, and digital infrastructure. It supports brand building with fast, modern, and sustainable solutions.',
+    cta: 'Visit omtg.hu',
+    points: [
       {
-        name: 'Valentín Buibar',
-        role: 'Founder & CEO',
-        where: 'Barcelona',
-        body:
-          'Product, technology and architecture. Built Departify end to end: the engine, the ten departments, the portal and the connections.',
+        title: 'Web & development',
+        body: 'Design and implementation of modern websites, landing pages, and digital systems.',
       },
       {
-        name: 'Zoltán Ágoston',
-        role: 'Founder & Sales',
-        where: 'Hungary',
-        body:
-          'Runs his own company with real customers. Leads sales and the partner channel, starting in his own market. Owner of ReComplex Kft.',
+        title: 'Infrastructure',
+        body: 'Domain, hosting, deployment, and technical operations in one hand.',
+      },
+      {
+        title: 'Strategic partner',
+        body: 'Not just an implementer, but a technology partner in building ReComplex.',
       },
     ],
   },
 
-  investors: {
-    eyebrow: 'For investors and partners',
-    title: 'A finished product, a designed margin, and a partner channel that carries no local sales cost.',
-    cards: [
-      {
-        label: 'Market',
-        title: 'Millions of companies with no team to delegate to.',
-        body:
-          '33.9M SMEs in the EU; 5.2M with 3–30 employees; 610K in Spain and Hungary, the two markets we can reach in 24 months.',
-        note: 'Eurostat SBS 2024 · SAM and SOM are our own estimates',
-      },
-      {
-        label: 'Channel',
-        title: 'The partner channel is the real unlock.',
-        body:
-          'A partner who already owns the customer relationship resells Departify in their own market and keeps a share of the profit. Live in Hungary; the same contract copies to the next country.',
-        note: 'No local sales cost, no local marketing spend',
-      },
-      {
-        label: 'Model',
-        title: 'One subscription, from €49 a month.',
-        body:
-          'The customer buys completed work, not credits. The quota is the cost cap, which is why the margin holds at full usage.',
-        note: 'Essential €49 · Business €99 · Growth €199 · Enterprise on request',
-      },
-    ],
-    honest: 'We have not asked anyone to pay yet. That was a decision, not a failure.',
-    cta: 'Read the full pre-seed deck',
-  },
-
-  cta: {
-    eyebrow: 'Next step',
-    title: 'Get back to running your company.',
-    sub:
-      'Twenty minutes, the real product, no slides. We show you the approval queue of a live company.',
-    primary: 'Book a demo',
-    secondary: 'hello@recomplex.hu',
-    note: 'Beta access by request. We answer within one working day.',
+  contact: {
+    eyebrow: 'Contact',
+    title: 'We’re building ReComplex.',
+    lead:
+      'Service branches are currently under development. If you’re interested in ReComplex, Departify, or a partnership, get in touch.',
+    email: 'hello@recomplex.hu',
+    ctaPrimary: 'Send an email',
+    ctaSecondary: 'OMTG website',
+    note: 'ReComplex Kft · Dunaszeg, Hungary · Partner: OMTG',
   },
 
   footer: {
     blurb:
-      'ReComplex Kft is a software company registered in Hungary. We design, build and maintain products, and we operate our own.',
+      'ReComplex Kft builds complex services under one shared brand — movement, recovery, nutrition, and digital solutions.',
     legalTitle: 'Legal notice',
     legalRows: [
       { label: 'Company', value: 'ReComplex Kft (Trading and Services Limited Liability)' },
@@ -369,7 +199,9 @@ export default {
       { label: 'Email', value: 'hello@recomplex.hu', href: 'mailto:hello@recomplex.hu' },
     ],
     product: 'Departify',
-    productNote: 'Departify is our own product. See it live at departify.app.',
+    productHref: 'https://departify.app',
+    productHrefLabel: 'departify.app',
+    productNote: 'Departify is ReComplex’s digital branch. Powered by ReComplex.',
     rights: 'All rights reserved.',
     backToTop: 'Back to top',
   },
@@ -398,37 +230,30 @@ export default {
       {
         h: 'Products and trademarks',
         p: [
-          'Departify and the associated name and marks are our own product. “Departify” is used here to refer to that product and may not be used by third parties in a way that suggests an endorsement or affiliation without our written consent.',
-          'Third-party names mentioned on this site — including, without limitation, Microsoft, HubSpot, Shopify and Vercel — belong to their respective owners and are referenced for factual purposes only.',
+          'Departify and the associated name and marks are a product of ReComplex Kft. “Departify” is used here to refer to that product and may not be used by third parties in a way that suggests endorsement or affiliation without our written consent.',
+          'Third-party names mentioned on this site belong to their respective owners and are referenced for factual purposes only.',
         ],
       },
       {
         h: 'Disclaimer for content',
         p: [
-          'We prepare the content of this site with care, but we give no warranty that it is complete, current or free of errors. Figures identified as estimates are projections, not results.',
-          'The information published on this site is general in nature and does not constitute legal, tax, accounting or investment advice. If you need advice on your specific situation, contact a qualified professional.',
+          'We prepare the content of this site with care, but we give no warranty that it is complete, current, or free of errors. Services marked as “Coming Soon” / “Under development” are not yet available.',
+          'The information published on this site is general in nature and does not constitute legal, tax, accounting, or investment advice.',
         ],
       },
       {
         h: 'Data protection',
         p: [
           'We process personal data only where it is necessary to operate this website and to answer your requests, in line with Regulation (EU) 2016/679 (GDPR).',
-          'When you write to us, we use your email address and the content of your message to answer you. We keep that correspondence for as long as it is needed to handle your request and any follow-up.',
-          'Our web host records technical connection data — such as the IP address, the requested URL and the time of the request — in its own server logs, for security and troubleshooting purposes.',
-          'You have the right to access, correct, delete, restrict or object to the processing of your personal data, and to lodge a complaint with the Hungarian National Information and Data Protection Authority (Nemzeti Információs és adatvédelmi hatóság, www.naih.hu).',
+          'When you write to us, we use your email address and the content of your message to answer you.',
+          'You have the right to access, correct, delete, restrict, or object to the processing of your personal data, and to lodge a complaint with the Hungarian National Information and Data Protection Authority (www.naih.hu).',
           'For anything related to your personal data, write to hello@recomplex.hu.',
         ],
       },
       {
         h: 'Cookies',
         p: [
-          'This website does not use advertising, profiling or analytics cookies. Only the technical data that is needed to deliver the pages is processed.',
-        ],
-      },
-      {
-        h: 'Dispute resolution',
-        p: [
-          'We will always try to settle a dispute directly. Consumers may also use the European Commission’s online dispute resolution platform at ec.europa.eu/consumers/odr.',
+          'This website does not use advertising, profiling, or analytics cookies. Only the technical data needed to deliver the pages is processed.',
         ],
       },
       {
@@ -438,6 +263,6 @@ export default {
         ],
       },
     ],
-    updated: 'Last updated: 22 November 2026',
+    updated: 'Last updated: 28 November 2026',
   },
 };

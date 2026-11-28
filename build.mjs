@@ -43,7 +43,12 @@ const copyDir = (from, to) => {
 };
 
 /* Solo se publica lo que la web usa; el resto de variantes queda en el repo. */
-const PUBLISHED_IMG = ['favicon.png', 'rcx-mark-color.png', 'rcx-r.png', 'og-en.png', 'og-es.png', 'og-hu.png', 'og-ro.png'];
+const PUBLISHED_IMG = [
+  'favicon.png', 'rcx-mark-color.png', 'rcx-r.png',
+  'og-en.png', 'og-es.png', 'og-hu.png', 'og-ro.png',
+  'upload-1.png', 'upload-2.png', 'upload-3.png', 'upload-4.png', 'upload-5.png',
+  'departify-logo-circle.png',
+];
 
 /* ------------------------------------------------------------------ build -- */
 rm(DIST);
