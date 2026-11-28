@@ -27,7 +27,7 @@ const legal = {
   ],
 };
 
-export default {
+const site = {
   ...shared,
   legal,
   seo: {
@@ -107,3 +107,28 @@ export default {
     },
   },
 };
+const visuals = {
+ reactive: ['upload-1.png','reactive-content.jpg','#e85d04','Edzés, erő és tudatos mozgás.'],
+ removepain: ['upload-5.png','removepain-original.jpg','#087f80','Mozogj újra fájdalom nélkül!'],
+ resauna: ['upload-4.png','resauna-content.jpg','#b76a20','Regeneráció új szinten.'],
+ refuel: [null,'refuel-content.jpg','#548200','Egészség, energia, élmény.'],
+ renter: ['upload-3.png','renter-content.jpg','#0865b8','Te hozod az ügyfelet, mi adjuk a teret.'],
+ departify: [null,null,'#087f80','Intelligens vállalati működés.']
+};
+for (const d of site.home.divisions) {
+ const [logo,image,accent,headline] = visuals[d.slug];
+ Object.assign(d,{logo,image,accent,headline});
+ Object.assign(site.pages[d.slug],{logo,image,accent,headline});
+}
+site.home.title='Életminőség. Egészség. Technológia.';
+site.home.divisions.find(d=>d.slug==='removepain').status='Elérhető · új weboldal készül';
+Object.assign(site.pages.removepain,{
+ status:'Időpontfoglalás elérhető', lead:'Személyre szabott fizioterápiás állapotfelmérés és kezelés Győrben, Csatári-Székely Ágota okleveles fizioterapeuta (MSc) közreműködésével.',
+ highlights:[{title:'Állkapocs',text:'Fizioterápiás állapotfelmérés és kezelés.'},{title:'Gerinc',text:'Személyre szabott mozgásterápia.'},{title:'Láb',text:'A láb mozgásfunkcióinak támogatása.'}],
+ details:['9022 Győr, Rákóczi Ferenc u. 44/1','Hétfő, kedd és csütörtök: 9:00–16:00','Telefon: +36 30 753 6557 · agotorna@gmail.com'],
+ cta:{label:'Időpontfoglalás a hivatalos oldalon',href:'https://removepain.hu/',external:true}
+});
+Object.assign(site.pages.refuel,{lead:'Friss smoothie-k, tápláló shake-ek és egészségtudatos street food falatok az aktív mindennapokhoz. A dunaszegi koncepció kialakítás alatt áll.',highlights:[{title:'Smoothie-k',text:'Gyümölcsös és zöldséges frissítők.'},{title:'Shake-ek',text:'Tápláló italok az aktív életmódhoz.'},{title:'Bites & street food',text:'Wrapek, saláták és könnyű falatok – tervezett kínálat.'}]});
+Object.assign(site.pages.departify,{lead:'A Departify először megismeri a vállalkozásod működését, majd az elemzés alapján javasol intelligens üzleti részlegeket. A döntés és a jóváhagyás nálad marad.',highlights:[{title:'Üzleti diagnosztika',text:'A napi feladatok, folyamatok és eszközök feltérképezése.'},{title:'Intelligens részlegek',text:'Marketing, értékesítés, tartalom, operáció, ügyfélszolgálat és adminisztráció.'},{title:'Te döntesz',text:'Az elemzés után csak a szükséges részlegeket aktiválod.'}],details:['Ötperces, ingyenes diagnosztika a hivatalos oldalon','A folyamatok és prioritások elemzése','Javaslat és opcionális aktiválás'],cta:{label:'Üzleti diagnosztika indítása',href:'https://app.departify.app/',external:true}});
+site.footerNote='A ReComplex portfóliójának több részlege kialakítás alatt áll.';
+export default site;

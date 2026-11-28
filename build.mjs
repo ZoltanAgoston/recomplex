@@ -12,8 +12,8 @@ import { renderLegal } from './templates/legal.mjs';
 const git = (cmd) => { try { return execSync(cmd, {encoding:'utf8'}).trim(); } catch { return 'unknown'; } };
 site.buildInfo = {
   version: JSON.parse(fs.readFileSync(new URL('./package.json', import.meta.url))).version,
-  branch: git('git rev-parse --abbrev-ref HEAD'),
-  commit: git('git rev-parse --short HEAD'),
+  branch: process.env.VERCEL_GIT_COMMIT_REF || process.env.GITHUB_REF_NAME || git('git rev-parse --abbrev-ref HEAD'),
+  commit: process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA || git('git rev-parse HEAD'),
 };
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
