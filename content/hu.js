@@ -3,6 +3,7 @@ const shared = {
   legalLine: 'ReComplex Kft · Dunaszeg, Magyarország',
   email: 'hello@recomplex.hu',
   domain: 'recomplex.hu',
+  footerNote: 'A portfólió több részlege jelenleg kialakítás alatt áll.',
   nav: [
     { label: 'Kezdőlap', href: '/' },
     { label: 'Szolgáltatások', href: '/#szolgaltatasok', dropdown: true },
@@ -88,7 +89,7 @@ export default {
       sections:[],
     },
     removepain: {
-      slug:'removepain', href:'/removepain/', eyebrow:'ReComplex Health Division', logo:'ReMovePain', logoSub:'MOZOGJ ÚJRA FÁJDALOM NÉLKÜL!', title:'Személyre szabott fizioterápia a fájdalommentes, aktív életért.', lead:'Állapotfelmérés, célzott kezelés és mozgásterápia – szakmai odafigyeléssel, modern módszerekkel.', image:'assets/img/upload-5.png', fit:'contain', color:'teal',
+      slug:'removepain', href:'/removepain/', eyebrow:'ReComplex Health Division', logo:'ReMovePain', logoSub:'MOZOGJ ÚJRA FÁJDALOM NÉLKÜL!', title:'Személyre szabott fizioterápia a fájdalommentes, aktív életért.', status:'Időpontfoglalás elérhető', statusTone:'live', lead:'Személyre szabott fizioterápiás állapotfelmérés és kezelés Győrben, Csatári-Székely Ágota okleveles fizioterapeuta (MSc) közreműködésével.', image:'assets/img/upload-5.png', fit:'contain', color:'teal',
       ctas:[{label:'Időpontfoglalás', icon:'fa-calendar-check', primary:true},{label:'Szolgáltatások', icon:'fa-list', primary:false}],
       stats:[{label:'MSc szakember', value:'Fizioterápia'},{label:'Helyszín', value:'Győr'},{label:'Rendelés', value:'H–Cs'},{label:'Foglalás', value:'Online'}],
       features:[],
@@ -104,7 +105,7 @@ export default {
       sections:[],
     },
     refuel: {
-      slug:'refuel', href:'/refuel/', eyebrow:'ReComplex Food Division', logo:'reFuel', logoSub:'SMOOTHIES · SHAKES · BITES', title:'Egészség, energia, élmény.', lead:'Friss smoothie-k, tápláló shake-ek és egészséges falatok a mindennapi energiához és aktív életmódhoz.', image:'assets/img/upload-2.png', fit:'photo', color:'lime',
+      slug:'refuel', href:'/refuel/', eyebrow:'ReComplex Food Division', logo:'reFuel', logoSub:'SMOOTHIES · SHAKES · BITES', title:'Egészség, energia, élmény.', lead:'Friss smoothie-k, tápláló shake-ek és egészségtudatos street food falatok az aktív mindennapokhoz. A dunaszegi koncepció kialakítás alatt áll.', image:'assets/img/upload-2.png', fit:'photo', color:'lime',
       ctas:[{label:'Nézd meg a kínálatot', icon:'fa-blender', primary:true},{label:'Hol találsz minket?', icon:'fa-location-dot', primary:false}],
       stats:[{label:'frissen készül', value:'Smoothie-k'},{label:'fehérjével', value:'Shake-ek'},{label:'könnyedén', value:'Bite-ek'},{label:'mindennap', value:'Menük'}],
       features:[{icon:'fa-blender', title:'Smoothie-k', text:'Friss gyümölcsből.'},{icon:'fa-mug-hot', title:'Shake-ek', text:'Fehérje, energia, regeneráció.'},{icon:'fa-utensils', title:'Bite-ek', text:'Könnyű, tápláló ételek.'},{icon:'fa-bowl-food', title:'Egészséges menük', text:'Fit és kiegyensúlyozott választék.'}],
@@ -118,7 +119,7 @@ export default {
       sections:[],
     },
     departify: {
-      slug:'departify', href:'/departify/', eyebrow:'Külön digitális ágazat', logo:'DEPARTIFY', logoSub:'Business Operating System', title:'Business Operating System vállalkozásoknak.', lead:'A Departify a ReComplex teljesen elkülönülő digitális ágazata: AI-alapú üzleti operációs rendszer, ahol a digitális csapat dolgozik, a tulajdonos pedig jóváhagy.', image:'assets/img/departify-logo-circle.png', fit:'contain', color:'violet', separate:true,
+      slug:'departify', href:'/departify/', eyebrow:'Külön digitális ágazat', logo:'DEPARTIFY', logoSub:'Business Operating System', title:'Business Operating System vállalkozásoknak.', lead:'A Departify először megismeri a vállalkozásod működését, majd az elemzés alapján javasol intelligens üzleti részlegeket. A döntés és a jóváhagyás nálad marad.', image:'assets/img/departify-logo-circle.png', fit:'contain', color:'violet', separate:true,
       ctas:[{label:'departify.app', icon:'fa-globe', primary:true},{label:'Powered by ReComplex', icon:'fa-bolt', primary:false}],
       stats:[{label:'Business Health', value:'92%'},{label:'Osztályok', value:'6'},{label:'AI Assistant', value:'24/7'},{label:'Folyamatok', value:'automatizálva'}],
       features:[{icon:'fa-bullhorn', title:'Marketing', text:'Kampányok, tartalom, jóváhagyás.'},{icon:'fa-chart-line', title:'Sales', text:'Értékesítés és ügyfélkezelés.'},{icon:'fa-gear', title:'Operations', text:'Működési folyamatok.'},{icon:'fa-clipboard', title:'Administration', text:'Adminisztráció és dokumentumok.'},{icon:'fa-pen-nib', title:'Content', text:'Tartalomkészítés és ütemezés.'},{icon:'fa-headset', title:'Customer Care', text:'Ügyfélszolgálat és támogatás.'}],
