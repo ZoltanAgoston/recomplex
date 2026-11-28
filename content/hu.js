@@ -1,268 +1,248 @@
-export default {
-  code: 'hu',
-  htmlLang: 'hu',
-  url: '/hu/',
-  legalUrl: '/legal/hu/',
-  locale: 'hu_HU',
-
-  seo: {
-    title: 'ReComplex Kft — Komplex szolgáltatások, egy márka alatt',
-    description:
-      'A ReComplex Kft komplex szolgáltatásokat épít: ReActive Fitness GYM, ReMovePain, ReSauna, ReFuel, valamint a Departify digitális üzleti rendszer. A szolgáltatási ágak jelenleg fejlesztés alatt állnak.',
-    ogAlt: 'ReComplex Kft — komplex szolgáltatások Magyarországon',
-  },
-
-  ui: {
-    skip: 'Ugrás a tartalomra',
-    menu: 'Menü',
-    close: 'Bezárás',
-    language: 'Nyelv',
-    headerCta: 'Kapcsolat',
-    headerCtaHref: '#contact',
-  },
-
+const shared = {
+  brand: 'ReComplex',
+  legalLine: 'ReComplex Kft · Dunaszeg, Magyarország',
+  email: 'hello@recomplex.hu',
+  domain: 'recomplex.hu',
+  footerNote: 'A szolgáltatási ágak jelenleg kialakítás / fejlesztés alatt állnak.',
   nav: [
-    { label: 'Rólunk', href: '#about' },
-    { label: 'Szolgáltatások', href: '#services' },
-    { label: 'Departify', href: '#departify' },
-    { label: 'Partner', href: '#partner' },
+    { label: 'Főoldal', href: '/' },
+    { label: 'ReActive', href: '/reactive/' },
+    { label: 'ReMovePain', href: '/removepain/' },
+    { label: 'ReSauna', href: '/resauna/' },
+    { label: 'ReFuel', href: '/refuel/' },
+    { label: 'Departify', href: '/departify/' },
   ],
+};
 
-  languages: [
-    { code: 'en', label: 'English', href: '/' },
-    { code: 'hu', label: 'Magyar', href: '/hu/' },
-    { code: 'ro', label: 'Română', href: '/ro/' },
-    { code: 'es', label: 'Español', href: '/es/' },
+const legal = {
+  title: 'Jogi tájékoztató',
+  intro: 'A weboldal üzemeltetőjének és az adatkezelés alapvető információinak összefoglalója.',
+  updated: 'Utolsó frissítés: 2026. november 28.',
+  sections: [
+    {
+      h: 'Üzemeltető',
+      p: [
+        'ReComplex Kft (Trading and Services Limited Liability)',
+        'Székhely: Deák Ferenc utca 13, 9174 Dunaszeg, Magyarország',
+        'Cégjegyzékszám: 0809012945 · Adószám: 10702545-2-08 · EU VAT: HU10702545',
+        'Illetékes hatóság: 08 – Győr-Moson-Sopron Vármegyei Adó- és Vámigazgatóság',
+        'Tulajdonos: Ágoston Zoltán · E-mail: hello@recomplex.hu',
+      ],
+    },
+    {
+      h: 'Tartalom és felelősség',
+      p: [
+        'A weboldalon szereplő információk tájékoztató jellegűek. A „Coming Soon” / „Kialakítás alatt” jelölésű szolgáltatások még nem elérhetők.',
+        'A tartalom pontosságára törekszünk, de a teljességért és aktualitásért felelősséget nem vállalunk.',
+      ],
+    },
+    {
+      h: 'Adatvédelem és sütik',
+      p: [
+        'Személyes adatot csak a kapcsolatfelvételhez és a weboldal működéséhez szükséges mértékben kezelünk, a GDPR szerint.',
+        'A weboldal nem használ hirdetési/profilozó sütiket. Kapcsolat: hello@recomplex.hu',
+      ],
+    },
   ],
+};
 
-  hero: {
-    eyebrow: 'ReComplex Kft · Dunaszeg, Magyarország',
-    titleLead: 'Komplex szolgáltatások.',
-    titleAccent: 'Egy helyen.',
-    lead:
-      'A ReComplex olyan vállalkozás, amely több, egymást erősítő szolgáltatási ágat épít egy közös márka alá — a mozgástól és regenerációtól az egészséges étkezésen át a digitális üzleti megoldásokig.',
-    ctaPrimary: 'Szolgáltatások',
-    ctaSecondary: 'Kapcsolatfelvétel',
-    note: 'A szolgáltatási ágak jelenleg fejlesztés és kialakítás alatt állnak — hamarosan érkeznek.',
-    image: 'assets/img/upload-2.png',
-    imageAlt: 'ReComplex vizuális arculat',
-    badge: 'Kialakítás alatt',
+export default {
+  ...shared,
+  legal,
+  seo: {
+    title: 'ReComplex — Komplex szolgáltatások egy márka alatt',
+    description: 'A ReComplex több szolgáltatási ágat fog össze: ReActive Fitness GYM, ReMovePain, ReSauna, ReFuel és Departify. Modern, komplex ökoszisztéma – kialakítás alatt.',
   },
-
-  about: {
-    eyebrow: 'Rólunk',
-    title: 'Egy márka, több jól felépített szolgáltatási ág.',
-    lead:
-      'A ReComplex célja, hogy átgondolt, minőségi és egymással is összekapcsolható szolgáltatásokat hozzon létre. Minden ág önálló értéket ad, együtt pedig egy koherens ökoszisztémát alkotnak.',
-    points: [
-      {
-        kicker: '01 / Vízió',
-        title: 'Komplex szemlélet',
-        body:
-          'Nem elszigetelt szolgáltatásokat építünk, hanem olyan területeket, amelyek támogatják egymást: mozgás, regeneráció, táplálkozás és digitális működés.',
-      },
-      {
-        kicker: '02 / Minőség',
-        title: 'Tudatos felépítés',
-        body:
-          'Minden szolgáltatási ág külön koncepcióval, saját arculattal és világos ügyfélélménnyel készül — nem sablonból, hanem céllal.',
-      },
-      {
-        kicker: '03 / Jövő',
-        title: 'Folyamatosan bővülő ökoszisztéma',
-        body:
-          'A ReComplex ágai lépésről lépésre indulnak. Ami most kialakítás alatt áll, hamarosan valós, elérhető szolgáltatásként jelenik meg.',
-      },
+  home: {
+    eyebrow: 'ReComplex · Komplex ökoszisztéma',
+    title: 'Egy márka. Több részleg. Egy közös irány.',
+    lead: 'A ReComplex komplex szolgáltatásokat épít: mozgás, regeneráció, fájdalommentes élet, egészséges táplálkozás és digitális üzleti megoldások. Minden részleg külön ágazatként, közös minőségi szemlélettel épül.',
+    primaryCta: { label: 'Részlegek megtekintése', href: '#reszlegek' },
+    secondaryCta: { label: 'Kapcsolat', href: '#kapcsolat' },
+    heroImage: 'assets/img/upload-2.png',
+    stats: [
+      { value: '5', label: 'szolgáltatási ág' },
+      { value: '1', label: 'közös márka' },
+      { value: 'HU', label: 'magyar fókusz' },
     ],
-  },
-
-  services: {
-    eyebrow: 'Szolgáltatások',
-    title: 'ReComplex szolgáltatási ágak',
-    lead:
-      'Négy, egymást kiegészítő terület — a fizikai jólléttől az egészséges táplálkozásig. Minden ág jelenleg fejlesztés alatt áll.',
-    items: [
+    divisions: [
       {
-        brand: 'ReActive',
-        title: 'ReActive Fitness GYM',
-        body:
-          'Modern edzőtér koncepció, amely a funkcionális edzést, az erőfejlesztést és a tudatos mozgást helyezi középpontba. Egy hely, ahol a teljesítmény és a jóllét találkozik.',
+        slug: 'reactive',
+        name: 'ReActive Fitness GYM',
+        short: 'Edzés, erő, funkcionális mozgás.',
+        desc: 'Modern edzőtér-koncepció, ahol a teljesítmény, a tudatos mozgás és a jóllét találkozik.',
+        href: '/reactive/',
         image: 'assets/img/upload-1.png',
-        imageAlt: 'ReActive Fitness GYM',
-        status: 'Coming Soon',
-        href: '',
-        linkLabel: 'Kialakítás alatt',
+        status: 'Kialakítás alatt',
       },
       {
-        brand: 'ReMovePain',
-        title: 'ReMovePain',
-        body:
-          'Személyre szabott gyógytorna és fizioterápiás megközelítés a fájdalommentes mozgásért. A cél: visszaadni a mozgás szabadságát, szakszerű és emberközpontú támogatással.',
+        slug: 'removepain',
+        name: 'ReMovePain',
+        short: 'Gyógytorna és fájdalommentes mozgás.',
+        desc: 'Személyre szabott fizioterápia és gyógytorna a mozgás szabadságának visszaadásáért.',
+        href: '/removepain/',
         image: 'assets/img/upload-3.png',
-        imageAlt: 'ReMovePain gyógytorna és fizioterápia',
-        status: 'Coming Soon',
-        href: 'https://removepain.hu',
-        linkLabel: 'removepain.hu',
+        status: 'Kialakítás alatt',
       },
       {
-        brand: 'ReSauna',
-        title: 'ReSauna',
-        body:
-          'Prémium szauna és regenerációs élmény, amely a testedzés utáni feltöltődést és a tudatos pihenést támogatja. A regeneráció nem extra — a folyamat része.',
+        slug: 'resauna',
+        name: 'ReSauna',
+        short: 'Regeneráció, szauna, feltöltődés.',
+        desc: 'Prémium szauna- és regenerációs élmény, ami az aktív életmód természetes része.',
+        href: '/resauna/',
         image: 'assets/img/upload-4.png',
-        imageAlt: 'ReSauna regeneráció',
-        status: 'Coming Soon',
-        href: '',
-        linkLabel: 'Kialakítás alatt',
+        status: 'Kialakítás alatt',
       },
       {
-        brand: 'ReFuel',
-        title: 'ReFuel',
-        body:
-          'Egészséges ételek és italok street food formában — gyorsan, tudatosan, kompromisszumok nélkül. Táplálás, ami illeszkedik az aktív életmódhoz.',
+        slug: 'refuel',
+        name: 'ReFuel',
+        short: 'Egészséges street food és italok.',
+        desc: 'Tudatos, gyors, egészséges ételek és italok – kompromisszumok nélkül.',
+        href: '/refuel/',
         image: 'assets/img/upload-5.png',
-        imageAlt: 'ReFuel egészséges street food',
-        status: 'Coming Soon',
-        href: '',
-        linkLabel: 'Kialakítás alatt',
+        status: 'Kialakítás alatt',
+      },
+      {
+        slug: 'departify',
+        name: 'Departify',
+        short: 'Digitális üzleti rendszer. Powered by ReComplex.',
+        desc: 'Teljesen elkülönülő digitális ágazat: AI-alapú üzleti operációs rendszer vállalkozásoknak.',
+        href: '/departify/',
+        image: 'assets/img/upload-2.png',
+        status: 'Külön ágazat',
+        accent: true,
       },
     ],
+    about: {
+      title: 'Mi a ReComplex?',
+      lead: 'A ReComplex nem egyetlen szolgáltatás, hanem egy gondosan felépített ökoszisztéma. A cél: olyan részlegeket létrehozni, amelyek önállóan is erősek, együtt pedig teljes, komplex élményt adnak.',
+      points: [
+        { title: 'Komplex szemlélet', text: 'Mozgás, regeneráció, táplálkozás és digitális működés – egy közös rendszerben gondolkodva.' },
+        { title: 'Külön részlegek', text: 'Minden ág saját identitást, saját oldalt és saját fókuszt kap, mégis a ReComplex minőséget képviseli.' },
+        { title: 'Folyamatos építés', text: 'A részlegek jelenleg kialakítás alatt állnak. A cél egy prémium, jól működő szolgáltatási háló.' },
+      ],
+    },
+    contact: {
+      title: 'Kapcsolat',
+      lead: 'Érdekel a ReComplex vagy valamelyik részleg? Írj nekünk.',
+      email: 'hello@recomplex.hu',
+      partner: 'Digitális kivitelező partner: OMTG',
+      partnerHref: 'https://omtg.hu',
+    },
   },
-
-  departify: {
-    eyebrow: 'Digitális ágazat',
-    title: 'Departify — a digitális üzleti rendszer.',
-    lead:
-      'A Departify a ReComplex teljesen elkülönülő digitális ágazata: egy üzleti operációs rendszer, ahol digitális osztályok végzik a munkát, a tulajdonos pedig jóváhagyja, ami fontos. Powered by ReComplex.',
-    points: [
-      'CRM, feladatok, tartalom és működési folyamatok egy helyen',
-      'Digitális csapat, amely a háttérmunkát átveszi',
-      'A tulajdonos mindig kontrollban marad a jóváhagyásokkal',
-      'Külön termék, külön arculat — ReComplex alapokon',
-    ],
-    cta: 'Megnézem a Departify-t',
-    powered: 'Powered by ReComplex',
-    badge: 'Külön ágazat',
-    image: 'assets/img/upload-1.png',
-    imageAlt: 'Departify digitális üzleti rendszer',
-  },
-
-  partner: {
-    eyebrow: 'Kivitelezés & partner',
-    title: 'Technológiai háttér és megvalósítás.',
-    lead:
-      'A ReComplex digitális megjelenésének és technológiai kivitelezésének partnere az OMTG — a koncepciótól a működő megoldásokig.',
-    name: 'OMTG',
-    role: 'Partner cég · kivitelező · digitális megoldások',
-    body:
-      'Az OMTG (One Man Tech Guru) felel a ReComplex webes megjelenéséért, technológiai megvalósításáért és digitális infrastruktúrájáért. Gyors, modern és fenntartható megoldásokkal támogatja a márkaépítést.',
-    cta: 'omtg.hu megnyitása',
-    points: [
-      {
-        title: 'Web & fejlesztés',
-        body: 'Modern weboldalak, landingek és digitális rendszerek tervezése és kivitelezése.',
-      },
-      {
-        title: 'Infrastruktúra',
-        body: 'Domain, hosting, deployment és technikai üzemeltetés egy kézben.',
-      },
-      {
-        title: 'Stratégiai partner',
-        body: 'Nem csak kivitelező, hanem technológiai partner a ReComplex építésében.',
-      },
-    ],
-  },
-
-  contact: {
-    eyebrow: 'Kapcsolat',
-    title: 'Építjük a ReComplexet.',
-    lead:
-      'A szolgáltatási ágak jelenleg kialakítás alatt állnak. Ha érdekel a ReComplex, a Departify, vagy partnerségben gondolkodsz, keress minket.',
-    email: 'hello@recomplex.hu',
-    ctaPrimary: 'Írok e-mailt',
-    ctaSecondary: 'OMTG weboldal',
-    note: 'ReComplex Kft · Dunaszeg, Magyarország · Partner: OMTG',
-  },
-
-  footer: {
-    blurb:
-      'A ReComplex Kft komplex szolgáltatásokat épít egy közös márka alá — mozgás, regeneráció, táplálkozás és digitális megoldások.',
-    legalTitle: 'Tájékoztató',
-    legalRows: [
-      { label: 'Cégnév', value: 'ReComplex Kft (Trading and Services Limited Liability)' },
-      { label: 'Cégjegyzékszám', value: '0809012945' },
-      { label: 'Adószám', value: '10702545-2-08' },
-      { label: 'Közösségi adószám', value: 'HU10702545' },
-      { label: 'Székhely', value: 'Deák Ferenc utca 13, 9174 Dunaszeg, Magyarország' },
-      { label: 'Illetékes hatóság', value: '08 – Győr-Moson-Sopron Vám- és Pénzügyi Főosztály' },
-      { label: 'Tulajdonos', value: 'Ágoston Zoltán' },
-      { label: 'E-mail', value: 'hello@recomplex.hu', href: 'mailto:hello@recomplex.hu' },
-    ],
-    product: 'Departify',
-    productHref: 'https://departify.app',
-    productHrefLabel: 'departify.app',
-    productNote: 'A Departify a ReComplex digitális ágazata. Powered by ReComplex.',
-    rights: 'Minden jog fenntartva.',
-    backToTop: 'Vissza a tetejére',
-  },
-
-  legal: {
-    title: 'Tájékoztató',
-    intro:
-      'Ez a tájékoztató elmondja, ki működteti ezt a weboldalt, hogyan ér elhetsz minket, és hogyan kezeljük a rajta keresztül hozzánk érkező adatokat.',
-    sections: [
-      {
-        h: 'Szolgáltató',
-        p: [
-          'A weboldalt a ReComplex Kft (Trading and Services Limited Liability) működteti, amely Magyarországon bejegyzett társaság.',
-          'Székhely: Deák Ferenc utca 13, 9174 Dunaszeg, Magyarország.',
-          'Cégjegyzékszám: 0809012945. Adószám: 10702545-2-08. Közösségi adószám: HU10702545.',
-          'Illetékes hatóság: 08 – Győr-Moson-Sopron Vám- és Pénzügyi Főosztály.',
-          'Tulajdonos: Ágoston Zoltán. E-mail: hello@recomplex.hu',
-        ],
-      },
-      {
-        h: 'A tartalomért felelős',
-        p: [
-          'Ágoston Zoltán, a ReComplex Kft tulajdonosa felel a weboldal szerkesztői tartalmáért a 2008. évi XCVIII. törvény 18. § (2) bekezdése szerint.',
-        ],
-      },
-      {
-        h: 'Termékek és védjegyek',
-        p: [
-          'A Departify és az ahhoz tartozó név és jelek a ReComplex Kft saját terméke. A „Departify” elnevezés itt ezt a terméket jelöli, és harmadik felek nem használhatják úgy, mintha támogatásról vagy kapcsolatról szólna, az írásos hozzájárulásunk nélkül.',
-          'Az ezen a weboldalon említett harmadik felek nevei az adott tulajdonosaiké, és kizárólag tényszerű említésre használjuk őket.',
-        ],
-      },
-      {
-        h: 'Tartalmi felelősség',
-        p: [
-          'A weboldal tartalmát gondoskodással készítjük, de nem garantáljuk, hogy teljes, aktuális vagy hibamentes. A „Coming Soon” / „Kialakítás alatt” jelölésű szolgáltatások még nem elérhetők.',
-          'A közzétett információk általános jellegűek, és nem minősülnek jogi, adózási, számviteli vagy befektetési tanácsadásnak.',
-        ],
-      },
-      {
-        h: 'Adatvédelem',
-        p: [
-          'Személyes adatot csak akkor kezelünk, ha ez a weboldal működtetéséhez és a kéréseid megválaszolásához szükséges, az (EU) 2016/679 rendelet (GDPR) szerint.',
-          'Amikor írsz nekünk, a válaszadáshoz az e-mail-címedet és az üzeneted tartalmát használjuk.',
-          'Jogod van a hozzáféréshez, a helyesbítéshez, a törléshez, a korlátozáshoz és a kezelés elleni tiltakozáshoz, valamint panaszt tehet a Nemzeti Adatvédelmi és Információszabadság Hatóságnál (www.naih.hu).',
-          'A személyes adataidhoz kapcsolódó ügyeket a hello@recomplex.hu címre írd.',
-        ],
-      },
-      {
-        h: 'Sütik',
-        p: [
-          'A weboldal nem használ hirdetési, profilalkotási vagy analitikai sütiket. Csak az oldalak kiszolgálásához szükséges technikai adatok kerülnek feldolgozásra.',
-        ],
-      },
-      {
-        h: 'Alkalmazandó jog',
-        p: [
-          'E tájékoztatóra a magyar jog az irányadó. Ha a fogyasztó lakóhelye másik uniós tagállamban van, az állam fogyasztóvédelmi kötelező szabályai változatlanul érvényesek.',
-        ],
-      },
-    ],
-    updated: 'Utolsó frissítés: 2026. november 28.',
+  pages: {
+    reactive: {
+      slug: 'reactive',
+      href: '/reactive/',
+      menu: 'ReActive',
+      eyebrow: 'ReComplex részleg',
+      title: 'ReActive Fitness GYM',
+      subtitle: 'Edzés. Erő. Tudatos mozgás.',
+      lead: 'A ReActive Fitness GYM a ReComplex mozgásra és teljesítményre épülő részlege. Modern edzőtér-koncepció, ahol a funkcionális edzés, az erőfejlesztés és a jóllét kéz a kézben jár.',
+      image: 'assets/img/upload-1.png',
+      status: 'Kialakítás alatt',
+      highlights: [
+        { title: 'Funkcionális edzés', text: 'A mindennapi mozgásminőséget és teljesítményt fejlesztő edzésprogramok.' },
+        { title: 'Erő & kondíció', text: 'Tudatos erőfejlesztés, progresszív terhelés és személyre szabható célok.' },
+        { title: 'Közösség & motiváció', text: 'Olyan tér, ahol a következetesség és a fejlődés természetes.' },
+      ],
+      details: [
+        'Modern edzőgép- és szabad súlyos zóna tervezése',
+        'Funkcionális és erőalapú edzéskoncepció',
+        'A ReComplex ökoszisztémához kapcsolódó regenerációs és táplálkozási irányok',
+      ],
+      cta: { label: 'Vissza a főoldalra', href: '/' },
+    },
+    removepain: {
+      slug: 'removepain',
+      href: '/removepain/',
+      menu: 'ReMovePain',
+      eyebrow: 'ReComplex részleg',
+      title: 'ReMovePain',
+      subtitle: 'Mozogj újra fájdalom nélkül.',
+      lead: 'A ReMovePain a ReComplex regenerációs és mozgásterápiás részlege. Személyre szabott gyógytorna és fizioterápiás megközelítés a fájdalommentes, szabad mozgásért.',
+      image: 'assets/img/upload-3.png',
+      status: 'Kialakítás alatt',
+      external: { label: 'removepain.hu', href: 'https://removepain.hu' },
+      highlights: [
+        { title: 'Személyre szabott terápia', text: 'Egyéni állapotfelmérésre épülő, célzott kezelési és mozgásprogram.' },
+        { title: 'Gyógytorna fókusz', text: 'Állapotfelmérés, mozgásterápia és a fájdalom okának kezelése, nem csak tüneti szinten.' },
+        { title: 'Szakmai támogatás', text: 'Emberközpontú, szakszerű kísérés a mozgás szabadságának visszaszerzéséhez.' },
+      ],
+      details: [
+        'Gyógytorna és fizioterápiás állapotfelmérés',
+        'Személyre szabott kezelési terv',
+        'Kapcsolódás: removepain.hu – a részleg önálló oldala',
+      ],
+      cta: { label: 'Megnézem a removepain.hu-t', href: 'https://removepain.hu', external: true },
+    },
+    resauna: {
+      slug: 'resauna',
+      href: '/resauna/',
+      menu: 'ReSauna',
+      eyebrow: 'ReComplex részleg',
+      title: 'ReSauna',
+      subtitle: 'Regeneráció. Hő. Feltöltődés.',
+      lead: 'A ReSauna a ReComplex regenerációs részlege. Prémium szaunaélmény, amely támogatja a testedzés utáni visszatöltődést, a stresszoldást és a tudatos pihenést.',
+      image: 'assets/img/upload-4.png',
+      status: 'Kialakítás alatt',
+      highlights: [
+        { title: 'Prémium szaunaélmény', text: 'Nyugodt, igényes környezet a testi-lelki regenerációhoz.' },
+        { title: 'Regeneráció fókusz', text: 'A szauna nem extra, hanem az aktív életmód és edzés természetes kiegészítője.' },
+        { title: 'Tudatos pihenés', text: 'Lelassulás, feltöltődés, jobb közérzet – strukturáltan beépítve a napba.' },
+      ],
+      details: [
+        'Szauna és regenerációs koncepció kialakítása',
+        'Kapcsolódás a ReActive edzésprogramokhoz',
+        'Prémium, tiszta, modern környezet',
+      ],
+      cta: { label: 'Vissza a főoldalra', href: '/' },
+    },
+    refuel: {
+      slug: 'refuel',
+      href: '/refuel/',
+      menu: 'ReFuel',
+      eyebrow: 'ReComplex részleg',
+      title: 'ReFuel',
+      subtitle: 'Egészséges energia. Street food formában.',
+      lead: 'A ReFuel a ReComplex táplálkozási részlege: egészséges ételek és italok, gyorsan, tudatosan, street food stílusban. Olyan választás, ami támogatja az aktív életmódot.',
+      image: 'assets/img/upload-5.png',
+      status: 'Kialakítás alatt',
+      highlights: [
+        { title: 'Egészséges street food', text: 'Gyors, finom és tudatos ételek – kompromisszumok nélkül.' },
+        { title: 'Funkcionális italok', text: 'Frissítők és italok, amelyek illeszkednek a mozgás és regeneráció mellé.' },
+        { title: 'Aktív életmódhoz tervezve', text: 'Táplálás, ami nem hátráltat, hanem támogat.' },
+      ],
+      details: [
+        'Egészséges étel- és italkoncepció',
+        'Street food formátum, gyors kiszolgálással',
+        'Összhang a ReActive, ReMovePain és ReSauna részlegekkel',
+      ],
+      cta: { label: 'Vissza a főoldalra', href: '/' },
+    },
+    departify: {
+      slug: 'departify',
+      href: '/departify/',
+      menu: 'Departify',
+      eyebrow: 'Külön digitális ágazat',
+      title: 'Departify',
+      subtitle: 'Az üzleti operációs rendszer. Powered by ReComplex.',
+      lead: 'A Departify a ReComplex teljesen elkülönülő digitális ágazata. Nem fitness, nem vendéglátás – hanem egy AI-alapú üzleti rendszer, ahol digitális osztályok végzik a munkát, a tulajdonos pedig jóváhagyja, ami fontos.',
+      image: 'assets/img/upload-2.png',
+      status: 'Powered by ReComplex',
+      external: { label: 'departify.app', href: 'https://departify.app' },
+      highlights: [
+        { title: 'Digitális osztályok', text: 'Marketing, értékesítés, adminisztráció és további üzleti feladatok AI-támogatással.' },
+        { title: 'Jóváhagyás-alapú kontroll', text: 'A rendszer dolgozik, de a fontos döntések mindig az embernél maradnak.' },
+        { title: 'Teljesen külön ágazat', text: 'A Departify önálló termék és márka, amelyet a ReComplex fejleszt és üzemeltet.' },
+      ],
+      details: [
+        'AI-alapú üzleti operációs rendszer kis- és középvállalkozásoknak',
+        'Önálló termék: departify.app',
+        'A ReComplex digitális/technológiai ágazata',
+      ],
+      cta: { label: 'Megnyitom a departify.app-ot', href: 'https://departify.app', external: true },
+      separate: true,
+    },
   },
 };

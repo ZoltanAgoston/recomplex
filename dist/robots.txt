@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://recomplex.hu/sitemap.xml
