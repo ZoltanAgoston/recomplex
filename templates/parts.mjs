@@ -59,7 +59,7 @@ export function header(c, base = '') {
   return `  <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="${attr(base)}" aria-label="ReComplex Kft">
-        <img class="brand__mark" src="${attr(base)}assets/img/rcx-mark-color.png" alt="" width="52" height="22">
+        <img class="brand__mark" src="${attr(base)}assets/img/rcx-mark-color.png" alt="" width="44" height="44">
         <span class="brand__name"><em>Re</em>Complex<span> Kft</span></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-label="${attr(c.ui.menu)}"><span></span></button>
@@ -97,7 +97,7 @@ export function footer(c, base = '') {
     <div class="wrap">
       <div class="footer__top">
         <div class="footer__brand">
-          <img class="footer__logo" src="${attr(base)}assets/img/rcx-mark-color.png" alt="ReComplex Kft" width="72" height="31">
+          <img class="footer__logo" src="${attr(base)}assets/img/rcx-mark-color.png" alt="ReComplex Kft" width="56" height="56">
           <p class="footer__blurb">${esc(c.footer.blurb)}</p>
           <p class="footer__product"><strong>${esc(c.footer.product)}</strong> · <a href="https://departify.app">departify.app</a><br><span class="mono">${esc(c.footer.productNote)}</span></p>
         </div>

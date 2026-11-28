@@ -262,7 +262,7 @@ p { margin: 0; text-wrap: pretty; }
   gap: 12px;
   flex-shrink: 0;
 }
-.brand__mark { width: 52px; height: auto; }
+.brand__mark { width: 44px; height: 44px; }
 .brand__name {
   font-family: var(--font-display);
   font-weight: 700;
@@ -979,7 +979,7 @@ p { margin: 0; text-wrap: pretty; }
   border-bottom: 1px solid var(--line-d);
 }
 .footer__brand { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
-.footer__logo { width: 72px; }
+.footer__logo { width: 56px; height: 56px; }
 .footer__blurb { color: var(--on-dark-2); font-size: 0.92rem; max-width: 42ch; }
 .footer__legal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 32px; }
 .legal-row { display: flex; flex-direction: column; gap: 3px; }
@@ -1105,7 +1105,7 @@ p { margin: 0; text-wrap: pretty; }
   .cta__actions .btn { width: 100%; justify-content: center; }
   .queue__text { flex-direction: column; gap: 5px; align-items: flex-start; }
   .queue__label { white-space: normal; }
-  .brand__mark { width: 42px; }
+  .brand__mark { width: 36px; height: 36px; }
 }
 
 /* ------------------------------------------------------ reduced motion -- */
