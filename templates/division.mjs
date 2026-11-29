@@ -4,6 +4,7 @@ import { head, header, footer, colorMap } from './parts.mjs';
 export function renderDivision(site, page, { base = '', path = '/' }) {
   const col = colorMap[page.color] || colorMap.sky;
   const isDep = !!page.separate;
+  const isFitness = page.slug === "reactive";
   const mailto = `mailto:${site.email}?subject=${encodeURIComponent(page.logo + ' – érdeklődés')}`;
 
   const ctas = (page.ctas || []).map((b, i) => {
@@ -102,6 +103,7 @@ ${header(site, path, base)}
         <p class="text-slate-600 text-lg leading-relaxed mb-7 max-w-xl">${esc(page.lead)}</p>
         <div class="flex flex-wrap gap-3">${ctas}</div>
         ${status}
+        ${isFitness ? `<div class="mt-6 rounded-2xl bg-orange-50 border border-orange-200 p-4 flex gap-4 items-center"><span class="text-4xl font-black text-orange-600">24/7</span><div><b class="text-slate-900">Személyzet nélküli, önkiszolgáló fitness</b><p class="text-sm text-slate-600">Tervezett nyitvatartás: hétfőtől vasárnapig, 0–24 óráig.</p></div></div>` : ""}
       </div>
       <div class="relative">
         ${heroMedia}
@@ -131,6 +133,7 @@ ${specialties ? `<section id="szakertuletek" class="py-14 bg-white border-y bord
   </div>
 </section>` : ''}
 
+${isFitness ? `<section class="py-10"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="grid lg:grid-cols-2 gap-6"><div class="bg-white rounded-3xl p-8 border border-slate-200 soft-shadow"><h2 class="text-2xl font-black mb-5">Hogyan működik a tervezett önkiszolgáló gym?</h2><div class="space-y-5">${[{t:"01 · Válaszd meg az edzésidődet",d:"Bármely napszakban, a saját időbeosztásod szerint."},{t:"02 · Önálló belépés",d:"A személyzet nélküli működéshez illeszkedő beléptetési megoldás kialakítás alatt."},{t:"03 · Edzés saját ritmusban",d:"A tervezett edzőtér önálló használatra készül."}].map(x=>`<div><h3 class="font-bold text-orange-700">${x.t}</h3><p class="text-slate-600 text-sm">${x.d}</p></div>`).join("")}</div></div><div class="bg-slate-900 text-white rounded-3xl p-8"><p class="text-orange-300 font-bold text-xs tracking-widest mb-3">HAMAROSAN</p><h2 class="text-3xl font-black mb-4">A szabadság az edzés része.</h2><p class="text-slate-300 mb-6">A nyitás időpontja, a tagsági feltételek, az árak és a pontos beléptetési rendszer később kerülnek közzétételre.</p><a class="inline-flex bg-orange-600 rounded-xl px-5 py-3 font-bold" href="${attr(mailto)}">Érdeklődés a nyitásról</a></div></div></div></section>` : ""}
 ${doctor}
 
 <section class="py-10">

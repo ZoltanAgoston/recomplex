@@ -5,7 +5,7 @@ export function renderHome(site, { base = '', path = '/' }) {
   const h = site.home;
   const c = site.cards;
 
-  const cards = Object.entries(c).map(([key, card]) => {
+  const cards = Object.entries(c).filter(([key])=>key!=='departify').map(([key, card]) => {
     const col = colorMap[card.color] || colorMap.sky;
     const isCover = card.fit === 'cover';
     const isDep = key === 'departify';
@@ -22,7 +22,7 @@ export function renderHome(site, { base = '', path = '/' }) {
     <a href="${attr(base + card.href.replace(/^\//,''))}" class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 soft-shadow card-hover group">
       <div class="relative h-44 flex items-center justify-center ${(isCover || isDep) ? '' : `bg-gradient-to-br ${col.soft} to-white p-6`}">
         ${media}
-        <span class="absolute top-3 right-3 bg-white/90 backdrop-blur text-[9px] font-bold tracking-[0.14em] text-slate-500 px-2.5 py-1 rounded-full border border-slate-200/80">HAMAROSAN</span>
+        <span class="absolute top-3 right-3 bg-white/90 backdrop-blur text-[9px] font-bold tracking-[0.14em] text-slate-500 px-2.5 py-1 rounded-full border border-slate-200/80">${key==='removepain'?'ELÉRHETŐ':'HAMAROSAN'}</span>
       </div>
       <div class="p-5">
         <h3 class="text-lg font-extrabold text-slate-900 mb-1">${esc(card.name)}</h3>
@@ -50,48 +50,26 @@ export function renderHome(site, { base = '', path = '/' }) {
 <body class="bg-slate-50 text-slate-900 antialiased">
 ${header(site, path, base)}
 
-<section class="hero-mesh relative overflow-hidden">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 lg:pt-14 lg:pb-24">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-      <div>
-        <p class="text-xs font-extrabold tracking-[0.2em] text-slate-500 mb-4">${esc(h.eyebrow)}</p>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05] text-slate-900 mb-3">
-          ${esc(h.titleLine1)}<br>${esc(h.titleLine2)}<br><span class="gradient-text">${esc(h.titleAccent)}</span>
-        </h1>
-        <p class="text-slate-600 text-lg leading-relaxed max-w-xl mb-8">${esc(h.lead)}</p>
-        <div class="flex flex-wrap gap-3">
-          <a href="${attr(h.ctaPrimary.href)}" class="bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white font-semibold px-7 py-3.5 rounded-xl shadow-lg shadow-blue-500/25 transition-all flex items-center gap-2">${esc(h.ctaPrimary.label)} <i class="fa-solid fa-arrow-right text-xs"></i></a>
-          <a href="${attr(h.ctaSecondary.href)}" class="bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-semibold px-7 py-3.5 rounded-xl transition-all flex items-center gap-2">${esc(h.ctaSecondary.label)} <i class="fa-regular fa-circle-question"></i></a>
-        </div>
-      </div>
-      <div class="relative">
-        <div class="relative rounded-[2rem] overflow-hidden soft-shadow border border-slate-200/80 bg-white">
-          <img src="${attr(base + 'assets/img/home-hero.jpg')}" alt="ReComplex 3D karakter és színes szolgáltatási ökoszisztéma" class="w-full h-[430px] lg:h-[500px] object-cover">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"></div>
-        </div>
-        <div class="absolute -bottom-5 -left-2 sm:-left-5 bg-white rounded-2xl soft-shadow border border-slate-100 px-4 py-3 flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-500 flex items-center justify-center"><i class="fa-solid fa-shield-heart"></i></div>
-          <div>
-            <p class="text-[9px] text-slate-400 font-bold tracking-[0.14em]">SZOLGÁLTATÁSOK</p>
-            <p class="text-xs font-extrabold text-slate-900">Kialakítás alatt</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="hero-mesh py-10 lg:py-14">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-3xl mx-auto mb-8"><p class="text-xs font-bold tracking-widest text-slate-500 mb-3">RECOMPLEX KFT.</p><h1 class="text-4xl sm:text-5xl font-black tracking-tight">Két üzletág. <span class="gradient-text">Egy közös szemlélet.</span></h1><p class="text-slate-600 mt-4">Életminőség és vállalati innováció – válaszd ki, melyik terület érdekel.</p></div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<article class="rounded-3xl bg-white overflow-hidden border border-orange-100 soft-shadow flex flex-col"><div class="relative"><img src="${attr(base)}assets/img/reactive-content.jpg" alt="ReActive fitness – tervezett edzőtermi környezet" class="w-full h-64 sm:h-80 object-cover"><span class="absolute top-4 left-4 bg-white/95 rounded-full px-4 py-2 text-orange-700 text-sm font-bold"><i class="fa-solid fa-clock mr-2"></i>24/7 · tervezett nyitvatartás</span></div><div class="p-6 sm:p-8 flex-1"><p class="text-orange-600 font-bold text-xs tracking-widest mb-2">HEALTH & FITNESS</p><h2 class="text-3xl font-black mb-3">Egészség és fitness</h2><p class="text-slate-600 mb-5">Személyzet nélküli, önkiszolgáló fitness, fizioterápia, regeneráció és egészségtudatos táplálkozás. Mozogj a saját ritmusodban.</p><div class="flex flex-wrap gap-2 mb-6">${['ReActive','ReMovePain','ReSauna','ReFuel','ReNTer'].map(x=>'<span class="rounded-full bg-orange-50 text-orange-800 text-xs font-semibold px-3 py-1">'+x+'</span>').join('')}</div><a href="#szolgaltatasok" class="inline-flex rounded-xl bg-orange-600 text-white font-bold px-5 py-3">Egészség és fitness →</a></div></article>
+<article class="rounded-3xl bg-white overflow-hidden border border-violet-100 soft-shadow flex flex-col"><div class="relative w-full h-64 sm:h-80 bg-gradient-to-br from-slate-950 via-indigo-900 to-teal-700 p-6 sm:p-9 text-white flex flex-col justify-center"><div class="flex items-center justify-between mb-4"><span class="font-black text-xl tracking-tight">DEPARTIFY</span><span class="text-xs text-teal-200">Powered by ReComplex</span></div><div class="bg-white/10 border border-white/20 rounded-2xl p-4"><div class="text-xs text-teal-200 font-semibold mb-3">BUSINESS OPERATING SYSTEM</div><div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${['Marketing','Értékesítés','Operáció','Adminisztráció','Tartalom','Ügyfélszolgálat'].map((x,i)=>'<div class="rounded-xl bg-white/10 border border-white/10 p-2 text-xs"><i class="fa-solid '+['fa-bullhorn','fa-chart-line','fa-gear','fa-clipboard','fa-pen-nib','fa-headset'][i]+' text-teal-300 mr-1"></i>'+x+'</div>').join('')}</div><p class="text-xs text-white/80 mt-3">Diagnosztika → Javaslat → Jóváhagyás</p></div><span class="text-xs text-white/60 mt-3">Szemléltető grafika</span></div><div class="p-6 sm:p-8 flex-1"><p class="text-violet-600 font-bold text-xs tracking-widest mb-2">BUSINESS & TECHNOLOGY</p><h2 class="text-3xl font-black mb-3">Technológiai megoldások</h2><p class="text-slate-600 mb-5">A Departify Business Operating System intelligens üzleti részlegekkel és vállalati diagnosztikával támogatja a működést. A döntés a vállalkozás kezében marad.</p><div class="flex flex-wrap gap-2 mb-6"><span class="rounded-full bg-violet-50 text-violet-800 text-xs font-semibold px-3 py-1">Business OS</span><span class="rounded-full bg-violet-50 text-violet-800 text-xs font-semibold px-3 py-1">AI · üzleti diagnosztika</span></div><a href="#technologia" class="inline-flex rounded-xl bg-violet-700 text-white font-bold px-5 py-3">Technológiai megoldások →</a></div></article>
+</div></div></section>
 
 <section id="szolgaltatasok" class="py-16 lg:py-20">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center max-w-3xl mx-auto mb-12">
-      <p class="text-[11px] font-extrabold tracking-[0.2em] text-slate-500 mb-3">${esc(h.ecosystemTitle)}</p>
-      <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">${esc(h.ecosystemLead)}</h2>
+      <p class="text-[11px] font-extrabold tracking-[0.2em] text-slate-500 mb-3">EGÉSZSÉG, FITNESS ÉS KAPCSOLÓDÓ SZOLGÁLTATÁSOK</p>
+      <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">Mozgás, regeneráció és aktív életmód.</h2>
       <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-teal-400 rounded-full mx-auto mt-5"></div>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">${cards}</div>
   </div>
 </section>
 
+<section id="technologia" class="py-16 bg-white border-y border-slate-200"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="rounded-3xl bg-gradient-to-br from-indigo-50 to-teal-50 border border-indigo-100 p-8 sm:p-12"><p class="text-xs font-bold tracking-widest text-violet-700 mb-3">ÖNÁLLÓ TECHNOLÓGIAI ÜZLETÁG</p><h2 class="text-3xl sm:text-4xl font-black mb-4">Departify · Business Operating System</h2><p class="text-slate-600 max-w-3xl mb-6">${esc(site.pages.departify.lead)}</p><a href="${attr(base)}departify/" class="inline-flex bg-violet-700 text-white rounded-xl px-6 py-3 font-semibold">Departify bemutatása →</a><p class="text-xs text-slate-500 mt-4">Powered by ReComplex</p></div></div></section>
 <section class="py-6">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="bg-white rounded-3xl border border-slate-200/80 soft-shadow p-4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">${features}</div>

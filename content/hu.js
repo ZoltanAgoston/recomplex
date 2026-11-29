@@ -33,7 +33,7 @@ const legal = {
   ],
 };
 
-export default {
+const site = {
   ...shared,
   legal,
   seo: {
@@ -127,3 +127,18 @@ export default {
     },
   },
 };
+
+site.cards.reactive.short='24/7 · személyzet nélküli, önkiszolgáló fitness (tervezett).';
+site.cards.reactive.image='assets/img/reactive-content.jpg';
+Object.assign(site.pages.reactive,{
+ title:'Edzés a saját ritmusodban. 24/7.',
+ logoSub:'FITNESS GYM · SELF-SERVICE',
+ lead:'A ReActive Fitness GYM tervezett koncepciója a hét minden napján, napi 24 órában elérhető, személyzet nélküli, önkiszolgáló edzőterem. Edzés akkor, amikor neked megfelel – a megszokott nyitvatartási korlátok nélkül.',
+ image:'assets/img/reactive-content.jpg',
+ ctas:[{label:'Érdeklődés a nyitásról',icon:'fa-envelope',primary:true},{label:'Hogyan működik?',icon:'fa-circle-info',primary:false}],
+ stats:[{label:'Órában elérhető (tervezett)',value:'24/7'},{label:'Működési modell',value:'Önkiszolgáló'},{label:'Helyszíni személyzet',value:'Nélküli'},{label:'Státusz',value:'Kialakítás alatt'}],
+ features:[{icon:'fa-clock',title:'0–24 órás nyitvatartás',text:'A tervek szerint a hét minden napján, nappal és éjszaka is edzhetsz.'},{icon:'fa-user-check',title:'Személyzet nélküli működés',text:'Önálló használatra kialakított edzőtermi koncepció.'},{icon:'fa-dumbbell',title:'Erő és állóképesség',text:'Erőnléti, kardió- és funkcionális edzésre tervezett környezet.'},{icon:'fa-heart-pulse',title:'Mozgás és regeneráció',text:'Kapcsolódás a ReComplex egészség- és wellness szolgáltatásaihoz.'}]
+});
+site.pages.departify.stats=[{label:'Első lépés',value:'Diagnosztika'},{label:'Üzleti területek',value:'6'},{label:'Döntés',value:'Emberi kontroll'}];
+site.nav=[{label:'Kezdőlap',href:'/'},{label:'Egészség és fitness',href:'/#szolgaltatasok',dropdown:true},{label:'Technológia',href:'/#technologia'},{label:'Departify',href:'/departify/'},{label:'Rólunk',href:'/#rolunk'},{label:'Kapcsolat',href:'/#kapcsolat'}];
+export default site;
