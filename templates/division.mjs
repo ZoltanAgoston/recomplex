@@ -1,7 +1,9 @@
 import { esc, attr } from '../lib/html.mjs';
 import { head, header, footer, colorMap } from './parts.mjs';
+import { renderDepartify } from './departify.mjs';
 
 export function renderDivision(site, page, { base = '', path = '/' }) {
+  if(page.slug==='departify') return renderDepartify(site,page,{base,path});
   const col = colorMap[page.color] || colorMap.sky;
   const isDep = !!page.separate;
   const isFitness = page.slug === "reactive";
@@ -82,6 +84,9 @@ export function renderDivision(site, page, { base = '', path = '/' }) {
           <img src="${attr(base + page.image)}" alt="${attr(page.title)}" class="w-full ${isCover ? 'h-[320px] lg:h-[400px] object-cover' : isPhoto ? 'h-[320px] lg:h-[400px] object-contain' : 'h-[320px] lg:h-[400px] object-contain mix-blend-multiply'}">
         </div>`;
 
+  const gallery = {reactive:[['reactive-content.jpg','Edzőtermi koncepció'],['reactive-character.jpg','ReActive arculati látványterv']],resauna:[['resauna-content.jpg','Rooftop wellness koncepció'],['resauna-character.jpg','ReSauna arculati látványterv']],refuel:[['refuel-content.jpg','Smoothie-k, shake-ek és street food'],['refuel-character.jpg','ReFuel arculati látványterv']],renter:[['renter-content.jpg','Bérleti koncepció']],removepain:[['removepain-original.jpg','A hivatalos weboldal eredeti képernyőképe']]}[page.slug]||[];
+  const extraVisuals=gallery.filter(([file])=>!page.image.endsWith(file));
+  const galleryHtml=extraVisuals.length ? '<section class="py-10"><div class="max-w-7xl mx-auto px-6"><h2 class="text-3xl font-black mb-6">Vizuális koncepció</h2><div class="grid sm:grid-cols-2 gap-6">'+extraVisuals.map(([file,label])=>'<figure class="rounded-3xl overflow-hidden bg-white border border-slate-200 soft-shadow"><img class="w-full aspect-video object-contain bg-slate-50" loading="lazy" src="'+attr(base+'assets/img/'+file)+'" alt="'+attr(label)+'"><figcaption class="p-4 text-sm text-slate-600">'+esc(label)+'</figcaption></figure>').join('')+'</div></div></section>':'';
   const ecoText = isDep
     ? { title: 'A Departify önálló digitális ágazat', text: 'Teljesen külön márkaként működik, a technológiai hátteret a ReComplex biztosítja.' }
     : { title: `A ${page.logo} a ReComplex ökoszisztéma része`, text: 'Fedezd fel a többi szolgáltatásunkat is.' };
@@ -135,6 +140,7 @@ ${specialties ? `<section id="szakertuletek" class="py-14 bg-white border-y bord
 
 ${isFitness ? `<section class="py-10"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="grid lg:grid-cols-2 gap-6"><div class="bg-white rounded-3xl p-8 border border-slate-200 soft-shadow"><h2 class="text-2xl font-black mb-5">Hogyan működik a tervezett önkiszolgáló gym?</h2><div class="space-y-5">${[{t:"01 · Válaszd meg az edzésidődet",d:"Bármely napszakban, a saját időbeosztásod szerint."},{t:"02 · Önálló belépés",d:"A személyzet nélküli működéshez illeszkedő beléptetési megoldás kialakítás alatt."},{t:"03 · Edzés saját ritmusban",d:"A tervezett edzőtér önálló használatra készül."}].map(x=>`<div><h3 class="font-bold text-orange-700">${x.t}</h3><p class="text-slate-600 text-sm">${x.d}</p></div>`).join("")}</div></div><div class="bg-slate-900 text-white rounded-3xl p-8"><p class="text-orange-300 font-bold text-xs tracking-widest mb-3">HAMAROSAN</p><h2 class="text-3xl font-black mb-4">A szabadság az edzés része.</h2><p class="text-slate-300 mb-6">A nyitás időpontja, a tagsági feltételek, az árak és a pontos beléptetési rendszer később kerülnek közzétételre.</p><a class="inline-flex bg-orange-600 rounded-xl px-5 py-3 font-bold" href="${attr(mailto)}">Érdeklődés a nyitásról</a></div></div></div></section>` : ""}
 ${doctor}
+${galleryHtml}
 
 <section class="py-10">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

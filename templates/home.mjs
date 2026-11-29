@@ -1,5 +1,6 @@
 import { esc, attr } from '../lib/html.mjs';
 import { head, header, footer, colorMap } from './parts.mjs';
+import {depGraphic} from './departify.mjs';
 
 export function renderHome(site, { base = '', path = '/' }) {
   const h = site.home;
@@ -69,7 +70,7 @@ ${header(site, path, base)}
   </div>
 </section>
 
-<section id="technologia" class="py-16 bg-white border-y border-slate-200"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="rounded-3xl bg-gradient-to-br from-indigo-50 to-teal-50 border border-indigo-100 p-8 sm:p-12"><p class="text-xs font-bold tracking-widest text-violet-700 mb-3">ÖNÁLLÓ TECHNOLÓGIAI ÜZLETÁG</p><h2 class="text-3xl sm:text-4xl font-black mb-4">Departify · Business Operating System</h2><p class="text-slate-600 max-w-3xl mb-6">${esc(site.pages.departify.lead)}</p><a href="${attr(base)}departify/" class="inline-flex bg-violet-700 text-white rounded-xl px-6 py-3 font-semibold">Departify bemutatása →</a><p class="text-xs text-slate-500 mt-4">Powered by ReComplex</p></div></div></section>
+<section id="technologia" class="py-16 bg-white border-y border-slate-200"><div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-8 items-center"><div><p class="text-xs font-bold tracking-widest text-teal-700 mb-3">ÖNÁLLÓ TECHNOLÓGIAI ÜZLETÁG</p><h2 class="text-4xl font-black mb-4">Departify · Business Operating System</h2><p class="text-slate-600 mb-5">${esc(site.pages.departify.lead)}</p><p class="font-semibold mb-5">Üzleti diagnosztika · Executive Director · intelligens részlegek</p><a href="${attr(base)}departify/" class="inline-flex bg-teal-700 text-white rounded-xl px-6 py-3 font-semibold">Departify bemutatása →</a><p class="text-xs text-slate-500 mt-4">Powered by ReComplex</p></div>${depGraphic()}</div></section>
 <section class="py-6">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="bg-white rounded-3xl border border-slate-200/80 soft-shadow p-4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">${features}</div>
