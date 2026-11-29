@@ -27,7 +27,7 @@ export function head(site, { title, description, path, base = '' }) {
   <meta property="og:type" content="website">
   <meta property="og:url" content="${attr(url)}">
   <meta property="og:image" content="https://recomplex.hu/assets/img/upload-2.png">
-  <link rel="icon" href="${attr(base)}assets/img/favicon.png" type="image/png">
+  <link rel="icon" href="${attr(base)}assets/img/favicon.svg?v=1.2.1" type="image/svg+xml" sizes="any">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { theme:{ extend:{ fontFamily:{ sans:['Inter','sans-serif'] }, colors:{ brand:{ orange:'#ff6b00', teal:'#10b981', blue:'#0284c7', violet:'#8b5cf6' } } } } }
@@ -82,12 +82,11 @@ export function header(site, activePath = '/', base = '') {
 
   return `<header class="sticky top-0 z-50 glass-light border-b border-slate-200/70">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="h-[72px] flex items-center justify-between gap-4">
+    <div class="h-[80px] flex items-center justify-between gap-4">
       <a href="${attr(base)}" class="flex items-center gap-2.5 shrink-0">
-        <img src="${attr(base)}assets/img/rcx-mark-color.png" alt="ReComplex" class="w-10 h-10 rounded-xl object-contain">
-        <span class="text-xl font-extrabold tracking-tight text-slate-900">ReComplex <span class="text-[10px] font-bold text-orange-500 bg-orange-100 px-1.5 py-0.5 rounded-md align-middle">KFT.</span></span>
+        <img src="${attr(base)}assets/img/recomplex-brand.svg" alt="ReComplex Kft." width="248" height="51" class="w-[210px] sm:w-[248px] h-auto object-contain">
       </a>
-      <nav class="hidden lg:flex items-center gap-7 text-sm">${nav}</nav>
+      <nav class="hidden lg:flex items-center gap-4 text-sm">${nav}</nav>
       <div class="hidden lg:flex items-center gap-3">
         <a href="mailto:${attr(site.email)}" class="bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-blue-500/20 transition-all flex items-center gap-2"><i class="fa-solid fa-envelope"></i> Kapcsolat</a>
       </div>
@@ -119,7 +118,7 @@ export function footer(site, base = '') {
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <div class="flex flex-col md:flex-row items-center justify-between gap-6">
       <div class="flex items-center gap-3">
-        <img src="${attr(base)}assets/img/rcx-mark-color.png" alt="ReComplex" class="w-9 h-9 rounded-lg object-contain">
+        <img src="${attr(base)}assets/img/favicon.svg" alt="" width="44" height="44" class="w-11 h-11 object-contain">
         <div>
           <p class="text-slate-200 font-bold text-sm">ReComplex Kft.</p>
           <p class="text-[11px] text-slate-500">LIFESTYLE · WELLNESS · BUSINESS</p>

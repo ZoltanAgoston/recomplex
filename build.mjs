@@ -60,6 +60,6 @@ write(path.join(DIST, 'legal', 'index.html'), renderLegal(site, { base: baseFor(
 write(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: https://recomplex.hu/sitemap.xml\n`);
 const urls = ['/', ...Object.values(site.pages).map(p => p.href), '/legal/'];
 write(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>https://recomplex.hu${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-fs.copyFileSync(path.join(ROOT, 'assets', 'img', 'favicon.png'), path.join(DIST, 'favicon.png'));
+fs.copyFileSync(path.join(ROOT, 'assets', 'img', 'favicon.svg'), path.join(DIST, 'favicon.svg'));
 
 console.log('✓ build kész', urls);
