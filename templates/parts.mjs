@@ -27,7 +27,7 @@ export function head(site, { title, description, path, base = '' }) {
   <meta property="og:type" content="website">
   <meta property="og:url" content="${attr(url)}">
   <meta property="og:image" content="https://recomplex.hu/assets/img/upload-2.png">
-  <link rel="icon" href="${attr(base)}assets/img/favicon.svg?v=1.2.1" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="${attr(base)}assets/img/original-emblem.png?v=1.2.2" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { theme:{ extend:{ fontFamily:{ sans:['Inter','sans-serif'] }, colors:{ brand:{ orange:'#ff6b00', teal:'#10b981', blue:'#0284c7', violet:'#8b5cf6' } } } } }
@@ -84,7 +84,7 @@ export function header(site, activePath = '/', base = '') {
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="h-[80px] flex items-center justify-between gap-4">
       <a href="${attr(base)}" class="flex items-center gap-2.5 shrink-0">
-        <img src="${attr(base)}assets/img/recomplex-brand.svg" alt="ReComplex Kft." width="248" height="51" class="w-[210px] sm:w-[248px] h-auto object-contain">
+        <img src="${attr(base)}assets/img/original-company-logo.png" alt="ReComplex Kft." class="w-[210px] sm:w-[248px] h-[68px] object-contain">
       </a>
       <nav class="hidden lg:flex items-center gap-4 text-sm">${nav}</nav>
       <div class="hidden lg:flex items-center gap-3">
@@ -118,11 +118,8 @@ export function footer(site, base = '') {
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <div class="flex flex-col md:flex-row items-center justify-between gap-6">
       <div class="flex items-center gap-3">
-        <img src="${attr(base)}assets/img/favicon.svg" alt="" width="44" height="44" class="w-11 h-11 object-contain">
-        <div>
-          <p class="text-slate-200 font-bold text-sm">ReComplex Kft.</p>
-          <p class="text-[11px] text-slate-500">LIFESTYLE · WELLNESS · BUSINESS</p>
-        </div>
+        <img src="${attr(base)}assets/img/original-company-logo.png" alt="ReComplex Kft." class="w-[200px] h-auto object-contain bg-white rounded-md">
+        
       </div>
       <p class="text-xs text-slate-500">&copy; 2026 ReComplex Kft. | Engineered by <a href="https://omtg.hu" target="_blank" class="text-orange-400 hover:underline">OMTG</a></p>
       <div class="flex flex-wrap items-center gap-2 text-[10px] font-mono">
