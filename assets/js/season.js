@@ -175,7 +175,7 @@
   /* -------------------------------------------- dekorációk (dobozokon) -- */
   var DEKO = {
     hosapka: { hely: 'teteje', svg: svg(100, 16, '<path d="M0 0H100V7Q95 13 90 8Q85 14 79 8Q73 12 67 7Q61 15 55 8Q49 12 43 7Q36 14 30 8Q24 12 18 7Q12 14 6 8Q3 11 0 7Z" fill="#fff"/>', true) },
-    mikulassapka: { hely: 'balfent', svg: svg(64, 56, '<path d="M10 44C14 22 28 6 46 8c7 1 12 8 11 18l-7 1c-1-7-6-10-12-7C28 24 22 34 20 46z" fill="#d62828"/><path d="M38 20c-6 3-12 11-15 22l-3 4 8-1c2-9 6-17 12-23z" fill="#a61c1c" opacity=".55"/><rect x="5" y="40" width="36" height="12" rx="6" fill="#fff"/><circle cx="56" cy="29" r="7" fill="#fff"/>') },
+    mikulassapka: { hely: 'balfent', svg: svg(70, 60, '<path d="M6 46C6 24 22 6 42 6c14 0 22 10 20 24l-6 6c-2-10-8-14-14-12-10 4-14 14-12 22z" fill="#d62828"/><path d="M42 6c14 0 22 10 20 24l-6 6c-1-8-5-12-10-12 4-6 2-14-4-18z" fill="#a61c1c" opacity=".5"/><path d="M14 30c4-12 12-18 22-20" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="2" y="40" width="46" height="15" rx="7.5" fill="#fff" stroke="#e2e8f0"/><circle cx="58" cy="38" r="8" fill="#fff" stroke="#e2e8f0"/>') },
     pehely: { hely: 'jobbfent', svg: svg(40, 40, pelyhe(20, 20, 15, '#7aa7ee', 2)) },
     magyal: { hely: 'jobbfent', svg: svg(56, 44, '<path d="M28 22C20 10 8 10 2 16c6 0 8 4 6 8 6-2 10 0 10 6 4-6 8-8 10-8z" fill="#1b7f4b"/><path d="M28 22c8-12 20-12 26-6-6 0-8 4-6 8-6-2-10 0-10 6-4-6-8-8-10-8z" fill="#22985a"/><circle cx="24" cy="24" r="4" fill="#c62828"/><circle cx="31" cy="25" r="4" fill="#d83a3a"/><circle cx="27.5" cy="30" r="4" fill="#b71c1c"/>') },
     viragag: { hely: 'jobbfent', svg: svg(56, 48, '<path d="M6 44C18 34 30 22 50 6" stroke="#6b8f4e" stroke-width="2.4" fill="none" stroke-linecap="round"/>' + at(22, 34, 0.5, -60, '<path d="' + P.petal + '" fill="#86c995"/>') + virag(38, 16, 4.5, '#f4a9c8') + virag(20, 26, 3.6, '#fbcfe8') + virag(48, 8, 3, '#f9a8d4')) },
@@ -231,7 +231,7 @@
     '.rcx-deko svg{display:block;width:100%;height:100%}',
     '.rcx-teteje{top:-9px;left:-2px;right:-2px;height:24px;border-radius:inherit;overflow:hidden;filter:drop-shadow(0 2px 2px rgba(100,130,170,.25))}',
     '.rcx-teteje svg{height:24px}',
-    '.rcx-balfent{top:-26px;left:-18px;width:64px;height:56px;transform:rotate(-16deg);transform-origin:center}',
+    '.rcx-balfent{top:-34px;left:-20px;width:80px;height:68px;transform:rotate(-16deg);transform-origin:center}',
     '.rcx-jobbfent{top:-22px;right:-12px;width:66px;height:58px;animation:rcxBillen 4s ease-in-out infinite}',
     '@keyframes rcxBillen{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}',
     '.rcx-anim{position:fixed;inset:0;pointer-events:none}',

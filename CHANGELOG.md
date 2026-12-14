@@ -4,6 +4,9 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 és minden alverzió mellé rövid leírás kerül arról, melyik módosítási feladathoz tartozik.
 A verzió, az ág és a commit a footerben is látszik.
 
+## v1.8.1 – mikulássapka
+- Nagyobb, jobban látható mikulássapka a dobozokon
+
 ## v1.8.0 – igényesebb szezonális design
 - Halvány, lassan sodródó háttérminták évszakonként és ünnepenként (hópelyhek, virágok, napok és hullámok, juharlevelek, karácsonyi díszek, tojások, szívek, kokárda, tökök)
 - Kis grafikák a dobozokon: hósapka, mikulássapka, magyalág, virágág, nap, falevelek, tojások, szív, csillag, kokárda, tök
