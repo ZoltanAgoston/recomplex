@@ -9,6 +9,7 @@ import { renderHome } from './templates/home.mjs';
 import { renderDivision } from './templates/division.mjs';
 import { renderLegal } from './templates/legal.mjs';
 import { renderComingSoon, CS_LANGS, csPath } from './templates/coming-soon.mjs';
+import { NYELVEK, forditHtml, linkek, gyujt } from './lib/i18n.mjs';
 
 const git = (cmd) => { try { return execSync(cmd, {encoding:'utf8'}).trim(); } catch { return 'unknown'; } };
 const env = process.env;
@@ -67,17 +68,50 @@ if (process.argv.includes('--coming-soon')) {
   process.exit(0);
 }
 
-write(path.join(DIST, 'index.html'), renderHome(site, { base: baseFor('index.html'), path: '/' }));
+// Oldallista: [relatív fájl, renderelő, oldal útvonala]
+const oldalak = [
+  ['index.html', (st, base) => renderHome(st, { base, path: '/' }), '/'],
+  ...Object.values(site.pages).map(page => [path.join(page.slug, 'index.html'), (st, base) => renderDivision(st, st.pages[page.slug], { base, path: page.href }), page.href]),
+  [path.join('legal', 'index.html'), (st, base) => renderLegal(st, { base, path: '/legal/' }), '/legal/'],
+];
 
-for (const page of Object.values(site.pages)) {
-  const rel = path.join(page.slug, 'index.html');
-  write(path.join(DIST, rel), renderDivision(site, page, { base: baseFor(rel), path: page.href }));
+// Departify hivatalos oldalának nyelvi útvonalai (németnek nincs, oda az angol megy)
+const DEP = { hu: 'https://www.departify.app/hu', en: 'https://www.departify.app/en', de: 'https://www.departify.app/en', es: 'https://www.departify.app/' };
+
+const hianyzik = {};
+for (const nyelv of NYELVEK) {
+  const st = { ...site, lang: nyelv };
+  // Szótár: a változatlanul maradó szövegek (márkanevek, címek) + a nyelv fordításai
+  const marad = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, 'i18n', '_marad.json'), 'utf8')).map(x => [x, x]));
+  const dict = nyelv === 'hu' ? null : { ...marad, ...JSON.parse(fs.readFileSync(path.join(ROOT, 'i18n', `${nyelv}.json`), 'utf8')) };
+  const hiany = new Set();
+  for (const [rel, render] of oldalak) {
+    const cel = nyelv === 'hu' ? rel : path.join(nyelv, rel);
+    const base = baseFor(cel);
+    let html = render(st, base);
+    if (dict) {
+      html = forditHtml(html, dict, hiany);
+      html = linkek(html, base, nyelv);
+      html = html.split(DEP.hu).join(DEP[nyelv]);
+    }
+    write(path.join(DIST, cel), html);
+  }
+  if (hiany.size) hianyzik[nyelv] = [...hiany];
+}
+// Hiányzó fordítások listája (a build nem áll le, a magyar szöveg marad a helyén)
+if (Object.keys(hianyzik).length) {
+  write(path.join(ROOT, 'i18n', '_hianyzo.json'), JSON.stringify(hianyzik, null, 1));
+  console.warn('! hiányzó fordítások:', Object.fromEntries(Object.entries(hianyzik).map(([k, v]) => [k, v.length])), '→ i18n/_hianyzo.json');
+} else fs.rmSync(path.join(ROOT, 'i18n', '_hianyzo.json'), { force: true });
+// Szótár-karbantartás: `node build.mjs --gyujt` kiírja az összes magyar szöveget
+if (process.argv.includes('--gyujt')) {
+  const h = new Set();
+  for (const [rel, render] of oldalak) gyujt(render({ ...site, lang: 'hu' }, baseFor(rel)), h);
+  write(path.join(ROOT, 'i18n', '_magyar.json'), JSON.stringify([...h], null, 1));
 }
 
-write(path.join(DIST, 'legal', 'index.html'), renderLegal(site, { base: baseFor('legal/index.html'), path: '/legal/' }));
-
 write(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: https://recomplex.hu/sitemap.xml\n`);
-const urls = ['/', ...Object.values(site.pages).map(p => p.href), '/legal/'];
+const urls = NYELVEK.flatMap(l => oldalak.map(([, , p]) => (l === 'hu' ? '' : '/' + l) + p));
 write(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>https://recomplex.hu${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.copyFileSync(path.join(ROOT, 'assets', 'img', 'original-emblem.png'), path.join(DIST, 'favicon.png'));
 

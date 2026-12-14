@@ -9,7 +9,7 @@ export function renderDivision(site, page, { base = '', path = '/' }) {
   const col = colorMap[page.color] || colorMap.sky;
   const isDep = !!page.separate;
   const isFitness = page.slug === "reactive";
-  const mailto = `mailto:${site.email}?subject=${encodeURIComponent(page.logo + ' – érdeklődés')}`;
+  const mailto = `mailto:${site.email}?subject=${encodeURIComponent(page.logo + ' – ' + ({ en: 'enquiry', de: 'Anfrage', es: 'consulta' }[site.lang] || 'érdeklődés'))}`;
 
   const ctas = (page.ctas || []).map((b, i) => {
     const primary = b.primary;

@@ -4,6 +4,12 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 és minden alverzió mellé rövid leírás kerül arról, melyik módosítási feladathoz tartozik.
 A verzió, az ág és a commit a footerben is látszik.
 
+## v1.14.0 – Angol, német és spanyol fordítás
+- A teljes oldal elérhető angolul (/en/), németül (/de/) és spanyolul (/es/); a magyar marad a gyökérben.
+- Nyelvváltó a fejlécben (az aktuális oldal megfelelőjére visz), hreflang és canonical címkék, többnyelvű sitemap.
+- Fordítás a kész HTML-en: i18n/<nyelv>.json szótár (kulcs = magyar szöveg), i18n/_marad.json a változatlan nevekhez. Hiányzó fordítás esetén a build listát ír az i18n/_hianyzo.json fájlba.
+- A szezonális réteg látogatói szövegei (ünnepi üdvözlet, napkelte/napnyugta, nappal/éjjel kapcsoló) is fordítva; a Departify linkek a hivatalos oldal megfelelő nyelvére mutatnak (németnél angol).
+
 ## v1.13.1 – Régiós kártyák: nagyobb fotó
 - A fotó saját felső sávot kapott, a fehér átmenet csak az illesztést takarja, így a kép jól látszik és a szöveg is olvasható.
 

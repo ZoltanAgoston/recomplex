@@ -57,6 +57,16 @@
 
   /* -------------------------------------------------------- események -- */
   // Mindegyik: ünnep napja(i) + 1 hét előfutás. Ütközésnél a lista elöl álló eleme nyer.
+  /* ------------------------------------------- látogatói szövegek fordítása -- */
+  // A <html lang> alapján; a teszt váltópanel magyar marad
+  var NYELV = (document.documentElement.lang || 'hu').slice(0, 2);
+  var SZOVEG = {
+    en: { 'Boldog új évet!': 'Happy New Year!', 'Boldog Valentin-napot!': "Happy Valentine's Day!", 'Március 15.': '15 March – Hungarian national holiday', 'Kellemes húsvéti ünnepeket!': 'Happy Easter!', 'Boldog anyák napját!': "Happy Mother's Day!", 'Áldott pünkösdöt!': 'Happy Pentecost!', 'Augusztus 20.': '20 August – Hungarian State Foundation Day', 'Október 23.': '23 October – Hungarian national holiday', 'Boldog Mikulást!': 'Happy St Nicholas Day!', 'Kellemes karácsonyi ünnepeket!': 'Merry Christmas!', 'Bezárás': 'Close', 'Napkelte': 'Sunrise', 'Napnyugta': 'Sunset', 'automatikus': 'automatic', 'kézi (kattints a visszaállításhoz)': 'manual (click to reset)', 'Nappali vagy éjszakai nézet': 'Day or night view' },
+    de: { 'Boldog új évet!': 'Frohes neues Jahr!', 'Boldog Valentin-napot!': 'Schönen Valentinstag!', 'Március 15.': '15. März – ungarischer Nationalfeiertag', 'Kellemes húsvéti ünnepeket!': 'Frohe Ostern!', 'Boldog anyák napját!': 'Alles Gute zum Muttertag!', 'Áldott pünkösdöt!': 'Frohe Pfingsten!', 'Augusztus 20.': '20. August – ungarischer Staatsgründungstag', 'Október 23.': '23. Oktober – ungarischer Nationalfeiertag', 'Boldog Mikulást!': 'Schönen Nikolaustag!', 'Kellemes karácsonyi ünnepeket!': 'Frohe Weihnachten!', 'Bezárás': 'Schließen', 'Napkelte': 'Sonnenaufgang', 'Napnyugta': 'Sonnenuntergang', 'automatikus': 'automatisch', 'kézi (kattints a visszaállításhoz)': 'manuell (zum Zurücksetzen klicken)', 'Nappali vagy éjszakai nézet': 'Tag- oder Nachtansicht' },
+    es: { 'Boldog új évet!': '¡Feliz Año Nuevo!', 'Boldog Valentin-napot!': '¡Feliz San Valentín!', 'Március 15.': '15 de marzo – fiesta nacional de Hungría', 'Kellemes húsvéti ünnepeket!': '¡Felices Pascuas!', 'Boldog anyák napját!': '¡Feliz Día de la Madre!', 'Áldott pünkösdöt!': '¡Feliz Pentecostés!', 'Augusztus 20.': '20 de agosto – fiesta de la fundación del Estado húngaro', 'Október 23.': '23 de octubre – fiesta nacional de Hungría', 'Boldog Mikulást!': '¡Feliz día de San Nicolás!', 'Kellemes karácsonyi ünnepeket!': '¡Feliz Navidad!', 'Bezárás': 'Cerrar', 'Napkelte': 'Amanecer', 'Napnyugta': 'Atardecer', 'automatikus': 'automático', 'kézi (kattints a visszaállításhoz)': 'manual (haz clic para restablecer)', 'Nappali vagy éjszakai nézet': 'Vista de día o de noche' }
+  };
+  function T(s) { var d = SZOVEG[NYELV]; return (d && d[s]) || s; }
+
   function esemenyek(ev) {
     var hv = husvet(ev);
     var lista = [
@@ -669,9 +679,9 @@
         udv = document.createElement('div'); udv.className = 'rcx-udv'; udv.setAttribute('role', 'status');
         document.body.appendChild(udv);
       }
-      udv.innerHTML = '<span class="ik"></span><span class="sz"></span><button type="button" aria-label="Bezárás">×</button>';
+      udv.innerHTML = '<span class="ik"></span><span class="sz"></span><button type="button" aria-label="' + T('Bezárás') + '">×</button>';
       udv.querySelector('.ik').style.backgroundImage = 'url("' + kepUrl(TEMA[kulcs].kep, true) + '")';
-      udv.querySelector('.sz').textContent = e.udv;
+      udv.querySelector('.sz').textContent = T(e.udv);
       udv.querySelector('button').onclick = function () { sessionStorage.setItem('rcx-udv-zarva', e.id); udv.remove(); };
     } else if (udv) udv.remove();
     if (KAPCSOLO) panelFrissit(s, e);
@@ -735,7 +745,7 @@
     var g = document.querySelector('.rcx-sky');
     if (g) g.setAttribute('aria-checked', cel === 'ejjel' ? 'true' : 'false');
     var md = document.querySelector('.rcx-sky-mod');
-    if (md) md.textContent = 'Dunaszeg · ' + (napszakValasztas === 'auto' ? 'automatikus' : 'kézi (kattints a visszaállításhoz)');
+    if (md) md.textContent = 'Dunaszeg · ' + (napszakValasztas === 'auto' ? T('automatikus') : T('kézi (kattints a visszaállításhoz)'));
     ejjeliKep();
   }
   // Éjszakai háttérkép, ha van (bg-<téma>-ejjel.webp); ha nincs, a nappali kép sötétített változata látszik
@@ -762,11 +772,11 @@
     var doboz = document.createElement('span');
     doboz.className = 'rcx-sky-hely' + (hely ? '' : ' rcx-sky-lebeg');
     var n = napIdok(new Date());
-    doboz.innerHTML = '<button type="button" class="rcx-sky" role="switch" aria-checked="false" aria-label="Nappali vagy éjszakai nézet">' +
+    doboz.innerHTML = '<button type="button" class="rcx-sky" role="switch" aria-checked="false" aria-label="' + T('Nappali vagy éjszakai nézet') + '">' +
       '<span class="rcx-sky-eg" aria-hidden="true"><span class="rcx-sky-csillag"><i></i><i></i><i></i></span><span class="rcx-sky-izzas"></span>' +
       '<span class="rcx-sky-madar"><svg viewBox="0 0 12 6" fill="none"><path d="M1 4.5 L6 1.2 L11 4.5" stroke="#2c3d4f" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>' +
       '<span class="rcx-sky-gomb" aria-hidden="true"><span class="rcx-sky-nap"></span><span class="rcx-sky-hold"><svg viewBox="0 0 20 20" fill="none"><path fill="#F6B139" d="M9.12 3.19A6.9 6.9 0 1 0 12.55 15.19A6.4 6.4 0 0 1 9.12 3.19Z"/></svg></span></span>' +
-      '</button><span class="rcx-sky-tipp" role="tooltip"><span>Napkelte <b>' + hhmm(n.kel) + '</b></span><span>Napnyugta <b>' + hhmm(n.nyug) + '</b></span><small class="rcx-sky-mod"></small></span>';
+      '</button><span class="rcx-sky-tipp" role="tooltip"><span>' + T('Napkelte') + ' <b>' + hhmm(n.kel) + '</b></span><span>' + T('Napnyugta') + ' <b>' + hhmm(n.nyug) + '</b></span><small class="rcx-sky-mod"></small></span>';
     (hely || document.body).appendChild(doboz);
     doboz.querySelector('button').onclick = function () {
       var most = document.documentElement.getAttribute('data-napszak');

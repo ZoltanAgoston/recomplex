@@ -176,3 +176,10 @@ inventar** y que deben revisarse:
 ├── scripts/               generación de tarjetas OG
 └── dist/                  ← esto es lo que se sube al servidor
 ```
+
+## Nyelvek (i18n)
+
+- Magyar a gyökérben, angol `/en/`, német `/de/`, spanyol `/es/`.
+- Forrás a magyar oldal: a build a kész HTML szövegeit cseréli az `i18n/<nyelv>.json` szótárból (kulcs = magyar szöveg).
+- Új vagy módosított magyar szöveg után: `node build.mjs` → az `i18n/_hianyzo.json` listázza, mit kell lefordítani. `node build.mjs --gyujt` az összes magyar szöveget kiírja az `i18n/_magyar.json` fájlba.
+- Márkanevek, címek: `i18n/_marad.json` (minden nyelven változatlan).

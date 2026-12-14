@@ -1,4 +1,8 @@
 import { esc, attr } from '../lib/html.mjs';
+import { NYELVEK, NYELV_NEV } from '../lib/i18n.mjs';
+
+// Nyelvi előtag: magyar a gyökérben, a többi /en/, /de/, /es/ alatt
+const elotag = (l) => (l && l !== 'hu' ? l + '/' : '');
 
 const colorMap = {
   orange: { grad:'from-orange-500 to-amber-500', text:'text-orange-600', bg:'bg-orange-50', border:'border-orange-200', soft:'bg-orange-100', icon:'text-orange-500' },
@@ -13,15 +17,19 @@ const colorMap = {
 export function head(site, { title, description, path, base = '' }) {
   const fullTitle = title ? `${title} | ReComplex Kft.` : site.seo.title;
   const desc = description || site.seo.description;
-  const url = `https://recomplex.hu${path}`;
+  const nyelv = site.lang || 'hu';
+  const url = `https://recomplex.hu/${elotag(nyelv)}${path.replace(/^\//, '')}`;
+  const alternativ = NYELVEK.map(l => `<link rel="alternate" hreflang="${l}" href="https://recomplex.hu/${elotag(l)}${attr(path.replace(/^\//, ''))}">`).join('\n  ');
   return `<!DOCTYPE html>
-<html lang="hu" class="scroll-smooth">
+<html lang="${nyelv}" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>${esc(fullTitle)}</title>
   <meta name="description" content="${attr(desc)}">
   <link rel="canonical" href="${attr(url)}">
+  ${alternativ}
+  <link rel="alternate" hreflang="x-default" href="https://recomplex.hu/${attr(path.replace(/^\//, ''))}">
   <meta property="og:title" content="${attr(fullTitle)}">
   <meta property="og:description" content="${attr(desc)}">
   <meta property="og:type" content="website">
@@ -128,7 +136,8 @@ export function header(site, activePath = '/', base = '') {
       <div class="hidden lg:flex items-center gap-3">
         <a href="mailto:${attr(site.email)}" class="bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-blue-500/20 transition-all flex items-center gap-2"><i class="fa-solid fa-envelope"></i> Kapcsolat</a>
       </div>
-      <span data-rcx-sky class="ml-auto lg:ml-0 shrink-0"></span>
+      ${nyelvValto(site, activePath, base)}
+      <span data-rcx-sky class="shrink-0"></span>
       <button onclick="toggleMobileMenu()" class="lg:hidden text-slate-600 p-2 text-xl"><i class="fa-solid fa-bars" id="menu-icon"></i></button>
     </div>
     <div class="hidden md:flex items-center gap-2.5 overflow-x-auto pb-3 -mx-1 px-1">${bar}</div>
@@ -150,6 +159,16 @@ export function header(site, activePath = '/', base = '') {
     <a href="mailto:${attr(site.email)}" class="block w-full bg-gradient-to-r from-blue-600 to-violet-600 text-white text-center py-2.5 rounded-xl font-semibold text-sm">Kapcsolat</a>
   </div>
 </header>`;
+}
+
+// Nyelvváltó: az aktuális oldal megfelelője a többi nyelven (a linkek `<a hreflang=` kezdetűek, a build linkátírása nem nyúl hozzájuk)
+function nyelvValto(site, path, base) {
+  const most = site.lang || 'hu';
+  const tetel = (l) => `<a hreflang="${l}" href="${attr(base + elotag(l) + path.replace(/^\//, ''))}" class="flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-sm ${l === most ? 'font-bold text-slate-900 bg-slate-50' : 'text-slate-600 hover:bg-slate-50'}"><span>${NYELV_NEV[l]}</span><span class="text-[10px] font-mono text-slate-400">${l.toUpperCase()}</span></a>`;
+  return `<div class="relative group shrink-0 ml-auto lg:ml-0">
+        <button type="button" class="rcx-nyelv flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 px-2.5 py-2 rounded-xl border border-slate-200/80 bg-white/70" aria-label="Nyelv / Language" onclick="this.nextElementSibling.classList.toggle('hidden')"><i class="fa-solid fa-globe text-[13px]"></i>${most.toUpperCase()}</button>
+        <div class="hidden group-hover:block absolute right-0 top-full pt-2 z-50"><div class="w-44 bg-white rounded-xl border border-slate-200 soft-shadow p-1.5">${NYELVEK.map(tetel).join('')}</div></div>
+      </div>`;
 }
 
 // Kis betűs build sor a footerbe: v1.4.3 · preview · 96379e7
@@ -188,7 +207,7 @@ export function footer(site, base = '') {
       </div>
     </div>
     <div class="mt-10 pt-6 border-t border-slate-800/80 flex flex-col md:flex-row items-center justify-between gap-4">
-      <p class="text-xs text-slate-500">&copy; 2026 ReComplex Kft. | Engineered by Ágoston Zoltán · <a href="https://omtg.hu" target="_blank" class="text-orange-400 hover:underline">OMTG</a></p>
+      <p class="text-xs text-slate-500">© 2026 ReComplex Kft. | Engineered by Ágoston Zoltán · <a href="https://omtg.hu" target="_blank" class="text-orange-400 hover:underline">OMTG</a></p>
       <!-- Verzió, ág és commit: build közben töltődik ki (build.mjs → site.buildInfo) -->
       <div class="flex flex-wrap items-center justify-center gap-2 text-[10px] font-mono">
         <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">VERSION:</span> <span class="text-orange-400">v${esc(site.buildInfo?.version || '1.0.0')}</span></span>

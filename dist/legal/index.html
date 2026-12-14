@@ -6,6 +6,11 @@
   <title>Jogi tájékoztató | ReComplex Kft.</title>
   <meta name="description" content="A weboldal üzemeltetőjének és az adatkezelés alapvető információinak összefoglalója.">
   <link rel="canonical" href="https://recomplex.hu/legal/">
+  <link rel="alternate" hreflang="hu" href="https://recomplex.hu/legal/">
+  <link rel="alternate" hreflang="en" href="https://recomplex.hu/en/legal/">
+  <link rel="alternate" hreflang="de" href="https://recomplex.hu/de/legal/">
+  <link rel="alternate" hreflang="es" href="https://recomplex.hu/es/legal/">
+  <link rel="alternate" hreflang="x-default" href="https://recomplex.hu/legal/">
   <meta property="og:title" content="Jogi tájékoztató | ReComplex Kft.">
   <meta property="og:description" content="A weboldal üzemeltetőjének és az adatkezelés alapvető információinak összefoglalója.">
   <meta property="og:type" content="website">
@@ -63,8 +68,8 @@
   </style>
   <!-- Szezonális és ünnepi design réteg (assets/js/season.js) -->
   <script>window.RCX_SEASON={switcher:true};</script>
-  <script src="../assets/js/season.js?v=1.13.1" defer></script>
-  <script src="../assets/js/ui.js?v=1.13.1" defer></script>
+  <script src="../assets/js/season.js?v=1.14.0" defer></script>
+  <script src="../assets/js/ui.js?v=1.14.0" defer></script>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased">
 <header class="sticky top-0 z-50 glass-light border-b border-slate-200/70">
@@ -100,7 +105,11 @@
       <div class="hidden lg:flex items-center gap-3">
         <a href="mailto:hello@recomplex.hu" class="bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-blue-500/20 transition-all flex items-center gap-2"><i class="fa-solid fa-envelope"></i> Kapcsolat</a>
       </div>
-      <span data-rcx-sky class="ml-auto lg:ml-0 shrink-0"></span>
+      <div class="relative group shrink-0 ml-auto lg:ml-0">
+        <button type="button" class="rcx-nyelv flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 px-2.5 py-2 rounded-xl border border-slate-200/80 bg-white/70" aria-label="Nyelv / Language" onclick="this.nextElementSibling.classList.toggle('hidden')"><i class="fa-solid fa-globe text-[13px]"></i>HU</button>
+        <div class="hidden group-hover:block absolute right-0 top-full pt-2 z-50"><div class="w-44 bg-white rounded-xl border border-slate-200 soft-shadow p-1.5"><a hreflang="hu" href="../legal/" class="flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-sm font-bold text-slate-900 bg-slate-50"><span>Magyar</span><span class="text-[10px] font-mono text-slate-400">HU</span></a><a hreflang="en" href="../en/legal/" class="flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 hover:bg-slate-50"><span>English</span><span class="text-[10px] font-mono text-slate-400">EN</span></a><a hreflang="de" href="../de/legal/" class="flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 hover:bg-slate-50"><span>Deutsch</span><span class="text-[10px] font-mono text-slate-400">DE</span></a><a hreflang="es" href="../es/legal/" class="flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 hover:bg-slate-50"><span>Español</span><span class="text-[10px] font-mono text-slate-400">ES</span></a></div></div>
+      </div>
+      <span data-rcx-sky class="shrink-0"></span>
       <button onclick="toggleMobileMenu()" class="lg:hidden text-slate-600 p-2 text-xl"><i class="fa-solid fa-bars" id="menu-icon"></i></button>
     </div>
     <div class="hidden md:flex items-center gap-2.5 overflow-x-auto pb-3 -mx-1 px-1"><a href="../reactive/" class="bg-white/80 hover:bg-white text-orange-600 border border-slate-200/80 rounded-2xl px-4 py-3 flex items-center gap-3 min-w-[170px] card-hover">
@@ -202,12 +211,12 @@
       </div>
     </div>
     <div class="mt-10 pt-6 border-t border-slate-800/80 flex flex-col md:flex-row items-center justify-between gap-4">
-      <p class="text-xs text-slate-500">&copy; 2026 ReComplex Kft. | Engineered by Ágoston Zoltán · <a href="https://omtg.hu" target="_blank" class="text-orange-400 hover:underline">OMTG</a></p>
+      <p class="text-xs text-slate-500">© 2026 ReComplex Kft. | Engineered by Ágoston Zoltán · <a href="https://omtg.hu" target="_blank" class="text-orange-400 hover:underline">OMTG</a></p>
       <!-- Verzió, ág és commit: build közben töltődik ki (build.mjs → site.buildInfo) -->
       <div class="flex flex-wrap items-center justify-center gap-2 text-[10px] font-mono">
-        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">VERSION:</span> <span class="text-orange-400">v1.13.1</span></span>
+        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">VERSION:</span> <span class="text-orange-400">v1.14.0</span></span>
         <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">BRANCH:</span> <span class="text-sky-400">preview</span></span>
-        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">COMMIT:</span> <span class="text-emerald-400">7ca8e06</span></span>
+        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">COMMIT:</span> <span class="text-emerald-400">504b6e4</span></span>
       </div>
     </div>
   </div>
