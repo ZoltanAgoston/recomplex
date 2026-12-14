@@ -56,7 +56,7 @@ const site = {
   legal,
   // Footer elérhetőség és cégadatok (forrás: jogi tájékoztató). A telefonszámot a tulajdonos adja meg.
   company: {
-    name:'ReComplex Kft.', city:'Dunaszeg', email:'hello@recomplex.hu', phone:'',
+    name:'ReComplex Kft.', city:'Dunaszeg', email:'hello@recomplex.hu', phone:'+36 30 146 8885',
     taxNumber:'10702545-2-08', regNumber:'08-09-012945',
     tagline:'Életminőség, egészség és technológia egy helyen, a Szigetköz kapujában.',
   },

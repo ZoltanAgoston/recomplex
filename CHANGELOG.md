@@ -4,6 +4,9 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 és minden alverzió mellé rövid leírás kerül arról, melyik módosítási feladathoz tartozik.
 A verzió, az ág és a commit a footerben is látszik.
 
+## v1.14.2 – Telefonszám a footerben
+- A footer elérhetőségébe bekerült a céges telefonszám (kattintható tel: link).
+
 ## v1.14.1 – Nyelvváltó éjjel, menü tördelés
 - A nyelvváltó gomb éjszakai nézetben is jól olvasható; a menüpontok nem törnek két sorba hosszabb fordításnál.
 
