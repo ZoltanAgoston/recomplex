@@ -109,44 +109,46 @@
 
   // Részecske-definíció: f = fajta, n = darabszám, r = [min, max] méret, v = [min, max] sebesség
   // (negatív = felfelé száll), sz = színek
-  var HO_HAT = { f: 'snow', n: 80, r: [1.2, 3.4], v: [0.25, 0.75] };
-  var HO_ELO = { f: 'snow', n: 16, r: [4, 8], v: [0.9, 1.7] };
+  // Hó: kevés finom pára-hó a mélységhez + kevesebb, nagy, egyedi (soha nem egyforma) hókristály
+  var HO_HAT = { f: 'snow', n: 26, r: [1.2, 2.6], v: [0.25, 0.6] };
+  var HO_KRISTALY = { f: 'flake', n: 14, r: [9, 20], v: [0.35, 0.8] };
+  var HO_ELO = { f: 'flake', n: 5, r: [22, 36], v: [0.8, 1.3] };
   var TEMA = {
     winter: { a: '#3b6fb6', b: '#8fb8ea', c: '#eef4fb', lakok: { ul: ['vorosbegy', 'cinege', 'sufi'], repul: ['cinege'] }, nev: 'Tél', kep: 'winter',
-      bg: [HO_HAT, { f: 'bokeh', n: 8, r: [24, 60], v: [0.04, 0.12], sz: ['#ffffff', '#cfe0f7'] }], fg: [HO_ELO] },
+      bg: [HO_HAT, HO_KRISTALY, { f: 'bokeh', n: 8, r: [24, 60], v: [0.04, 0.12], sz: ['#ffffff', '#cfe0f7'] }], fg: [HO_ELO] },
     spring: { a: '#4f9a5b', b: '#f2a7c3', c: '#f6fbf3', lakok: { ul: ['katica', 'pillango'], repul: ['pillango', 'citromlepke', 'meh'] }, nev: 'Tavasz', kep: 'spring',
-      bg: [{ f: 'petal', n: 26, r: [5, 10], v: [0.35, 0.9], sz: ['#fbd3e1', '#f7b8cf', '#ffffff', '#fce4ec'] }, { f: 'bokeh', n: 10, r: [18, 46], v: [-0.05, -0.15], sz: ['#fff7d6', '#ffffff'] }],
+      bg: [{ f: 'petal', n: 14, r: [8, 14], v: [0.35, 0.9], sz: ['#fbd3e1', '#f7b8cf', '#ffffff', '#fce4ec'] }, { f: 'bokeh', n: 10, r: [18, 46], v: [-0.05, -0.15], sz: ['#fff7d6', '#ffffff'] }],
       fg: [{ f: 'petal', n: 5, r: [10, 15], v: [0.8, 1.3], sz: ['#f7b8cf', '#fbd3e1'] }] },
     summer: { a: '#0e8fa8', b: '#f5b942', c: '#f3fbfd', lakok: { ul: ['katica', 'szitakoto', 'pillango'], repul: ['meh', 'szitakoto', 'pillango'] }, nev: 'Nyár', kep: 'summer',
       bg: [{ f: 'rays', n: 1, r: [0, 0], v: [0, 0] }, { f: 'bokeh', n: 22, r: [6, 26], v: [-0.12, -0.4], sz: ['#ffe9a8', '#fff6d5', '#ffffff'] }], fg: [] },
     autumn: { a: '#c2571a', b: '#e9a23b', c: '#fdf7f0', lakok: { ul: ['mokus', 'sun', 'juharlevel'], repul: [] }, nev: 'Ősz', kep: 'autumn',
-      bg: [{ f: 'leaf', n: 18, r: [9, 17], v: [0.45, 1.1], sz: ['#c0392b', '#d35400', '#e67e22', '#b8860b', '#a0522d'] }],
-      fg: [{ f: 'leaf', n: 4, r: [18, 26], v: [1, 1.6], sz: ['#c0392b', '#d35400', '#e08a1e'] }] },
+      bg: [{ f: 'leaf', n: 9, r: [14, 24], v: [0.45, 1.0], sz: ['#c0392b', '#d35400', '#e67e22', '#b8860b', '#a0522d'] }],
+      fg: [{ f: 'leaf', n: 3, r: [28, 40], v: [1, 1.5], sz: ['#c0392b', '#d35400', '#e08a1e'] }] },
     christmas: { a: '#b3202a', b: '#c9a24a', c: '#fbf8f3', lakok: { ul: ['vorosbegy', 'gomb', 'gomb'], repul: [] }, nev: 'Karácsony', kep: 'christmas',
-      bg: [HO_HAT, { f: 'bokeh', n: 14, r: [10, 34], v: [0.03, 0.1], sz: ['#ffd98a', '#ffe9b8', '#ffffff'] }], fg: [HO_ELO] },
+      bg: [HO_HAT, HO_KRISTALY, { f: 'bokeh', n: 14, r: [10, 34], v: [0.03, 0.1], sz: ['#ffd98a', '#ffe9b8', '#ffffff'] }], fg: [HO_ELO] },
     mikulas: { a: '#c62828', b: '#e2b04a', c: '#fbf8f3', lakok: { ul: ['mikulassapka', 'mikulassapka', 'csizma'], repul: [] }, nev: 'Mikulás', kep: 'mikulas',
-      bg: [HO_HAT, { f: 'bokeh', n: 10, r: [10, 30], v: [0.03, 0.1], sz: ['#ffd98a', '#ffffff'] }], fg: [HO_ELO] },
+      bg: [HO_HAT, HO_KRISTALY, { f: 'bokeh', n: 10, r: [10, 30], v: [0.03, 0.1], sz: ['#ffd98a', '#ffffff'] }], fg: [HO_ELO] },
     newyear: { a: '#a9821f', b: '#e3c26b', c: '#fcfaf4', tuzijatek: true, lakok: { ul: ['malac', 'lohere'], repul: [] }, nev: 'Szilveszter és újév', kep: 'newyear',
       bg: [{ f: 'glitter', n: 60, r: [1.5, 3.5], v: [0.3, 0.8] }, { f: 'bokeh', n: 16, r: [10, 36], v: [-0.05, -0.15], sz: ['#ffe08a', '#fff1c4'] }], fg: [{ f: 'glitter', n: 14, r: [3, 5], v: [0.8, 1.4] }] },
     valentine: { a: '#be123c', b: '#f48fb1', c: '#fff6f8', lakok: { ul: ['rozsa'], repul: ['galamb'] }, nev: 'Valentin-nap', kep: 'valentine',
-      bg: [{ f: 'petal', n: 20, r: [7, 13], v: [0.35, 0.85], sz: ['#c2185b', '#d81b60', '#e57399', '#b71c1c'] }, { f: 'bokeh', n: 8, r: [18, 40], v: [-0.05, -0.12], sz: ['#ffd1dc', '#ffffff'] }], fg: [] },
+      bg: [{ f: 'petal', n: 12, r: [10, 16], v: [0.35, 0.85], sz: ['#c2185b', '#d81b60', '#e57399', '#b71c1c'] }, { f: 'bokeh', n: 8, r: [18, 40], v: [-0.05, -0.12], sz: ['#ffd1dc', '#ffffff'] }], fg: [] },
     easter: { a: '#5f9c3c', b: '#e7b93e', c: '#f8fbf2', lakok: { ul: ['nyuszi', 'tojas', 'tojas'], repul: ['pillango'] }, nev: 'Húsvét', kep: 'easter',
-      bg: [{ f: 'petal', n: 22, r: [5, 10], v: [0.3, 0.8], sz: ['#ffffff', '#fdf3d0', '#fbd3e1'] }, { f: 'bokeh', n: 12, r: [14, 40], v: [-0.05, -0.15], sz: ['#fff6cc', '#ffffff'] }], fg: [] },
+      bg: [{ f: 'petal', n: 12, r: [8, 14], v: [0.3, 0.8], sz: ['#ffffff', '#fdf3d0', '#fbd3e1'] }, { f: 'bokeh', n: 12, r: [14, 40], v: [-0.05, -0.15], sz: ['#fff6cc', '#ffffff'] }], fg: [] },
     march15: { a: '#b22234', b: '#3f7a4b', c: '#fafbfa', lakok: { ul: ['kokarda'], repul: [] }, nev: 'Nemzeti ünnep', kep: 'national',
       bg: [{ f: 'bokeh', n: 14, r: [14, 42], v: [-0.04, -0.12], sz: ['#ffffff', '#f5d0d4', '#d3e8d6'] }], fg: [] },
     halloween: { a: '#c2410c', b: '#7c3aed', c: '#fbf6f1', lakok: { ul: ['tok', 'pok'], repul: ['denever'] }, nev: 'Halloween', kep: 'halloween',
-      bg: [{ f: 'leaf', n: 14, r: [9, 16], v: [0.4, 1], sz: ['#b45309', '#c2410c', '#92400e', '#78350f'] }, { f: 'bokeh', n: 10, r: [12, 34], v: [-0.04, -0.12], sz: ['#ffb067', '#ffd29a'] }], fg: [] },
+      bg: [{ f: 'leaf', n: 8, r: [13, 22], v: [0.4, 0.95], sz: ['#b45309', '#c2410c', '#92400e', '#78350f'] }, { f: 'bokeh', n: 10, r: [12, 34], v: [-0.04, -0.12], sz: ['#ffb067', '#ffd29a'] }], fg: [] },
   };
   // Minden esemény saját képet és saját lényeket kap
   TEMA.mothersday = Object.assign({}, TEMA.spring, { a: '#c2185b', b: '#f48fb1', c: '#fff7fa', nev: 'Anyák napja', kep: 'mothersday',
     lakok: { ul: ['tulipan', 'gyongyvirag'], repul: ['pillango', 'citromlepke'] } });
   TEMA.pentecost = Object.assign({}, TEMA.spring, { a: '#c0392b', b: '#f4c542', c: '#fffaf5', nev: 'Pünkösd', kep: 'pentecost',
-    bg: [{ f: 'petal', n: 22, r: [7, 12], v: [0.35, 0.85], sz: ['#e75480', '#f7a1c4', '#ffffff'] }, { f: 'bokeh', n: 10, r: [16, 40], v: [-0.05, -0.12], sz: ['#fff3c4', '#ffffff'] }],
+    bg: [{ f: 'petal', n: 12, r: [10, 15], v: [0.35, 0.85], sz: ['#e75480', '#f7a1c4', '#ffffff'] }, { f: 'bokeh', n: 10, r: [16, 40], v: [-0.05, -0.12], sz: ['#fff3c4', '#ffffff'] }],
     lakok: { ul: ['bazsarozsa'], repul: ['galamb'] } });
   TEMA.aug20 = Object.assign({}, TEMA.march15, { nev: 'Augusztus 20.', kep: 'aug20', tuzijatek: true, tuzSzin: ['#ce2939', '#ffffff', '#4caf50', '#ffd27a'],
     lakok: { ul: ['kenyer', 'kokarda'], repul: [] } });
   TEMA.oct23 = Object.assign({}, TEMA.march15, { nev: 'Október 23.', kep: 'oct23', c: '#f9f8f6',
-    bg: [{ f: 'leaf', n: 12, r: [9, 15], v: [0.4, 0.95], sz: ['#b45309', '#c2410c', '#a16207'] }, { f: 'bokeh', n: 10, r: [12, 34], v: [-0.04, -0.1], sz: ['#ffd29a', '#ffffff'] }],
+    bg: [{ f: 'leaf', n: 8, r: [13, 22], v: [0.4, 0.9], sz: ['#b45309', '#c2410c', '#a16207'] }, { f: 'bokeh', n: 10, r: [12, 34], v: [-0.04, -0.1], sz: ['#ffd29a', '#ffffff'] }],
     lakok: { ul: ['kokarda', 'gyertya'], repul: [] } });
   TEMA.march15 = Object.assign({}, TEMA.march15, { kep: 'march15' });
 
@@ -190,10 +192,43 @@
     'html[data-season] ::selection{background:color-mix(in srgb,var(--rcx-a) 30%,transparent)}',
     'html[data-season] footer{border-top:3px solid color-mix(in srgb,var(--rcx-a) 60%,transparent)}',
     // ---- nappal / éjszaka ----
-    '.rcx-napgomb{position:fixed;right:16px;bottom:16px;z-index:1000;width:46px;height:46px;border-radius:50%;cursor:pointer;font:22px/1 system-ui;color:#f59e0b;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 26px -10px rgba(15,23,42,.45);transition:transform .3s,background .6s,color .6s}',
-    '.rcx-napgomb:hover{transform:rotate(-18deg) scale(1.08)}',
-    'html.rcx-teszt .rcx-napgomb{right:80px;bottom:20px}',
-    'html[data-napszak=ejjel] .rcx-napgomb{color:#fde68a;background:rgba(15,23,42,.6);border-color:rgba(255,255,255,.18);box-shadow:0 0 24px -4px rgba(253,230,138,.55)}',
+    // nap/hold kapcsoló – a Kell Egy Sofőr / omtg.hu „sky-switch” portja (Ágoston Zoltán)
+    '.rcx-sky-hely{position:relative;display:block;width:76px;height:40px;flex-shrink:0}',
+    '.rcx-sky-lebeg{position:fixed;right:16px;top:16px;z-index:1000}',
+    'html.rcx-teszt .rcx-sky-lebeg{top:auto;bottom:22px;right:84px}',
+    '.rcx-sky{--pad:4px;position:relative;display:block;width:76px;height:40px;padding:0;border:0;border-radius:999px;cursor:pointer;background:transparent}',
+    '.rcx-sky:focus-visible{outline:2px solid #f6b139;outline-offset:3px}',
+    '.rcx-sky-eg{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#4aa6f0 0%,#8fd0ff 48%,#c5e8ff 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 8px 22px rgba(20,20,20,.12);transition:background 1.6s ease,box-shadow 1.6s ease}',
+    'html[data-napszak=ejjel] .rcx-sky-eg{background:linear-gradient(180deg,#070b16 0%,#141c33 55%,#2a1d3d 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 8px 24px rgba(0,0,0,.45)}',
+    '.rcx-sky-eg:before,.rcx-sky-eg:after{content:"";position:absolute;z-index:0;display:block;pointer-events:none;border-radius:999px;background:#fff;box-shadow:7px 2px 0 0 #fff,11px 1px 0 -1px #fff,3px -3px 0 -1px #fff;animation:rcxFelho 38s linear infinite;transition:opacity .5s,visibility .5s}',
+    '.rcx-sky-eg:before{width:16px;height:7px;top:5px;left:0;opacity:.92}',
+    '.rcx-sky-eg:after{width:13px;height:6px;top:23px;left:3px;opacity:.74;animation-duration:52s;animation-delay:-20s}',
+    'html[data-napszak=ejjel] .rcx-sky-eg:before,html[data-napszak=ejjel] .rcx-sky-eg:after,html[data-napszak=ejjel] .rcx-sky-madar{opacity:0;visibility:hidden;animation:none}',
+    '@keyframes rcxFelho{from{transform:translateX(-22px)}to{transform:translateX(82px)}}',
+    '.rcx-sky-madar{position:absolute;z-index:1;top:7px;left:0;width:12px;height:6px;opacity:.55;animation:rcxMadar 26s linear infinite;transition:opacity .5s,visibility .5s}',
+    '.rcx-sky-madar svg{display:block;width:12px;height:6px;overflow:visible}',
+    '@keyframes rcxMadar{from{transform:translate(-14px,0)}50%{transform:translate(34px,-2px)}to{transform:translate(80px,1px)}}',
+    '.rcx-sky-csillag{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity 2s}',
+    'html[data-napszak=ejjel] .rcx-sky-csillag{opacity:1}',
+    '.rcx-sky-csillag i{position:absolute;inset:0;animation:rcxPislog 2.8s ease-in-out infinite both}',
+    '.rcx-sky-csillag i:nth-child(1){background-image:radial-gradient(1px 1px at 18% 28%,#fff 60%,transparent 61%),radial-gradient(1.2px 1.2px at 84% 58%,#fff 60%,transparent 61%)}',
+    '.rcx-sky-csillag i:nth-child(2){animation-delay:.9s;background-image:radial-gradient(1.4px 1.4px at 70% 22%,#fff 60%,transparent 61%),radial-gradient(1px 1px at 28% 78%,#fff 60%,transparent 61%)}',
+    '.rcx-sky-csillag i:nth-child(3){animation-delay:1.8s;background-image:radial-gradient(1px 1px at 42% 62%,#ffe9a8 60%,transparent 61%)}',
+    '@keyframes rcxPislog{0%,100%{opacity:.55}50%{opacity:1}}',
+    '.rcx-sky-izzas{position:absolute;z-index:1;width:28px;height:28px;right:8px;top:6px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),transparent 70%);opacity:0;transition:opacity 2s}',
+    'html[data-napszak=ejjel] .rcx-sky-izzas{background:radial-gradient(circle,rgba(255,210,70,.75),transparent 70%);opacity:.9}',
+    '.rcx-sky-gomb{position:absolute;z-index:3;top:var(--pad);left:var(--pad);width:32px;height:32px;border-radius:50%;transform:translateX(0);transition:transform 1.25s cubic-bezier(.22,1.4,.36,1),background 2s;filter:drop-shadow(0 0 5px rgba(255,214,70,.95)) drop-shadow(0 0 12px rgba(255,180,40,.55)) drop-shadow(0 2px 3px rgba(40,20,0,.28))}',
+    'html[data-napszak=ejjel] .rcx-sky-gomb{transform:translateX(36px);background:#1a2340;filter:drop-shadow(0 0 8px rgba(246,177,57,.95)) drop-shadow(0 0 16px rgba(255,200,80,.55))}',
+    '.rcx-sky-nap{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fffef8 0 22%,#ffe97a 42%,#ffc107 68%,#ff9800 100%);box-shadow:0 0 0 1px rgba(255,214,90,.55),0 0 8px 2px rgba(255,200,60,.7),0 0 16px 4px rgba(255,170,30,.4);transition:opacity 1.4s,transform 1.25s cubic-bezier(.22,1.2,.36,1)}',
+    '.rcx-sky-hold{position:absolute;inset:4px;width:23px;height:23px;margin:auto;opacity:0;transform:rotate(-40deg) scale(.7);transition:opacity 1.4s,transform 1.25s cubic-bezier(.22,1.2,.36,1)}',
+    '.rcx-sky-hold svg{display:block;width:23px;height:23px;overflow:visible;filter:drop-shadow(0 0 2px #ffe566) drop-shadow(0 0 5px rgba(246,177,57,.95)) drop-shadow(0 0 9px rgba(255,210,80,.55))}',
+    'html[data-napszak=ejjel] .rcx-sky-nap{opacity:0;transform:scale(.55) rotate(40deg)}',
+    'html[data-napszak=ejjel] .rcx-sky-hold{opacity:1;transform:rotate(0) scale(1)}',
+    '.rcx-sky-tipp{position:absolute;right:calc(100% + 10px);top:20px;transform:translateY(-50%);z-index:60;display:grid;gap:2px;padding:8px 10px;border-radius:10px;border:1px solid rgba(148,163,184,.3);background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#0f172a;box-shadow:0 10px 30px -10px rgba(15,23,42,.35);font:500 11.5px/1.35 Inter,system-ui,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}',
+    'html[data-napszak=ejjel] .rcx-sky-tipp{background:rgba(15,23,42,.92);color:#e2e8f0}',
+    '.rcx-sky-tipp b{font-weight:700;font-variant-numeric:tabular-nums;margin-left:6px}.rcx-sky-tipp small{color:#64748b;font-size:10px}',
+    '.rcx-sky-hely:hover .rcx-sky-tipp,.rcx-sky-hely:focus-within .rcx-sky-tipp{opacity:1;visibility:visible}',
+    '@media(prefers-reduced-motion:reduce){.rcx-sky-eg:before,.rcx-sky-eg:after,.rcx-sky-madar,.rcx-sky-csillag i{animation:none}}',
     // átmenet váltáskor
     'html.rcx-valtas .rcx-kep,html.rcx-valtas .rcx-fatyol,html.rcx-valtas body *{transition:background-color 1.6s,color 1.2s,border-color 1.6s,filter 2s,opacity 1.6s!important}',
     '.rcx-kep{transition:opacity .8s,filter 2s}',
@@ -303,7 +338,41 @@
       szin: d.sz ? valaszt(d.sz) : null,
       alfa: d.f === 'bokeh' ? rnd(0.12, 0.32) : d.f === 'snow' ? rnd(0.55, 0.95) : rnd(0.7, 0.95),
       t: rnd(0, 6.28),
+      kep: d.f === 'flake' ? kristalyRajz(meret) : null,
     };
+  }
+  // Egyedi hókristály: hatszoros szimmetria, véletlen dendrit-ágakkal és lemezzel,
+  // jégkék peremmel és fehér maggal, előre megrajzolva egy saját vászonra (nincs két egyforma)
+  function kristalyRajz(r) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), m = Math.ceil(r * 2 + 8);
+    var c = document.createElement('canvas'); c.width = c.height = m * dpr;
+    var x = c.getContext('2d'); x.scale(dpr, dpr); x.translate(m / 2, m / 2);
+    var agak = [], db = 2 + Math.floor(Math.random() * 3);
+    for (var i = 0; i < db; i++) agak.push({ t: 0.25 + Math.random() * 0.6, h: (0.18 + Math.random() * 0.32), al: Math.random() < 0.45 });
+    var lemez = Math.random() < 0.55 ? r * (0.12 + Math.random() * 0.2) : 0;
+    var vas = Math.max(0.8, r / 11), szog = Math.PI / 3 * (0.85 + Math.random() * 0.3) / 1;
+    function kar() {
+      x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -r);
+      agak.forEach(function (a) {
+        var y = -r * a.t, h = r * a.h * (1.15 - a.t * 0.6);
+        [-1, 1].forEach(function (o) {
+          var ex = Math.sin(szog) * h * o, ey = y - Math.cos(szog) * h;
+          x.moveTo(0, y); x.lineTo(ex, ey);
+          if (a.al) { var mx = ex * 0.55, my = y + (ey - y) * 0.55; x.moveTo(mx, my); x.lineTo(mx + Math.sin(szog) * h * 0.3 * o * 0.2, my - h * 0.3); }
+        });
+      });
+    }
+    function rajzol(szin, w, arnyek) {
+      x.save(); x.strokeStyle = szin; x.lineWidth = w; x.lineCap = 'round'; x.lineJoin = 'round';
+      if (arnyek) { x.shadowColor = arnyek; x.shadowBlur = r / 5; }
+      for (var k = 0; k < 6; k++) { x.save(); x.rotate(k * Math.PI / 3); kar(); x.stroke(); x.restore(); }
+      if (lemez) { x.beginPath(); for (var j = 0; j < 6; j++) { var sz = j * Math.PI / 3; x[j ? 'lineTo' : 'moveTo'](Math.sin(sz) * lemez, -Math.cos(sz) * lemez); } x.closePath(); x.stroke(); }
+      x.restore();
+    }
+    rajzol('rgba(120,160,210,.55)', vas * 2.4, 'rgba(70,110,170,.45)'); // jégkék perem, látszik világos háttéren is
+    rajzol('rgba(255,255,255,.95)', vas, 'rgba(255,255,255,.9)');        // fehér, csillogó mag
+    if (lemez) { x.fillStyle = 'rgba(230,242,255,.35)'; x.beginPath(); for (var j2 = 0; j2 < 6; j2++) { var s2 = j2 * Math.PI / 3; x[j2 ? 'lineTo' : 'moveTo'](Math.sin(s2) * lemez, -Math.cos(s2) * lemez); } x.fill(); }
+    return { c: c, m: m };
   }
   // Valószerű falevél: lándzsás forma, középér és oldalerek, színátmenet
   function level(x, r, sz) {
@@ -360,6 +429,10 @@
         }
         break;
       }
+      case 'flake': // lassan forgó, billegő egyedi kristály
+        x.rotate(p.rot); x.scale(1, 0.55 + 0.45 * Math.abs(Math.cos(p.flip)));
+        x.globalAlpha = Math.min(1, p.alfa + 0.15);
+        x.drawImage(p.kep.c, -p.kep.m / 2, -p.kep.m / 2, p.kep.m, p.kep.m); break;
       case 'leaf':
         x.rotate(p.rot); x.scale(0.35 + 0.65 * Math.abs(Math.cos(p.flip)), 1);
         x.shadowColor = 'rgba(0,0,0,.18)'; x.shadowBlur = 3; x.shadowOffsetY = 2;
@@ -377,7 +450,7 @@
       var p = this.p[i];
       if (p.f === 'rays') { rajz(x, p, W, H, ido); continue; }
       p.fazis += p.fs; p.rot += p.vr; p.flip += p.vf;
-      var leng = p.f === 'snow' || p.f === 'bokeh' ? 0.3 : p.f === 'glitter' ? 0.5 : 1.2;
+      var leng = p.f === 'snow' || p.f === 'bokeh' ? 0.3 : p.f === 'flake' ? 0.6 : p.f === 'glitter' ? 0.5 : 1.2;
       p.x += p.vx + Math.sin(p.fazis) * leng;
       p.y += p.vy;
       if (p.y > H + 50 || p.y < -60 || p.x < -70 || p.x > W + 70) this.p[i] = uj(p.d, W, H, false);
@@ -657,8 +730,10 @@
     if (html.getAttribute('data-napszak') === cel) return;
     if (animal) { html.classList.add('rcx-valtas'); setTimeout(function () { html.classList.remove('rcx-valtas'); }, 2600); }
     html.setAttribute('data-napszak', cel);
-    var g = document.querySelector('.rcx-napgomb');
-    if (g) { g.innerHTML = cel === 'ejjel' ? '☾' : '☀'; g.title = g.ariaLabel = cel === 'ejjel' ? 'Váltás nappali nézetre' : 'Váltás éjszakai nézetre'; }
+    var g = document.querySelector('.rcx-sky');
+    if (g) g.setAttribute('aria-checked', cel === 'ejjel' ? 'true' : 'false');
+    var md = document.querySelector('.rcx-sky-mod');
+    if (md) md.textContent = 'Dunaszeg · ' + (napszakValasztas === 'auto' ? 'automatikus' : 'kézi (kattints a visszaállításhoz)');
     ejjeliKep();
   }
   // Éjszakai háttérkép, ha van (bg-<téma>-ejjel.webp); ha nincs, a nappali kép sötétített változata látszik
@@ -679,10 +754,19 @@
     };
     betolt(url, ejjel);
   }
+  function hhmm(d) { return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   function napGomb() {
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'rcx-napgomb';
-    b.onclick = function () {
+    var hely = document.querySelector('[data-rcx-sky]');
+    var doboz = document.createElement('span');
+    doboz.className = 'rcx-sky-hely' + (hely ? '' : ' rcx-sky-lebeg');
+    var n = napIdok(new Date());
+    doboz.innerHTML = '<button type="button" class="rcx-sky" role="switch" aria-checked="false" aria-label="Nappali vagy éjszakai nézet">' +
+      '<span class="rcx-sky-eg" aria-hidden="true"><span class="rcx-sky-csillag"><i></i><i></i><i></i></span><span class="rcx-sky-izzas"></span>' +
+      '<span class="rcx-sky-madar"><svg viewBox="0 0 12 6" fill="none"><path d="M1 4.5 L6 1.2 L11 4.5" stroke="#2c3d4f" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>' +
+      '<span class="rcx-sky-gomb" aria-hidden="true"><span class="rcx-sky-nap"></span><span class="rcx-sky-hold"><svg viewBox="0 0 20 20" fill="none"><path fill="#F6B139" d="M9.12 3.19A6.9 6.9 0 1 0 12.55 15.19A6.4 6.4 0 0 1 9.12 3.19Z"/></svg></span></span>' +
+      '</button><span class="rcx-sky-tipp" role="tooltip"><span>Napkelte <b>' + hhmm(n.kel) + '</b></span><span>Napnyugta <b>' + hhmm(n.nyug) + '</b></span><small class="rcx-sky-mod"></small></span>';
+    (hely || document.body).appendChild(doboz);
+    doboz.querySelector('button').onclick = function () {
       var most = document.documentElement.getAttribute('data-napszak');
       napszakValasztas = most === 'ejjel' ? 'nappal' : 'ejjel';
       // ha a kézi választás egyezik az automatikussal, visszaállunk automatikusra
@@ -690,7 +774,6 @@
       try { localStorage.setItem(NAPSZAK_KULCS, napszakValasztas); } catch (e) {}
       napszakAlkalmaz(true);
     };
-    document.body.appendChild(b);
     setInterval(function () { if (napszakValasztas === 'auto') napszakAlkalmaz(true); }, 60000);
   }
 

@@ -120,6 +120,7 @@ export function header(site, activePath = '/', base = '') {
       <div class="hidden lg:flex items-center gap-3">
         <a href="mailto:${attr(site.email)}" class="bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-blue-500/20 transition-all flex items-center gap-2"><i class="fa-solid fa-envelope"></i> Kapcsolat</a>
       </div>
+      <span data-rcx-sky class="ml-auto lg:ml-0 shrink-0"></span>
       <button onclick="toggleMobileMenu()" class="lg:hidden text-slate-600 p-2 text-xl"><i class="fa-solid fa-bars" id="menu-icon"></i></button>
     </div>
     <div class="hidden md:flex items-center gap-2.5 overflow-x-auto pb-3 -mx-1 px-1">${bar}</div>

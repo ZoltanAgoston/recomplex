@@ -4,6 +4,13 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 és minden alverzió mellé rövid leírás kerül arról, melyik módosítási feladathoz tartozik.
 A verzió, az ág és a commit a footerben is látszik.
 
+## v1.12.0 – animált nap/hold kapcsoló, egyedi hókristályok
+- Animált nappali/éjszakai kapcsoló a fejlécben: a Kell Egy Sofőr / omtg.hu „sky-switch” portja
+  (nap → hold, felhők, madár, csillagok), napkelte és napnyugta Dunaszegre, automatikus vagy kézi mód
+- Éjszakai váltáskor pislákolva gyúló lámpafény, csillagok, sötétedő háttér; saját éjszakai háttérkép, ha van (bg-*-ejjel.webp)
+- Hó: kevesebb, nagyobb, egyedi hókristályok (véletlen dendrit-ágak, nincs két egyforma), forgó-billegő mozgással
+- Falevelek és szirmok: kevesebb, nagyobb (a fotós kivágások a következő képgenerálással jönnek)
+
 ## v1.11.0 – 3D üvegdobozok, éjjel-nappal nézet, mobil
 - A hero és a kártyák képei a kép saját arányában jelennek meg, nincs levágás (képméret build közben, lib/kep.mjs)
 - Apple-szerű üveghatás (áttetsző, homályosító háttér) és rétegzett árnyék minden dobozon
