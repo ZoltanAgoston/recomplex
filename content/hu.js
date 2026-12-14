@@ -39,14 +39,14 @@ const regio = {
   eyebrow:'A KÖRNYÉK', title:'Dunaszeg és a Szigetköz',
   lead:'Dunaszeg a Szigetköz keleti részén, a Mosoni-Duna kanyarulatában fekszik, Győrtől kb. 12 km-re. Ártéri erdők, holtágak, gátakon futó bicikliutak: ideális kiindulópont egy könnyű túrához vagy egy egész napos kiránduláshoz.',
   items:[
-    {icon:'fa-water', title:'Mosoni-Duna', text:'Dunaszeg a folyó bal partján fekszik. Kenuval és kajakkal is népszerű vízi útvonal, csendes, zöld partokkal.'},
-    {icon:'fa-person-biking', title:'Dunaszeg – Győr útvonal', text:'Kb. 14 km-es gyalog- és kerékpáros útvonal, szép kilátással a Szigetközre. Fél nap alatt kényelmesen bejárható.'},
-    {icon:'fa-route', title:'EuroVelo 6 és a gátak', text:'Az európai Duna-menti kerékpárút Rajkától Mosonmagyaróváron és a szigetközi falvakon át Győrig vezet. A gátakon autóforgalom nélkül tekerhetsz.'},
-    {icon:'fa-tree', title:'Szigetközi Natúrpark', text:'A Szigetközi Tájvédelmi Körzet 1987 óta védett. A 2018-ban alakult natúrpark 29 települést fog össze, holtágakkal és ártéri erdőkkel.'},
-    {icon:'fa-chess-rook', title:'Hédervári kastély', text:'Kastély és kastélypark, előtte az Árpád-fa, egy hatalmas kocsányos tölgy a Boldogasszony-kápolna mellett.'},
-    {icon:'fa-water-ladder', title:'Lipót, termál- és élményfürdő', text:'Termálfürdő kempinggel, a szigetközi túrák kedvelt pihenőpontja. Egy kiadós biciklizés után különösen jólesik.'},
-    {icon:'fa-sailboat', title:'Ásványráró, Bagaméri-ág', text:'Kenutúrák kedvelt holtága, ahol egy régi betonhajó roncsa is látható a vízben.'},
-    {icon:'fa-landmark', title:'Győr belvárosa', text:'Barokk óváros, folyóparti sétányok és kávézók, mindössze negyedórányi autóútra Dunaszegtől.'},
+    {icon:'fa-water', image:'assets/img/regio/duna.webp', credit:{author:'Nixalsverdrus', license:'CC BY-SA 3.0', href:'https://commons.wikimedia.org/wiki/File:Mosoni-Duna_Halászi.JPG'}, title:'Mosoni-Duna', text:'Dunaszeg a folyó bal partján fekszik. Kenuval és kajakkal is népszerű vízi útvonal, csendes, zöld partokkal.'},
+    {icon:'fa-person-biking', image:'assets/img/regio/utvonal.webp', credit:{author:'Bahusz', license:'CC BY-SA 3.0', href:'https://commons.wikimedia.org/wiki/File:Dunaszeg_-_Morotva_tó.JPG'}, title:'Dunaszeg – Győr útvonal', text:'Kb. 14 km-es gyalog- és kerékpáros útvonal, szép kilátással a Szigetközre. Fél nap alatt kényelmesen bejárható.'},
+    {icon:'fa-route', image:'assets/img/regio/eurovelo.webp', credit:{author:'Globetrotter19', license:'CC BY-SA 3.0', href:'https://commons.wikimedia.org/wiki/File:Hűtőház_utcai_vasúti_átjáró_és_Eurovelo_6_tábla,_Hencsepuszta,_2018_Győr.jpg'}, title:'EuroVelo 6 és a gátak', text:'Az európai Duna-menti kerékpárút Rajkától Mosonmagyaróváron és a szigetközi falvakon át Győrig vezet. A gátakon autóforgalom nélkül tekerhetsz.'},
+    {icon:'fa-tree', image:'assets/img/regio/natur.webp', credit:{author:'Bahusz', license:'CC BY-SA 3.0', href:'https://commons.wikimedia.org/wiki/File:Szigetköz.JPG'}, title:'Szigetközi Natúrpark', text:'A Szigetközi Tájvédelmi Körzet 1987 óta védett. A 2018-ban alakult natúrpark 29 települést fog össze, holtágakkal és ártéri erdőkkel.'},
+    {icon:'fa-chess-rook', image:'assets/img/regio/hedervar.webp', credit:{author:'Pasztilla', license:'CC BY-SA 4.0', href:'https://commons.wikimedia.org/wiki/File:Hédervár,_Khuen–Héderváry-kastély_2024_04.jpg'}, title:'Hédervári kastély', text:'Kastély és kastélypark, előtte az Árpád-fa, egy hatalmas kocsányos tölgy a Boldogasszony-kápolna mellett.'},
+    {icon:'fa-water-ladder', image:'assets/img/regio/lipot.webp', credit:{author:'Dr. Baranyi János', license:'CC BY-SA 3.0', href:'https://commons.wikimedia.org/wiki/File:Lipót-Termálfürdő.JPG'}, title:'Lipót, termál- és élményfürdő', text:'Termálfürdő kempinggel, a szigetközi túrák kedvelt pihenőpontja. Egy kiadós biciklizés után különösen jólesik.'},
+    {icon:'fa-sailboat', image:'assets/img/regio/asvany.webp', credit:{author:'Rakaszmisi', license:'közkincs', href:'https://commons.wikimedia.org/wiki/File:Ásványráró_035.jpg'}, title:'Ásványráró, Bagaméri-ág', text:'Kenutúrák kedvelt holtága, ahol egy régi betonhajó roncsa is látható a vízben.'},
+    {icon:'fa-landmark', image:'assets/img/regio/gyor.webp', credit:{author:'Random photos 1989', license:'CC0', href:'https://commons.wikimedia.org/wiki/File:Győr,_Széchenyi_tér,_3.jpg'}, title:'Győr belvárosa', text:'Barokk óváros, folyóparti sétányok és kávézók, mindössze negyedórányi autóútra Dunaszegtől.'},
   ],
   note:'Nyáron Dunaszegen családi falunapot rendeznek ecetes hal fesztivállal. Az aktuális programokat és a vízállást indulás előtt érdemes ellenőrizni.',
 };
@@ -54,6 +54,12 @@ const regio = {
 const site = {
   ...shared,
   legal,
+  // Footer elérhetőség és cégadatok (forrás: jogi tájékoztató). A telefonszámot a tulajdonos adja meg.
+  company: {
+    name:'ReComplex Kft.', city:'Dunaszeg', email:'hello@recomplex.hu', phone:'',
+    taxNumber:'10702545-2-08', regNumber:'08-09-012945',
+    tagline:'Életminőség, egészség és technológia egy helyen, a Szigetköz kapujában.',
+  },
   seo: {
     title: 'ReComplex Kft. | Életminőség. Egészség. Technológia.',
     description: 'A ReComplex egy komplex szolgáltatási ökoszisztéma, amely az egészségtől a regeneráción át a vállalati hatékonyságig nyújt modern megoldásokat.',

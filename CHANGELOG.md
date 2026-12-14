@@ -4,6 +4,10 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 és minden alverzió mellé rövid leírás kerül arról, melyik módosítási feladathoz tartozik.
 A verzió, az ág és a commit a footerben is látszik.
 
+## v1.13.0 – Régiós fotókártyák és új footer
+- A „Dunaszeg és a Szigetköz” kártyák valódi fotókat kaptak (Wikimedia Commons, szabad licenc), alul átmenetes fehér szövegmezővel, éjjel is olvashatóan; kártyánként fotós és licenc feltüntetve.
+- Footer: a fehér dobozos logó helyett világos RCX jel + ReComplex Kft. szöveges logó; elérhetőség (e-mail, a telefon a megadásakor jelenik meg) és kis cégadat-blokk (Dunaszeg, adószám, cégjegyzékszám). A verzió-jelvények és az „Engineered by” sor megmaradt.
+
 ## v1.12.2 – logó éjjel
 - Éjszakai nézetben a fejléc logója világos üveglapot kap, hogy olvasható maradjon
 

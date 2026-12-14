@@ -121,7 +121,7 @@ export function renderDivision(site, page, { base = '', path = '/' }) {
       <h2 class="text-3xl font-black tracking-tight text-slate-900 mb-3">${esc(regio.title)}</h2>
       <p class="text-slate-600">${esc(regio.lead)}</p>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">${regio.items.map(i => `<div class="bg-white rounded-2xl border border-slate-200/80 p-6 soft-shadow card-hover"><div class="w-11 h-11 rounded-xl ${col.bg} flex items-center justify-center ${col.icon} text-lg mb-3"><i class="fa-solid ${i.icon}"></i></div><h3 class="font-extrabold text-slate-900 mb-1.5">${esc(i.title)}</h3><p class="text-slate-500 text-sm leading-relaxed">${esc(i.text)}</p></div>`).join('')}</div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">${regio.items.map(i => regioKartya(i, col, base)).join('')}</div>
     ${regio.note ? `<p class="mt-6 text-xs text-slate-500 text-center max-w-3xl mx-auto"><i class="fa-solid fa-circle-info mr-1"></i>${esc(regio.note)}</p>` : ''}
   </div>
 </section>` : '';
@@ -203,4 +203,21 @@ ${galleryHtml}
 ${footer(site, base)}
 </body>
 </html>`;
+}
+
+// Régiós látnivaló kártya: valódi fotó a háttérben, alul átmenetes fehér szövegmező (éjjel is fehér marad, hogy olvasható legyen)
+function regioKartya(i, col, base = "") {
+  const vanKep = i.image && existsSync(i.image);
+  if (!vanKep) return `<div class="bg-white rounded-2xl border border-slate-200/80 p-6 soft-shadow card-hover"><div class="w-11 h-11 rounded-xl ${col.bg} flex items-center justify-center ${col.icon} text-lg mb-3"><i class="fa-solid ${i.icon}"></i></div><h3 class="font-extrabold text-slate-900 mb-1.5">${esc(i.title)}</h3><p class="text-slate-500 text-sm leading-relaxed">${esc(i.text)}</p></div>`;
+  const c = i.credit;
+  const forras = c ? `<a href="${attr(c.href)}" target="_blank" rel="noopener" class="rcx-regio-forras absolute top-2 right-2 z-[2] text-[9px] leading-none px-1.5 py-1 rounded-md bg-black/45 text-white/90 backdrop-blur-sm hover:bg-black/65" title="Fotó: ${attr(c.author)}, ${attr(c.license)} · Wikimedia Commons">Fotó: ${esc(c.author)} · ${esc(c.license)}</a>` : '';
+  return `<article class="rcx-regio relative overflow-hidden rounded-2xl border border-slate-200/80 soft-shadow card-hover min-h-[360px] flex flex-col justify-end bg-gray-100">
+      <img src="${attr(base + i.image)}" alt="${attr(i.title)}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700">
+      ${forras}
+      <div class="rcx-regio-szoveg relative z-[1] px-5 pb-5 pt-20">
+        <div class="w-10 h-10 rounded-xl ${col.bg} flex items-center justify-center ${col.icon} text-base mb-2.5 shadow-sm"><i class="fa-solid ${i.icon}"></i></div>
+        <h3 class="font-extrabold text-gray-900 mb-1.5">${esc(i.title)}</h3>
+        <p class="text-gray-700 text-sm leading-relaxed">${esc(i.text)}</p>
+      </div>
+    </article>`;
 }

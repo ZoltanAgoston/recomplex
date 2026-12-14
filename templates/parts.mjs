@@ -58,6 +58,11 @@ export function head(site, { title, description, path, base = '' }) {
       .bg-white.rounded-xl,.bg-white.rounded-2xl,.bg-white.rounded-3xl { background:rgba(255,255,255,.92)!important; }
     }
     /* 3D kártyák (assets/js/ui.js) */
+    /* Régiós fotókártyák: átmenetes fehér szövegmező, napszaktól függetlenül olvasható */
+    .rcx-regio-szoveg { background:linear-gradient(to top,#fff 0%,rgba(255,255,255,.97) 58%,rgba(255,255,255,.82) 76%,rgba(255,255,255,0) 100%); }
+    .rcx-regio:hover img { transform:scale(1.05); }
+    html[data-napszak=ejjel] .rcx-regio-szoveg { background:linear-gradient(to top,rgba(255,255,255,.95) 0%,rgba(255,255,255,.9) 58%,rgba(255,255,255,.7) 76%,rgba(255,255,255,0) 100%); }
+    html[data-napszak=ejjel] .rcx-regio img { filter:brightness(.82) saturate(.9); }
     .rcx-3d { transform-style:preserve-3d; will-change:transform; transition:transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .6s ease; }
     .rcx-3d.rcx-3d-aktiv { transition:transform .12s ease-out, box-shadow .2s ease-out; }
     .rcx-feny { position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:2; opacity:0; transition:opacity .4s;
@@ -154,16 +159,38 @@ export function buildLine(site) {
 }
 
 export function footer(site, base = '') {
+  // Elérhetőség és cégadatok a content/<nyelv>.js `company` blokkjából; a telefon csak akkor jelenik meg, ha meg van adva
+  const c = site.company || {};
+  const tel = c.phone ? `<a href="tel:${attr(c.phone.replace(/\s+/g, ''))}" class="flex items-center gap-2 hover:text-white transition-colors"><i class="fa-solid fa-phone text-orange-400 w-4"></i>${esc(c.phone)}</a>` : '';
+  const mail = c.email ? `<a href="mailto:${attr(c.email)}" class="flex items-center gap-2 hover:text-white transition-colors"><i class="fa-solid fa-envelope text-orange-400 w-4"></i>${esc(c.email)}</a>` : '';
   return `<footer class="bg-slate-950 text-slate-400 text-sm">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-3">
-        <img src="${attr(base)}assets/img/original-company-logo.png" alt="ReComplex Kft." class="w-[200px] h-auto object-contain bg-white rounded-md">
-        
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8">
+    <div class="grid gap-8 md:grid-cols-3 md:items-start">
+      <div class="flex flex-col items-center md:items-start gap-3">
+        <a href="${attr(base)}" class="flex items-center gap-3" aria-label="ReComplex Kft. – főoldal">
+          <img src="${attr(base)}assets/img/rcx-mark-light.png" alt="RCX" width="300" height="127" class="h-11 w-auto">
+          <span class="h-8 w-px bg-slate-700"></span>
+          <span class="text-lg font-extrabold tracking-tight text-white"><span class="text-orange-400">Re</span>Complex <span class="font-semibold text-slate-400">Kft.</span></span>
+        </a>
+        <p class="text-xs text-slate-500 text-center md:text-left max-w-xs">${esc(c.tagline || '')}</p>
       </div>
+      <div class="flex flex-col items-center md:items-start gap-2">
+        <p class="text-[11px] font-extrabold tracking-[0.2em] text-slate-500 mb-1">ELÉRHETŐSÉG</p>
+        ${mail}
+        ${tel}
+      </div>
+      <div class="flex flex-col items-center md:items-start gap-1 text-xs text-slate-500">
+        <p class="text-[11px] font-extrabold tracking-[0.2em] text-slate-500 mb-1">CÉGADATOK</p>
+        <p class="text-slate-300 font-semibold">${esc(c.name || 'ReComplex Kft.')}</p>
+        ${c.city ? `<p><i class="fa-solid fa-location-dot text-slate-600 w-4"></i>${esc(c.city)}</p>` : ''}
+        ${c.taxNumber ? `<p>Adószám: <span class="font-mono text-slate-400">${esc(c.taxNumber)}</span></p>` : ''}
+        ${c.regNumber ? `<p>Cégjegyzékszám: <span class="font-mono text-slate-400">${esc(c.regNumber)}</span></p>` : ''}
+      </div>
+    </div>
+    <div class="mt-10 pt-6 border-t border-slate-800/80 flex flex-col md:flex-row items-center justify-between gap-4">
       <p class="text-xs text-slate-500">&copy; 2026 ReComplex Kft. | Engineered by Ágoston Zoltán · <a href="https://omtg.hu" target="_blank" class="text-orange-400 hover:underline">OMTG</a></p>
       <!-- Verzió, ág és commit: build közben töltődik ki (build.mjs → site.buildInfo) -->
-      <div class="flex flex-wrap items-center gap-2 text-[10px] font-mono">
+      <div class="flex flex-wrap items-center justify-center gap-2 text-[10px] font-mono">
         <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">VERSION:</span> <span class="text-orange-400">v${esc(site.buildInfo?.version || '1.0.0')}</span></span>
         <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">BRANCH:</span> <span class="text-sky-400">${esc(site.buildInfo?.branch || 'preview')}</span></span>
         <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">COMMIT:</span> <span class="text-emerald-400">${esc(site.buildInfo?.commit || 'dev')}</span></span>
