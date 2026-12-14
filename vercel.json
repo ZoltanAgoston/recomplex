@@ -1,5 +1,5 @@
 {
-  "buildCommand": "node build.mjs",
+  "buildCommand": "node build.mjs --coming-soon",
   "outputDirectory": "dist",
   "framework": null
 }
