@@ -4,6 +4,9 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 és minden alverzió mellé rövid leírás kerül arról, melyik módosítási feladathoz tartozik.
 A verzió, az ág és a commit a footerben is látszik.
 
+## v1.12.2 – logó éjjel
+- Éjszakai nézetben a fejléc logója világos üveglapot kap, hogy olvasható maradjon
+
 ## v1.12.1 – görgetés javítása, 3D csak a heróban
 - Javítva: az oldal egérrel nem volt görgethető (overflow-x: hidden helyett clip)
 - 3D dőlés csak a hero dobozokon; a többi doboz az egér alatt az évszak színében ragyog, éjjel fénycsík söpör rajta
