@@ -43,9 +43,9 @@
     }
     /* 3D kártyák (assets/js/ui.js) */
     /* Régiós fotókártyák: átmenetes fehér szövegmező, napszaktól függetlenül olvasható */
-    .rcx-regio-szoveg { background:linear-gradient(to top,#fff 0%,rgba(255,255,255,.97) 58%,rgba(255,255,255,.82) 76%,rgba(255,255,255,0) 100%); }
+    .rcx-regio-szoveg { background:linear-gradient(to bottom,rgba(255,255,255,0) 0,rgba(255,255,255,.85) 44px,#fff 72px,#fff 100%); }
     .rcx-regio:hover img { transform:scale(1.05); }
-    html[data-napszak=ejjel] .rcx-regio-szoveg { background:linear-gradient(to top,rgba(255,255,255,.95) 0%,rgba(255,255,255,.9) 58%,rgba(255,255,255,.7) 76%,rgba(255,255,255,0) 100%); }
+    html[data-napszak=ejjel] .rcx-regio-szoveg { background:linear-gradient(to bottom,rgba(255,255,255,0) 0,rgba(255,255,255,.82) 44px,rgba(255,255,255,.94) 72px,rgba(255,255,255,.94) 100%); }
     html[data-napszak=ejjel] .rcx-regio img { filter:brightness(.82) saturate(.9); }
     .rcx-3d { transform-style:preserve-3d; will-change:transform; transition:transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .6s ease; }
     .rcx-3d.rcx-3d-aktiv { transition:transform .12s ease-out, box-shadow .2s ease-out; }
@@ -63,8 +63,8 @@
   </style>
   <!-- Szezonális és ünnepi design réteg (assets/js/season.js) -->
   <script>window.RCX_SEASON={switcher:true};</script>
-  <script src="../assets/js/season.js?v=1.13.0" defer></script>
-  <script src="../assets/js/ui.js?v=1.13.0" defer></script>
+  <script src="../assets/js/season.js?v=1.13.1" defer></script>
+  <script src="../assets/js/ui.js?v=1.13.1" defer></script>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased">
 <header class="sticky top-0 z-50 glass-light border-b border-slate-200/70">
@@ -225,66 +225,66 @@
       <h2 class="text-3xl font-black tracking-tight text-slate-900 mb-3">Dunaszeg és a Szigetköz</h2>
       <p class="text-slate-600">Dunaszeg a Szigetköz keleti részén, a Mosoni-Duna kanyarulatában fekszik, Győrtől kb. 12 km-re. Ártéri erdők, holtágak, gátakon futó bicikliutak: ideális kiindulópont egy könnyű túrához vagy egy egész napos kiránduláshoz.</p>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"><article class="rcx-regio relative overflow-hidden rounded-2xl border border-slate-200/80 soft-shadow card-hover min-h-[360px] flex flex-col justify-end bg-gray-100">
-      <img src="../assets/img/regio/duna.webp" alt="Mosoni-Duna" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"><article class="rcx-regio relative overflow-hidden rounded-2xl border border-slate-200/80 soft-shadow card-hover flex flex-col">
+      <div class="relative h-48 sm:h-52 overflow-hidden"><img src="../assets/img/regio/duna.webp" alt="Mosoni-Duna" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700"></div>
       <a href="https://commons.wikimedia.org/wiki/File:Mosoni-Duna_Halászi.JPG" target="_blank" rel="noopener" class="rcx-regio-forras absolute top-2 right-2 z-[2] text-[9px] leading-none px-1.5 py-1 rounded-md bg-black/45 text-white/90 backdrop-blur-sm hover:bg-black/65" title="Fotó: Nixalsverdrus, CC BY-SA 3.0 · Wikimedia Commons">Fotó: Nixalsverdrus · CC BY-SA 3.0</a>
-      <div class="rcx-regio-szoveg relative z-[1] px-5 pb-5 pt-20">
+      <div class="rcx-regio-szoveg relative z-[1] -mt-16 flex-1 px-5 pb-5 pt-12">
         <div class="w-10 h-10 rounded-xl bg-lime-50 flex items-center justify-center text-lime-500 text-base mb-2.5 shadow-sm"><i class="fa-solid fa-water"></i></div>
         <h3 class="font-extrabold text-gray-900 mb-1.5">Mosoni-Duna</h3>
         <p class="text-gray-700 text-sm leading-relaxed">Dunaszeg a folyó bal partján fekszik. Kenuval és kajakkal is népszerű vízi útvonal, csendes, zöld partokkal.</p>
       </div>
-    </article><article class="rcx-regio relative overflow-hidden rounded-2xl border border-slate-200/80 soft-shadow card-hover min-h-[360px] flex flex-col justify-end bg-gray-100">
-      <img src="../assets/img/regio/utvonal.webp" alt="Dunaszeg – Győr útvonal" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700">
+    </article><article class="rcx-regio relative overflow-hidden rounded-2xl border border-slate-200/80 soft-shadow card-hover flex flex-col">
+      <div class="relative h-48 sm:h-52 overflow-hidden"><img src="../assets/img/regio/utvonal.webp" alt="Dunaszeg – Győr útvonal" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700"></div>
       <a href="https://commons.wikimedia.org/wiki/File:Dunaszeg_-_Morotva_tó.JPG" target="_blank" rel="noopener" class="rcx-regio-forras absolute top-2 right-2 z-[2] text-[9px] leading-none px-1.5 py-1 rounded-md bg-black/45 text-white/90 backdrop-blur-sm hover:bg-black/65" title="Fotó: Bahusz, CC BY-SA 3.0 · Wikimedia Commons">Fotó: Bahusz · CC BY-SA 3.0</a>
-      <div class="rcx-regio-szoveg relative z-[1] px-5 pb-5 pt-20">
+      <div class="rcx-regio-szoveg relative z-[1] -mt-16 flex-1 px-5 pb-5 pt-12">
         <div class="w-10 h-10 rounded-xl bg-lime-50 flex items-center justify-center text-lime-500 text-base mb-2.5 shadow-sm"><i class="fa-solid fa-person-biking"></i></div>
         <h3 class="font-extrabold text-gray-900 mb-1.5">Dunaszeg – Győr útvonal</h3>
         <p class="text-gray-700 text-sm leading-relaxed">Kb. 14 km-es gyalog- és kerékpáros útvonal, szép kilátással a Szigetközre. Fél nap alatt kényelmesen bejárható.</p>
       </div>
-    </article><article class="rcx-regio relative overflow-hidden rounded-2xl border border-slate-200/80 soft-shadow card-hover min-h-[360px] flex flex-col justify-end bg-gray-100">
-      <img src="../assets/img/regio/eurovelo.webp" alt="EuroVelo 6 és a gátak" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700">
+    </article><article class="rcx-regio relative overflow-hidden rounded-2xl border border-slate-200/80 soft-shadow card-hover flex flex-col">
+      <div class="relative h-48 sm:h-52 overflow-hidden"><img src="../assets/img/regio/eurovelo.webp" alt="EuroVelo 6 és a gátak" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700"></div>
       <a href="https://commons.wikimedia.org/wiki/File:Hűtőház_utcai_vasúti_átjáró_és_Eurovelo_6_tábla,_Hencsepuszta,_2018_Győr.jpg" target="_blank" rel="noopener" class="rcx-regio-forras absolute top-2 right-2 z-[2] text-[9px] leading-none px-1.5 py-1 rounded-md bg-black/45 text-white/90 backdrop-blur-sm hover:bg-black/65" title="Fotó: Globetrotter19, CC BY-SA 3.0 · Wikimedia Commons">Fotó: Globetrotter19 · CC BY-SA 3.0</a>
-      <div class="rcx-regio-szoveg relative z-[1] px-5 pb-5 pt-20">
+      <div class="rcx-regio-szoveg relative z-[1] -mt-16 flex-1 px-5 pb-5 pt-12">
         <div class="w-10 h-10 rounded-xl bg-lime-50 flex items-center justify-center text-lime-500 text-base mb-2.5 shadow-sm"><i class="fa-solid fa-route"></i></div>
         <h3 class="font-extrabold text-gray-900 mb-1.5">EuroVelo 6 és a gátak</h3>
         <p class="text-gray-700 text-sm leading-relaxed">Az európai Duna-menti kerékpárút Rajkától Mosonmagyaróváron és a szigetközi falvakon át Győrig vezet. A gátakon autóforgalom nélkül tekerhetsz.</p>
       </div>
-    </article><article class="rcx-regio relative overflow-hidden rounded-2xl border border-slate-200/80 soft-shadow card-hover min-h-[360px] flex flex-col justify-end bg-gray-100">
-      <img src="../assets/img/regio/natur.webp" alt="Szigetközi Natúrpark" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700">
+    </article><article class="rcx-regio relative overflow-hidden rounded-2xl border border-slate-200/80 soft-shadow card-hover flex flex-col">
+      <div class="relative h-48 sm:h-52 overflow-hidden"><img src="../assets/img/regio/natur.webp" alt="Szigetközi Natúrpark" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700"></div>
       <a href="https://commons.wikimedia.org/wiki/File:Szigetköz.JPG" target="_blank" rel="noopener" class="rcx-regio-forras absolute top-2 right-2 z-[2] text-[9px] leading-none px-1.5 py-1 rounded-md bg-black/45 text-white/90 backdrop-blur-sm hover:bg-black/65" title="Fotó: Bahusz, CC BY-SA 3.0 · Wikimedia Commons">Fotó: Bahusz · CC BY-SA 3.0</a>
-      <div class="rcx-regio-szoveg relative z-[1] px-5 pb-5 pt-20">
+      <div class="rcx-regio-szoveg relative z-[1] -mt-16 flex-1 px-5 pb-5 pt-12">
         <div class="w-10 h-10 rounded-xl bg-lime-50 flex items-center justify-center text-lime-500 text-base mb-2.5 shadow-sm"><i class="fa-solid fa-tree"></i></div>
         <h3 class="font-extrabold text-gray-900 mb-1.5">Szigetközi Natúrpark</h3>
         <p class="text-gray-700 text-sm leading-relaxed">A Szigetközi Tájvédelmi Körzet 1987 óta védett. A 2018-ban alakult natúrpark 29 települést fog össze, holtágakkal és ártéri erdőkkel.</p>
       </div>
-    </article><article class="rcx-regio relative overflow-hidden rounded-2xl border border-slate-200/80 soft-shadow card-hover min-h-[360px] flex flex-col justify-end bg-gray-100">
-      <img src="../assets/img/regio/hedervar.webp" alt="Hédervári kastély" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700">
+    </article><article class="rcx-regio relative overflow-hidden rounded-2xl border border-slate-200/80 soft-shadow card-hover flex flex-col">
+      <div class="relative h-48 sm:h-52 overflow-hidden"><img src="../assets/img/regio/hedervar.webp" alt="Hédervári kastély" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700"></div>
       <a href="https://commons.wikimedia.org/wiki/File:Hédervár,_Khuen–Héderváry-kastély_2024_04.jpg" target="_blank" rel="noopener" class="rcx-regio-forras absolute top-2 right-2 z-[2] text-[9px] leading-none px-1.5 py-1 rounded-md bg-black/45 text-white/90 backdrop-blur-sm hover:bg-black/65" title="Fotó: Pasztilla, CC BY-SA 4.0 · Wikimedia Commons">Fotó: Pasztilla · CC BY-SA 4.0</a>
-      <div class="rcx-regio-szoveg relative z-[1] px-5 pb-5 pt-20">
+      <div class="rcx-regio-szoveg relative z-[1] -mt-16 flex-1 px-5 pb-5 pt-12">
         <div class="w-10 h-10 rounded-xl bg-lime-50 flex items-center justify-center text-lime-500 text-base mb-2.5 shadow-sm"><i class="fa-solid fa-chess-rook"></i></div>
         <h3 class="font-extrabold text-gray-900 mb-1.5">Hédervári kastély</h3>
         <p class="text-gray-700 text-sm leading-relaxed">Kastély és kastélypark, előtte az Árpád-fa, egy hatalmas kocsányos tölgy a Boldogasszony-kápolna mellett.</p>
       </div>
-    </article><article class="rcx-regio relative overflow-hidden rounded-2xl border border-slate-200/80 soft-shadow card-hover min-h-[360px] flex flex-col justify-end bg-gray-100">
-      <img src="../assets/img/regio/lipot.webp" alt="Lipót, termál- és élményfürdő" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700">
+    </article><article class="rcx-regio relative overflow-hidden rounded-2xl border border-slate-200/80 soft-shadow card-hover flex flex-col">
+      <div class="relative h-48 sm:h-52 overflow-hidden"><img src="../assets/img/regio/lipot.webp" alt="Lipót, termál- és élményfürdő" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700"></div>
       <a href="https://commons.wikimedia.org/wiki/File:Lipót-Termálfürdő.JPG" target="_blank" rel="noopener" class="rcx-regio-forras absolute top-2 right-2 z-[2] text-[9px] leading-none px-1.5 py-1 rounded-md bg-black/45 text-white/90 backdrop-blur-sm hover:bg-black/65" title="Fotó: Dr. Baranyi János, CC BY-SA 3.0 · Wikimedia Commons">Fotó: Dr. Baranyi János · CC BY-SA 3.0</a>
-      <div class="rcx-regio-szoveg relative z-[1] px-5 pb-5 pt-20">
+      <div class="rcx-regio-szoveg relative z-[1] -mt-16 flex-1 px-5 pb-5 pt-12">
         <div class="w-10 h-10 rounded-xl bg-lime-50 flex items-center justify-center text-lime-500 text-base mb-2.5 shadow-sm"><i class="fa-solid fa-water-ladder"></i></div>
         <h3 class="font-extrabold text-gray-900 mb-1.5">Lipót, termál- és élményfürdő</h3>
         <p class="text-gray-700 text-sm leading-relaxed">Termálfürdő kempinggel, a szigetközi túrák kedvelt pihenőpontja. Egy kiadós biciklizés után különösen jólesik.</p>
       </div>
-    </article><article class="rcx-regio relative overflow-hidden rounded-2xl border border-slate-200/80 soft-shadow card-hover min-h-[360px] flex flex-col justify-end bg-gray-100">
-      <img src="../assets/img/regio/asvany.webp" alt="Ásványráró, Bagaméri-ág" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700">
+    </article><article class="rcx-regio relative overflow-hidden rounded-2xl border border-slate-200/80 soft-shadow card-hover flex flex-col">
+      <div class="relative h-48 sm:h-52 overflow-hidden"><img src="../assets/img/regio/asvany.webp" alt="Ásványráró, Bagaméri-ág" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700"></div>
       <a href="https://commons.wikimedia.org/wiki/File:Ásványráró_035.jpg" target="_blank" rel="noopener" class="rcx-regio-forras absolute top-2 right-2 z-[2] text-[9px] leading-none px-1.5 py-1 rounded-md bg-black/45 text-white/90 backdrop-blur-sm hover:bg-black/65" title="Fotó: Rakaszmisi, közkincs · Wikimedia Commons">Fotó: Rakaszmisi · közkincs</a>
-      <div class="rcx-regio-szoveg relative z-[1] px-5 pb-5 pt-20">
+      <div class="rcx-regio-szoveg relative z-[1] -mt-16 flex-1 px-5 pb-5 pt-12">
         <div class="w-10 h-10 rounded-xl bg-lime-50 flex items-center justify-center text-lime-500 text-base mb-2.5 shadow-sm"><i class="fa-solid fa-sailboat"></i></div>
         <h3 class="font-extrabold text-gray-900 mb-1.5">Ásványráró, Bagaméri-ág</h3>
         <p class="text-gray-700 text-sm leading-relaxed">Kenutúrák kedvelt holtága, ahol egy régi betonhajó roncsa is látható a vízben.</p>
       </div>
-    </article><article class="rcx-regio relative overflow-hidden rounded-2xl border border-slate-200/80 soft-shadow card-hover min-h-[360px] flex flex-col justify-end bg-gray-100">
-      <img src="../assets/img/regio/gyor.webp" alt="Győr belvárosa" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700">
+    </article><article class="rcx-regio relative overflow-hidden rounded-2xl border border-slate-200/80 soft-shadow card-hover flex flex-col">
+      <div class="relative h-48 sm:h-52 overflow-hidden"><img src="../assets/img/regio/gyor.webp" alt="Győr belvárosa" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700"></div>
       <a href="https://commons.wikimedia.org/wiki/File:Győr,_Széchenyi_tér,_3.jpg" target="_blank" rel="noopener" class="rcx-regio-forras absolute top-2 right-2 z-[2] text-[9px] leading-none px-1.5 py-1 rounded-md bg-black/45 text-white/90 backdrop-blur-sm hover:bg-black/65" title="Fotó: Random photos 1989, CC0 · Wikimedia Commons">Fotó: Random photos 1989 · CC0</a>
-      <div class="rcx-regio-szoveg relative z-[1] px-5 pb-5 pt-20">
+      <div class="rcx-regio-szoveg relative z-[1] -mt-16 flex-1 px-5 pb-5 pt-12">
         <div class="w-10 h-10 rounded-xl bg-lime-50 flex items-center justify-center text-lime-500 text-base mb-2.5 shadow-sm"><i class="fa-solid fa-landmark"></i></div>
         <h3 class="font-extrabold text-gray-900 mb-1.5">Győr belvárosa</h3>
         <p class="text-gray-700 text-sm leading-relaxed">Barokk óváros, folyóparti sétányok és kávézók, mindössze negyedórányi autóútra Dunaszegtől.</p>
@@ -338,9 +338,9 @@
       <p class="text-xs text-slate-500">&copy; 2026 ReComplex Kft. | Engineered by Ágoston Zoltán · <a href="https://omtg.hu" target="_blank" class="text-orange-400 hover:underline">OMTG</a></p>
       <!-- Verzió, ág és commit: build közben töltődik ki (build.mjs → site.buildInfo) -->
       <div class="flex flex-wrap items-center justify-center gap-2 text-[10px] font-mono">
-        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">VERSION:</span> <span class="text-orange-400">v1.13.0</span></span>
+        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">VERSION:</span> <span class="text-orange-400">v1.13.1</span></span>
         <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">BRANCH:</span> <span class="text-sky-400">preview</span></span>
-        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">COMMIT:</span> <span class="text-emerald-400">3e343ed</span></span>
+        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">COMMIT:</span> <span class="text-emerald-400">7ca8e06</span></span>
       </div>
     </div>
   </div>

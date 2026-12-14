@@ -59,9 +59,9 @@ export function head(site, { title, description, path, base = '' }) {
     }
     /* 3D kártyák (assets/js/ui.js) */
     /* Régiós fotókártyák: átmenetes fehér szövegmező, napszaktól függetlenül olvasható */
-    .rcx-regio-szoveg { background:linear-gradient(to top,#fff 0%,rgba(255,255,255,.97) 58%,rgba(255,255,255,.82) 76%,rgba(255,255,255,0) 100%); }
+    .rcx-regio-szoveg { background:linear-gradient(to bottom,rgba(255,255,255,0) 0,rgba(255,255,255,.85) 44px,#fff 72px,#fff 100%); }
     .rcx-regio:hover img { transform:scale(1.05); }
-    html[data-napszak=ejjel] .rcx-regio-szoveg { background:linear-gradient(to top,rgba(255,255,255,.95) 0%,rgba(255,255,255,.9) 58%,rgba(255,255,255,.7) 76%,rgba(255,255,255,0) 100%); }
+    html[data-napszak=ejjel] .rcx-regio-szoveg { background:linear-gradient(to bottom,rgba(255,255,255,0) 0,rgba(255,255,255,.82) 44px,rgba(255,255,255,.94) 72px,rgba(255,255,255,.94) 100%); }
     html[data-napszak=ejjel] .rcx-regio img { filter:brightness(.82) saturate(.9); }
     .rcx-3d { transform-style:preserve-3d; will-change:transform; transition:transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .6s ease; }
     .rcx-3d.rcx-3d-aktiv { transition:transform .12s ease-out, box-shadow .2s ease-out; }
