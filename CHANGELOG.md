@@ -4,6 +4,13 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 és minden alverzió mellé rövid leírás kerül arról, melyik módosítási feladathoz tartozik.
 A verzió, az ág és a commit a footerben is látszik.
 
+## v1.8.0 – igényesebb szezonális design
+- Halvány, lassan sodródó háttérminták évszakonként és ünnepenként (hópelyhek, virágok, napok és hullámok, juharlevelek, karácsonyi díszek, tojások, szívek, kokárda, tökök)
+- Kis grafikák a dobozokon: hósapka, mikulássapka, magyalág, virágág, nap, falevelek, tojások, szív, csillag, kokárda, tök
+- Szezonhoz igazított színvilág (felső sáv, fejléc, kiemelt szövegek, hero, footer)
+- Új animációk: kristály hópelyhek mélységgel, billegő szirmok és levelek, napsugarak, konfetti, szívek, tojások, denevérek
+- Teszt: ?tema=mikulas (stb.) paraméterrel közvetlenül előnézhető
+
 ## v1.7.1 – váltópanel javítása
 - A szezonális váltópanel a fejléc fölé kerül, így teljesen látszik
 
