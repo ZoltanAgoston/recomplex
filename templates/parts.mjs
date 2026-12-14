@@ -127,10 +127,12 @@ export function footer(site, base = '') {
         <img src="${attr(base)}assets/img/original-company-logo.png" alt="ReComplex Kft." class="w-[200px] h-auto object-contain bg-white rounded-md">
         
       </div>
-      <div class="text-center md:text-right">
-        <p class="text-xs text-slate-500">&copy; 2026 ReComplex Kft. · webfejlesztés: Ágoston Zoltán · <a href="https://omtg.hu" target="_blank" rel="noopener" class="text-orange-400 hover:underline">OMTG</a></p>
-        <!-- Verzió, ág és commit: build közben töltődik ki (build.mjs → site.buildInfo) -->
-        <p class="mt-1 text-[10px] font-mono lowercase text-slate-600">${buildLine(site)}</p>
+      <p class="text-xs text-slate-500">&copy; 2026 ReComplex Kft. | Engineered by Ágoston Zoltán · <a href="https://omtg.hu" target="_blank" class="text-orange-400 hover:underline">OMTG</a></p>
+      <!-- Verzió, ág és commit: build közben töltődik ki (build.mjs → site.buildInfo) -->
+      <div class="flex flex-wrap items-center gap-2 text-[10px] font-mono">
+        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">VERSION:</span> <span class="text-orange-400">v${esc(site.buildInfo?.version || '1.0.0')}</span></span>
+        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">BRANCH:</span> <span class="text-sky-400">${esc(site.buildInfo?.branch || 'preview')}</span></span>
+        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">COMMIT:</span> <span class="text-emerald-400">${esc(site.buildInfo?.commit || 'dev')}</span></span>
       </div>
     </div>
   </div>

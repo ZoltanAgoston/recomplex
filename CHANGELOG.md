@@ -4,6 +4,10 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 és minden alverzió mellé rövid leírás kerül arról, melyik módosítási feladathoz tartozik.
 A verzió, az ág és a commit a footerben is látszik.
 
+## v1.5.1 – footer visszaállítása
+- A korábbi, színes VERSION / BRANCH / COMMIT jelvényes footer visszaállítva (a felhasználó kérésére)
+- Engineered by Ágoston Zoltán · OMTG
+
 ## v1.5.0 – többnyelvű Hamarosan oldal
 - recomplex.hu Hamarosan oldal magyarul (/), angolul (/en/), németül (/de/) és spanyolul (/es/)
 - Nyelvválasztó, hreflang, sitemap; a Departify kártya a departify.app nyelvi oldalára mutat
