@@ -50,6 +50,7 @@
     /* Régiós fotókártyák: átmenetes fehér szövegmező, napszaktól függetlenül olvasható */
     .rcx-regio-szoveg { background:linear-gradient(to bottom,rgba(255,255,255,0) 0,rgba(255,255,255,.85) 44px,#fff 72px,#fff 100%); }
     .rcx-regio:hover img { transform:scale(1.05); }
+    html[data-napszak=ejjel] .rcx-nyelv { background:rgba(15,23,42,.6); border-color:rgba(255,255,255,.18); color:#e2e8f0; }
     html[data-napszak=ejjel] .rcx-regio-szoveg { background:linear-gradient(to bottom,rgba(255,255,255,0) 0,rgba(255,255,255,.82) 44px,rgba(255,255,255,.94) 72px,rgba(255,255,255,.94) 100%); }
     html[data-napszak=ejjel] .rcx-regio img { filter:brightness(.82) saturate(.9); }
     .rcx-3d { transform-style:preserve-3d; will-change:transform; transition:transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .6s ease; }
@@ -68,8 +69,8 @@
   </style>
   <!-- Szezonális és ünnepi design réteg (assets/js/season.js) -->
   <script>window.RCX_SEASON={switcher:true};</script>
-  <script src="../../assets/js/season.js?v=1.14.0" defer></script>
-  <script src="../../assets/js/ui.js?v=1.14.0" defer></script>
+  <script src="../../assets/js/season.js?v=1.14.1" defer></script>
+  <script src="../../assets/js/ui.js?v=1.14.1" defer></script>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased">
 <header class="sticky top-0 z-50 glass-light border-b border-slate-200/70">
@@ -78,8 +79,8 @@
       <a href="../../es/" class="flex items-center gap-2.5 shrink-0">
         <img src="../../assets/img/original-company-logo.png" alt="ReComplex Kft." class="w-[210px] sm:w-[248px] h-[68px] object-contain">
       </a>
-      <nav class="hidden lg:flex items-center gap-4 text-sm"><a href="../../es/" class="text-slate-600 hover:text-slate-900 transition-colors">Inicio</a><div class="relative group">
-        <a href="../../es/#szolgaltatasok" class="text-slate-600 hover:text-slate-900 transition-colors flex items-center">Salud y fitness <i class="fa-solid fa-chevron-down text-[9px] ml-1"></i></a>
+      <nav class="hidden lg:flex items-center gap-4 text-sm"><a href="../../es/" class="text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap">Inicio</a><div class="relative group">
+        <a href="../../es/#szolgaltatasok" class="text-slate-600 hover:text-slate-900 transition-colors flex items-center whitespace-nowrap">Salud y fitness <i class="fa-solid fa-chevron-down text-[9px] ml-1"></i></a>
         <div class="absolute left-1/2 -translate-x-1/2 top-full pt-4 hidden group-hover:block z-50">
           <div class="w-72 bg-white rounded-2xl border border-slate-200 soft-shadow p-2"><a href="../../es/reactive/" class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50 transition-colors">
       <span class="w-8 h-8 rounded-lg bg-orange-50 text-orange-500 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-person-running"></i></span>
@@ -101,7 +102,7 @@
       <span class="leading-tight"><span class="block text-sm font-semibold text-slate-800">Departify</span><span class="block text-[10px] text-slate-400">Business OS</span></span>
     </a></div>
         </div>
-      </div><a href="../../es/#technologia" class="text-slate-600 hover:text-slate-900 transition-colors">Tecnología</a><a href="../../es/departify/" class="text-slate-600 hover:text-slate-900 transition-colors">Departify</a><a href="../../es/#rolunk" class="text-slate-600 hover:text-slate-900 transition-colors">Sobre nosotros</a><a href="../../es/#kapcsolat" class="text-slate-600 hover:text-slate-900 transition-colors">Contacto</a></nav>
+      </div><a href="../../es/#technologia" class="text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap">Tecnología</a><a href="../../es/departify/" class="text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap">Departify</a><a href="../../es/#rolunk" class="text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap">Sobre nosotros</a><a href="../../es/#kapcsolat" class="text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap">Contacto</a></nav>
       <div class="hidden lg:flex items-center gap-3">
         <a href="mailto:hello@recomplex.hu" class="bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-blue-500/20 transition-all flex items-center gap-2"><i class="fa-solid fa-envelope"></i> Contacto</a>
       </div>
@@ -273,9 +274,9 @@
       <p class="text-xs text-slate-500">© 2026 ReComplex Kft. | Engineered by Ágoston Zoltán · <a href="https://omtg.hu" target="_blank" class="text-orange-400 hover:underline">OMTG</a></p>
       <!-- Verzió, ág és commit: build közben töltődik ki (build.mjs → site.buildInfo) -->
       <div class="flex flex-wrap items-center justify-center gap-2 text-[10px] font-mono">
-        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">VERSION:</span> <span class="text-orange-400">v1.14.0</span></span>
+        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">VERSION:</span> <span class="text-orange-400">v1.14.1</span></span>
         <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">BRANCH:</span> <span class="text-sky-400">preview</span></span>
-        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">COMMIT:</span> <span class="text-emerald-400">504b6e4</span></span>
+        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">COMMIT:</span> <span class="text-emerald-400">0eb521f</span></span>
       </div>
     </div>
   </div>

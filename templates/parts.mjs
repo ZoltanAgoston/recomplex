@@ -69,6 +69,7 @@ export function head(site, { title, description, path, base = '' }) {
     /* Régiós fotókártyák: átmenetes fehér szövegmező, napszaktól függetlenül olvasható */
     .rcx-regio-szoveg { background:linear-gradient(to bottom,rgba(255,255,255,0) 0,rgba(255,255,255,.85) 44px,#fff 72px,#fff 100%); }
     .rcx-regio:hover img { transform:scale(1.05); }
+    html[data-napszak=ejjel] .rcx-nyelv { background:rgba(15,23,42,.6); border-color:rgba(255,255,255,.18); color:#e2e8f0; }
     html[data-napszak=ejjel] .rcx-regio-szoveg { background:linear-gradient(to bottom,rgba(255,255,255,0) 0,rgba(255,255,255,.82) 44px,rgba(255,255,255,.94) 72px,rgba(255,255,255,.94) 100%); }
     html[data-napszak=ejjel] .rcx-regio img { filter:brightness(.82) saturate(.9); }
     .rcx-3d { transform-style:preserve-3d; will-change:transform; transition:transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .6s ease; }
@@ -107,13 +108,13 @@ export function header(site, activePath = '/', base = '') {
     const chev = n.dropdown ? ' <i class="fa-solid fa-chevron-down text-[9px] ml-1"></i>' : '';
     if (n.dropdown) {
       return `<div class="relative group">
-        <a href="${attr(base + n.href.replace(/^\//,''))}" class="${cls} transition-colors flex items-center">${esc(n.label)}${chev}</a>
+        <a href="${attr(base + n.href.replace(/^\//,''))}" class="${cls} transition-colors flex items-center whitespace-nowrap">${esc(n.label)}${chev}</a>
         <div class="absolute left-1/2 -translate-x-1/2 top-full pt-4 hidden group-hover:block z-50">
           <div class="w-72 bg-white rounded-2xl border border-slate-200 soft-shadow p-2">${serviceItems}</div>
         </div>
       </div>`;
     }
-    return `<a href="${attr(base + n.href.replace(/^\//,''))}" class="${cls} transition-colors">${esc(n.label)}${chev}</a>`;
+    return `<a href="${attr(base + n.href.replace(/^\//,''))}" class="${cls} transition-colors whitespace-nowrap">${esc(n.label)}${chev}</a>`;
   }).join('');
 
   const bar = site.serviceBar.map(s => {

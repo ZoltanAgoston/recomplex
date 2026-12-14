@@ -4,6 +4,9 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 és minden alverzió mellé rövid leírás kerül arról, melyik módosítási feladathoz tartozik.
 A verzió, az ág és a commit a footerben is látszik.
 
+## v1.14.1 – Nyelvváltó éjjel, menü tördelés
+- A nyelvváltó gomb éjszakai nézetben is jól olvasható; a menüpontok nem törnek két sorba hosszabb fordításnál.
+
 ## v1.14.0 – Angol, német és spanyol fordítás
 - A teljes oldal elérhető angolul (/en/), németül (/de/) és spanyolul (/es/); a magyar marad a gyökérben.
 - Nyelvváltó a fejlécben (az aktuális oldal megfelelőjére visz), hreflang és canonical címkék, többnyelvű sitemap.
