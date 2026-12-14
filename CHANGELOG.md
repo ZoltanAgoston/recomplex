@@ -4,6 +4,10 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 és minden alverzió mellé rövid leírás kerül arról, melyik módosítási feladathoz tartozik.
 A verzió, az ág és a commit a footerben is látszik.
 
+## v1.5.2 – ReMovePain kártyák és közösségi linkek
+- Új stat-kártyák: MSc, Győr, rendelési napok és idő, online foglalás
+- Facebook, Instagram és WhatsApp ikonok a hero és a kapcsolat kártya alatt; kattintható telefon és e-mail
+
 ## v1.5.1 – footer visszaállítása
 - A korábbi, színes VERSION / BRANCH / COMMIT jelvényes footer visszaállítva (a felhasználó kérésére)
 - Engineered by Ágoston Zoltán · OMTG

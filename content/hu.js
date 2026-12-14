@@ -91,10 +91,11 @@ const site = {
     removepain: {
       slug:'removepain', href:'/removepain/', eyebrow:'ReComplex Health Division', logo:'ReMovePain', logoSub:'MOZOGJ ÚJRA FÁJDALOM NÉLKÜL!', title:'Személyre szabott fizioterápia a fájdalommentes, aktív életért.', status:'Időpontfoglalás elérhető', statusTone:'live', lead:'Személyre szabott fizioterápiás állapotfelmérés és kezelés Győrben, Csatári-Székely Ágota okleveles fizioterapeuta (MSc) közreműködésével.', image:'assets/img/removepain-original.jpg', fit:'cover', color:'teal',
       ctas:[{label:'Időpontfoglalás', icon:'fa-calendar-check', primary:true},{label:'Szolgáltatások', icon:'fa-list', primary:false}],
-      stats:[{label:'MSc szakember', value:'Fizioterápia'},{label:'Helyszín', value:'Győr'},{label:'Rendelés', value:'H–Cs'},{label:'Foglalás', value:'Online'}],
+      stats:[{label:'Okleveles fizioterapeuta', value:'MSc'},{label:'Rákóczi Ferenc u. 44/1.', value:'Győr'},{label:'Hétfő, kedd, csütörtök · 9:00–16:00', value:'Rendelés'},{label:'Gyors és egyszerű', value:'Online foglalás'}],
+      socials:[{type:'facebook', icon:'fa-facebook-f', label:'ReMovePain a Facebookon', href:'https://www.facebook.com/profile.php?id=61588597310759'},{type:'instagram', icon:'fa-instagram', label:'ReMovePain az Instagramon', href:'https://www.instagram.com/removepain.hu/'},{type:'whatsapp', icon:'fa-whatsapp', label:'Írj WhatsAppon', href:'https://wa.me/36307536557'}],
       features:[],
       specialties:[{icon:'fa-tooth', title:'Állkapocs kezelések', text:'Ízületi diszfunkciók, feszültség és fájdalom csökkentése.'},{icon:'fa-bone', title:'Gerinc terápia', text:'Tartásjavítás, mozgásfunkció helyreállítás, fájdalomkezelés.'},{icon:'fa-shoe-prints', title:'Láb és terhelés', text:'Mozgáselemzés, láb funkciójának optimalizálása.'}],
-      doctor:{ name:'Csatári-Székely Ágota', role:'Okleveles fizioterapeuta (MSc)', phone:'+36 30 75 36 557', email:'agotorna@gmail.com', address:'9022 Győr, Rákóczi Ferenc u. 44/1', hours:[{d:'Hétfő',h:'9:00 – 16:00'},{d:'Kedd',h:'9:00 – 16:00'},{d:'Szerda',h:'zárva'},{d:'Csütörtök',h:'9:00 – 16:00'},{d:'Péntek',h:'zárva'},{d:'Szombat',h:'zárva'},{d:'Vasárnap',h:'zárva'}] },
+      doctor:{ name:'Csatári-Székely Ágota', role:'Okleveles fizioterapeuta (MSc)', phone:'+36 30 75 36 557', email:'agotorna@gmail.com', address:'9022 Győr, Rákóczi Ferenc u. 44/1.', hours:[{d:'Hétfő',h:'9:00 – 16:00'},{d:'Kedd',h:'9:00 – 16:00'},{d:'Szerda',h:'zárva'},{d:'Csütörtök',h:'9:00 – 16:00'},{d:'Péntek',h:'zárva'},{d:'Szombat',h:'zárva'},{d:'Vasárnap',h:'zárva'}] },
       external:{label:'removepain.hu', href:'https://removepain.hu'},
     },
     resauna: {

@@ -32,6 +32,11 @@ export function renderDivision(site, page, { base = '', path = '/' }) {
   const isPhoto = page.fit === 'photo';
   const statsCols = (page.stats || []).length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-4';
 
+  // Közösségi linkek (Facebook, Instagram, WhatsApp) márkaszínes ikonokkal
+  const socialColor = { facebook:'bg-[#1877f2]', instagram:'bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af]', whatsapp:'bg-[#25d366]' };
+  const socials = (page.socials || []).map(so => `<a href="${attr(so.href)}" target="_blank" rel="noopener" aria-label="${attr(so.label)}" title="${attr(so.label)}" class="w-11 h-11 rounded-full ${socialColor[so.type] || 'bg-slate-800'} text-white flex items-center justify-center text-lg hover:scale-105 transition-transform"><i class="fa-brands ${so.icon}"></i></a>`).join('');
+  const socialRow = socials ? `<div class="flex items-center gap-3">${socials}</div>` : '';
+
   const doctor = page.doctor ? `
   <section id="foglalas" class="py-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -41,10 +46,11 @@ export function renderDivision(site, page, { base = '', path = '/' }) {
           <h3 class="font-extrabold text-slate-900 text-lg">${esc(page.doctor.name)}</h3>
           <p class="text-slate-500 text-sm mb-4">${esc(page.doctor.role)}</p>
           <div class="space-y-2 text-sm text-slate-600 w-full text-left">
-            <p><i class="fa-solid fa-phone ${col.icon} mr-2"></i>${esc(page.doctor.phone)}</p>
-            <p><i class="fa-solid fa-envelope ${col.icon} mr-2"></i>${esc(page.doctor.email)}</p>
+            <p><i class="fa-solid fa-phone ${col.icon} mr-2"></i><a href="tel:${attr(page.doctor.phone.replace(/\s/g,''))}" class="hover:underline">${esc(page.doctor.phone)}</a></p>
+            <p><i class="fa-solid fa-envelope ${col.icon} mr-2"></i><a href="mailto:${attr(page.doctor.email)}" class="hover:underline">${esc(page.doctor.email)}</a></p>
             <p><i class="fa-solid fa-location-dot ${col.icon} mr-2"></i>${esc(page.doctor.address)}</p>
           </div>
+          ${socialRow ? `<div class="mt-5 pt-4 border-t border-slate-100 w-full flex justify-center">${socialRow}</div>` : ''}
         </div>
         <div class="bg-white rounded-3xl border border-slate-200/80 p-6 soft-shadow">
           <h3 class="font-extrabold text-slate-900 mb-4"><i class="fa-solid fa-clock ${col.icon} mr-2"></i>Rendelési idő</h3>
@@ -107,6 +113,7 @@ ${header(site, path, base)}
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.08] text-slate-900 mb-4">${esc(page.title)}</h1>
         <p class="text-slate-600 text-lg leading-relaxed mb-7 max-w-xl">${esc(page.lead)}</p>
         <div class="flex flex-wrap gap-3">${ctas}</div>
+        ${socialRow ? `<div class="mt-5">${socialRow}</div>` : ''}
         ${status}
         ${isFitness ? `<div class="mt-6 rounded-2xl bg-orange-50 border border-orange-200 p-4 flex gap-4 items-center"><span class="text-4xl font-black text-orange-600">24/7</span><div><b class="text-slate-900">Személyzet nélküli, önkiszolgáló fitness</b><p class="text-sm text-slate-600">Tervezett nyitvatartás: hétfőtől vasárnapig, 0–24 óráig.</p></div></div>` : ""}
       </div>
