@@ -78,7 +78,7 @@ const site = {
     resauna: { name:'ReSauna', short:'Rooftop szauna és regeneráció.', href:'/resauna/', image:'assets/img/resauna-character.jpg', fit:'cover', color:'amber', logo:'ReSauna', logoSub:'ROOFTOP SAUNA' },
     refuel: { name:'ReFuel', short:'Egészséges ételek, italok és street food.', href:'/refuel/', image:'assets/img/refuel-character.jpg', fit:'cover', color:'lime', logo:'reFuel', logoSub:'SMOOTHIES · SHAKES · BITES' },
     renter: { name:'reNTer', short:'Eszköz-, tér- és szolgáltatásbérlés egyszerűen.', href:'/renter/', image:'assets/img/renter-content.jpg', fit:'cover', color:'sky', logo:'reNTer', logoSub:'BÉRLÉS' },
-    departify: { name:'Departify', short:'Business Operating System vállalkozásoknak.', href:'/departify/', image:'assets/img/departify-logo-circle.png', fit:'contain', color:'violet', logo:'DEPARTIFY', logoSub:'Business Operating System' },
+    departify: { name:'Departify', short:'Vállalatirányítási szoftver kisvállalkozásoknak, digitális csapattal.', href:'/departify/', image:'assets/img/departify-logo-circle.png', fit:'contain', color:'violet', logo:'DEPARTIFY', logoSub:'Business Operating System' },
   },
   pages: {
     reactive: {
@@ -119,16 +119,16 @@ const site = {
       sections:[],
     },
     departify: {
-      slug:'departify', href:'/departify/', eyebrow:'Külön digitális ágazat', logo:'DEPARTIFY', logoSub:'Business Operating System', title:'Business Operating System vállalkozásoknak.', lead:'A Departify először megismeri a vállalkozásod működését, majd az elemzés alapján javasol intelligens üzleti részlegeket. A döntés és a jóváhagyás nálad marad.', image:'assets/img/departify-logo-circle.png', fit:'contain', color:'violet', separate:true,
+      slug:'departify', href:'/departify/', eyebrow:'Külön digitális ágazat', logo:'DEPARTIFY', logoSub:'Business Operating System', title:'Business Operating System vállalkozásoknak.', lead:'Kilenc eszköz helyett egyetlen rendszer: ügyfelek, számlák, közösségi média, naptár és webshop egy helyen. A munkát mesterséges intelligenciával működő asszisztensek végzik, te csak jóváhagyod.', image:'assets/img/departify-logo-circle.png', fit:'contain', color:'violet', separate:true,
       ctas:[{label:'departify.app', icon:'fa-globe', primary:true},{label:'Powered by ReComplex', icon:'fa-bolt', primary:false}],
       stats:[{label:'Business Health', value:'92%'},{label:'Osztályok', value:'6'},{label:'AI Assistant', value:'24/7'},{label:'Folyamatok', value:'automatizálva'}],
       features:[{icon:'fa-bullhorn', title:'Marketing', text:'Kampányok, tartalom, jóváhagyás.'},{icon:'fa-chart-line', title:'Sales', text:'Értékesítés és ügyfélkezelés.'},{icon:'fa-gear', title:'Operations', text:'Működési folyamatok.'},{icon:'fa-clipboard', title:'Administration', text:'Adminisztráció és dokumentumok.'},{icon:'fa-pen-nib', title:'Content', text:'Tartalomkészítés és ütemezés.'},{icon:'fa-headset', title:'Customer Care', text:'Ügyfélszolgálat és támogatás.'}],
-      external:{label:'departify.app', href:'https://departify.app'},
+      external:{label:'departify.app', href:'https://www.departify.app/hu'},
     },
   },
 };
 
-site.cards.reactive.short='24/7 · személyzet nélküli, önkiszolgáló fitness (tervezett).';
+site.cards.reactive.short='0–24 órás, személyzet nélküli edzőterem bérletes rendszerrel (tervezett).';
 site.cards.reactive.image='assets/img/reactive-content.jpg';
 Object.assign(site.pages.reactive,{
  title:'Edzés a saját ritmusodban. 24/7.',
@@ -136,8 +136,17 @@ Object.assign(site.pages.reactive,{
  lead:'A ReActive Fitness GYM tervezett koncepciója a hét minden napján, napi 24 órában elérhető, személyzet nélküli, önkiszolgáló edzőterem. Edzés akkor, amikor neked megfelel – a megszokott nyitvatartási korlátok nélkül.',
  image:'assets/img/reactive-content.jpg',
  ctas:[{label:'Érdeklődés a nyitásról',icon:'fa-envelope',primary:true},{label:'Hogyan működik?',icon:'fa-circle-info',primary:false}],
- stats:[{label:'Órában elérhető (tervezett)',value:'24/7'},{label:'Működési modell',value:'Önkiszolgáló'},{label:'Helyszíni személyzet',value:'Nélküli'},{label:'Státusz',value:'Kialakítás alatt'}],
- features:[{icon:'fa-clock',title:'0–24 órás nyitvatartás',text:'A tervek szerint a hét minden napján, nappal és éjszaka is edzhetsz.'},{icon:'fa-user-check',title:'Személyzet nélküli működés',text:'Önálló használatra kialakított edzőtermi koncepció.'},{icon:'fa-dumbbell',title:'Erő és állóképesség',text:'Erőnléti, kardió- és funkcionális edzésre tervezett környezet.'},{icon:'fa-heart-pulse',title:'Mozgás és regeneráció',text:'Kapcsolódás a ReComplex egészség- és wellness szolgáltatásaihoz.'}]
+ stats:[{label:'Nyitvatartás a hét minden napján',value:'0–24'},{label:'Rugalmas bérletek',value:'Bérletes'},{label:'Személyzet nélküli működés',value:'Önkiszolgáló'},{label:'Okos öltözőszekrények',value:'Automatizált'}],
+ features:[
+  {icon:'fa-clock',title:'0–24 órás nyitvatartás',text:'A tervek szerint a hét minden napján, éjjel-nappal edzhetsz.'},
+  {icon:'fa-id-card',title:'Bérletes rendszer',text:'Rugalmas bérletek egyszerű online vásárlással és megújítással.'},
+  {icon:'fa-mobile-screen',title:'Digitális beléptetés',text:'Belépés a bérleteddel – recepció és sorban állás nélkül.'},
+  {icon:'fa-lock',title:'Automatizált szekrények',text:'Kulcs nélküli, okos öltözőszekrények, a bérletedhez kötve.'},
+  {icon:'fa-user-check',title:'Személyzet nélküli működés',text:'Önálló használatra kialakított terek és edzőeszközök.'},
+  {icon:'fa-shield-halved',title:'Biztonság',text:'Folyamatos megfigyelés és segélyhívási lehetőség a nap 24 órájában.'},
+  {icon:'fa-dumbbell',title:'Erő és állóképesség',text:'Erőnléti, kardió- és funkcionális edzésre tervezett környezet.'},
+  {icon:'fa-heart-pulse',title:'Mozgás és regeneráció',text:'Kapcsolódás a ReComplex egészség- és wellness-szolgáltatásaihoz.'}
+ ]
 });
 site.pages.departify.stats=[{label:'Első lépés',value:'Diagnosztika'},{label:'Üzleti területek',value:'6'},{label:'Döntés',value:'Emberi kontroll'}];
 site.nav=[{label:'Kezdőlap',href:'/'},{label:'Egészség és fitness',href:'/#szolgaltatasok',dropdown:true},{label:'Technológia',href:'/#technologia'},{label:'Departify',href:'/departify/'},{label:'Rólunk',href:'/#rolunk'},{label:'Kapcsolat',href:'/#kapcsolat'}];

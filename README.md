@@ -13,6 +13,11 @@
 - **Élesítés** (kézzel): `preview` → `main` merge, majd a `vercel.json`-ban a
   `buildCommand` legyen `node build.mjs` (a `--coming-soon` kapcsoló nélkül).
 
+## Verziózás
+- A verzió a `package.json`-ban van, a leírás a `CHANGELOG.md`-ben.
+- Commit üzenet formája: `v1.4.3: rövid leírás`.
+- A footer kis betűkkel mutatja: `v<verzió> · <ág> · <commit>`.
+
 ---
 
 # ReComplex Kft — landing de recomplex.hu
