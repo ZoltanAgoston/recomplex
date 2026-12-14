@@ -1,3 +1,20 @@
+# ReComplex Kft. — recomplex.hu
+
+## Környezetek és telepítés (Vercel: omtg-projects/recomplex)
+
+| Ág | Környezet | Domain | Tartalom |
+|---|---|---|---|
+| `preview` | Preview | teszt.recomplex.hu | Teljes oldal, access kóddal védve (`middleware.js`) |
+| `main` | Production | recomplex.hu | „Hamarosan” oldal (`node build.mjs --coming-soon`) |
+
+- A fejlesztés a `preview` ágon megy, minden push kimegy a teszt oldalra.
+- Teszt belépés: a `middleware.js` belépő oldalt mutat minden nem-production
+  kérésnél. A kód felülírható a Vercel `ACCESS_CODE` környezeti változójával (Preview).
+- **Élesítés** (kézzel): `preview` → `main` merge, majd a `vercel.json`-ban a
+  `buildCommand` legyen `node build.mjs` (a `--coming-soon` kapcsoló nélkül).
+
+---
+
 # ReComplex Kft — landing de recomplex.hu
 
 Sitio estático (HTML + CSS + JS, sin dependencias ni build step) para **recomplex.hu**.

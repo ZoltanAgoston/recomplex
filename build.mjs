@@ -8,6 +8,7 @@ import site from './content/hu.js';
 import { renderHome } from './templates/home.mjs';
 import { renderDivision } from './templates/division.mjs';
 import { renderLegal } from './templates/legal.mjs';
+import { renderComingSoon } from './templates/coming-soon.mjs';
 
 const git = (cmd) => { try { return execSync(cmd, {encoding:'utf8'}).trim(); } catch { return 'unknown'; } };
 const env = process.env;
@@ -47,6 +48,17 @@ fs.mkdirSync(DIST, { recursive: true });
 copyDir(path.join(ROOT, 'assets', 'css'), path.join(DIST, 'assets', 'css'));
 copyDir(path.join(ROOT, 'assets', 'js'), path.join(DIST, 'assets', 'js'));
 copyDir(path.join(ROOT, 'assets', 'img'), path.join(DIST, 'assets', 'img'));
+
+/* Coming soon mód (recomplex.hu production): `node build.mjs --coming-soon`
+   Csak egy "Hamarosan" oldal készül, a teljes oldal nem kerül ki élesre. */
+if (process.argv.includes('--coming-soon')) {
+  fs.copyFileSync(path.join(ROOT, 'assets', 'img', 'original-emblem.png'), path.join(DIST, 'favicon.png'));
+  write(path.join(DIST, 'index.html'), renderComingSoon(site));
+  write(path.join(DIST, '404.html'), renderComingSoon(site));
+  write(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n`);
+  console.log('✓ coming soon build kész');
+  process.exit(0);
+}
 
 write(path.join(DIST, 'index.html'), renderHome(site, { base: baseFor('index.html'), path: '/' }));
 
