@@ -4,6 +4,11 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 és minden alverzió mellé rövid leírás kerül arról, melyik módosítási feladathoz tartozik.
 A verzió, az ág és a commit a footerben is látszik.
 
+## v1.7.0 – szezonális és ünnepi design réteg
+- Évszak réteg (tél, tavasz, nyár, ősz): színsáv, finom háttérfátyol, animáció (havazás, szirmok, napfény, falevelek)
+- Ünnepi réteg 1 hét előfutással: újév, Valentin-nap, márc. 15., húsvét, anyák napja, pünkösd, aug. 20., okt. 23., halloween, Mikulás, karácsony
+- Lebegő váltógomb a teszt oldalon (évszak, esemény, animáció be/ki)
+
 ## v1.6.0 – Rólunk: csapat, bevezetés alatti státuszok, Departify indulás
 - Rólunk szekció: Ágoston Zoltán (tulajdonos, ügyvezető; Departify társfejlesztő) és Valentin Buibar (Departify alapító, vezető fejlesztő)
 - Szolgáltatások finoman „bevezetés alatt” jelöléssel

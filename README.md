@@ -13,6 +13,14 @@
 - **Élesítés** (kézzel): `preview` → `main` merge, majd a `vercel.json`-ban a
   `buildCommand` legyen `node build.mjs` (a `--coming-soon` kapcsoló nélkül).
 
+## Szezonális réteg (`assets/js/season.js`)
+- Évszakok: tél (dec–feb), tavasz (márc–máj), nyár (jún–aug), ősz (szept–nov).
+- Események 1 héttel az ünnep előtt indulnak: újév (dec. 27. – jan. 2.), Valentin-nap, március 15.,
+  húsvét (nagypéntek előtt 1 héttől húsvéthétfőig, évente számolva), anyák napja (május 1. vasárnapja),
+  pünkösd, augusztus 20., október 23., halloween, Mikulás, karácsony (dec. 17–26.).
+- A teszt oldalon lebegő ✦ gomb: évszak, esemény és animáció kézi váltása (localStorage-ban marad).
+- Új évszak- vagy ünnepi design: a `CSS` és `SZIN` blokkban kell bővíteni.
+
 ## Verziózás
 - A verzió a `package.json`-ban van, a leírás a `CHANGELOG.md`-ben.
 - Commit üzenet formája: `v1.4.3: rövid leírás`.

@@ -43,6 +43,9 @@ export function head(site, { title, description, path, base = '' }) {
     .card-hover { transition:transform .25s ease, box-shadow .25s ease; }
     .card-hover:hover { transform:translateY(-4px); box-shadow:0 20px 50px -12px rgba(15,23,42,.18); }
   </style>
+  <!-- Szezonális és ünnepi design réteg (assets/js/season.js) -->
+  <script>window.RCX_SEASON={switcher:${site.seasonSwitcher ? 'true' : 'false'}};</script>
+  <script src="${attr(base)}assets/js/season.js?v=${esc(site.buildInfo?.version || '1')}" defer></script>
 </head>`;
 }
 

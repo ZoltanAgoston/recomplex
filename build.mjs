@@ -18,6 +18,9 @@ site.buildInfo = {
   commit: env.VERCEL_GIT_COMMIT_SHA ? env.VERCEL_GIT_COMMIT_SHA.slice(0, 7) : git('git rev-parse --short HEAD'),
 };
 
+// A szezonális váltógomb csak a teszt (nem production) környezetben jelenik meg
+site.seasonSwitcher = env.VERCEL_ENV !== 'production';
+
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(ROOT, 'dist');
 
