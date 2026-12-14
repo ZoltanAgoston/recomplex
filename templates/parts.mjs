@@ -18,7 +18,7 @@ export function head(site, { title, description, path, base = '' }) {
 <html lang="hu" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>${esc(fullTitle)}</title>
   <meta name="description" content="${attr(desc)}">
   <link rel="canonical" href="${attr(url)}">
@@ -36,16 +36,43 @@ export function head(site, { title, description, path, base = '' }) {
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     body { font-family:'Inter',sans-serif; }
+    /* Mobil: fix oldal, nincs vízszintes elcsúszás, nincs dupla koppintásos nagyítás */
+    html, body { max-width:100%; overflow-x:hidden; overscroll-behavior:none; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    html { touch-action:pan-y; } body { touch-action:pan-y; }
+    img, video, svg { max-width:100%; }
+    h1, h2, h3 { overflow-wrap:anywhere; hyphens:auto; }
     .glass-light { background:rgba(255,255,255,.72); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
     .gradient-text { background:linear-gradient(135deg,#3b82f6 0%,#8b5cf6 50%,#14b8a6 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
     .hero-mesh { background:radial-gradient(900px 500px at 15% 10%,rgba(59,130,246,.14),transparent 55%),radial-gradient(700px 400px at 85% 20%,rgba(139,92,246,.12),transparent 55%),radial-gradient(600px 400px at 50% 100%,rgba(20,184,166,.1),transparent 60%); }
-    .soft-shadow { box-shadow:0 10px 40px -12px rgba(15,23,42,.12); }
-    .card-hover { transition:transform .25s ease, box-shadow .25s ease; }
-    .card-hover:hover { transform:translateY(-4px); box-shadow:0 20px 50px -12px rgba(15,23,42,.18); }
+    /* Rétegzett, természetes árnyék minden dobozon */
+    .soft-shadow { box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 2px rgba(15,23,42,.06),0 8px 20px -8px rgba(15,23,42,.12),0 24px 48px -18px rgba(15,23,42,.18); }
+    .card-hover { transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+    .card-hover:hover { transform:translateY(-4px); box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 4px rgba(15,23,42,.06),0 28px 56px -18px rgba(15,23,42,.26); }
+    /* Apple-szerű üveghatás: áttetsző, homályosító, telítő háttér, finom fehér perem */
+    .bg-white.rounded-xl,.bg-white.rounded-2xl,.bg-white.rounded-3xl,.rounded-3xl.bg-white\/40 {
+      background:rgba(255,255,255,.62)!important;
+      -webkit-backdrop-filter:blur(20px) saturate(180%); backdrop-filter:blur(20px) saturate(180%);
+      border-color:rgba(255,255,255,.75)!important;
+    }
+    @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+      .bg-white.rounded-xl,.bg-white.rounded-2xl,.bg-white.rounded-3xl { background:rgba(255,255,255,.92)!important; }
+    }
+    /* 3D kártyák (assets/js/ui.js) */
+    .rcx-3d { transform-style:preserve-3d; will-change:transform; transition:transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .6s ease; }
+    .rcx-3d.rcx-3d-aktiv { transition:transform .12s ease-out, box-shadow .2s ease-out; }
+    .rcx-feny { position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:2; opacity:0; transition:opacity .4s;
+      background:radial-gradient(600px circle at var(--fx,50%) var(--fy,0%),rgba(255,255,255,.35),transparent 40%); mix-blend-mode:soft-light; }
+    .rcx-3d.rcx-3d-aktiv .rcx-feny { opacity:1; }
+    @media (prefers-reduced-motion:no-preference) {
+      .hero-mesh .rcx-3d:not(.rcx-3d-aktiv) { animation:rcxUszik 9s ease-in-out infinite; }
+      .hero-mesh .rcx-3d:nth-child(2):not(.rcx-3d-aktiv) { animation-delay:-4.5s; }
+    }
+    @keyframes rcxUszik { 0%,100% { translate:0 0; rotate:x 0deg; } 50% { translate:0 -6px; rotate:x 1.5deg; } }
   </style>
   <!-- Szezonális és ünnepi design réteg (assets/js/season.js) -->
   <script>window.RCX_SEASON={switcher:${site.seasonSwitcher ? 'true' : 'false'}};</script>
   <script src="${attr(base)}assets/js/season.js?v=${esc(site.buildInfo?.version || '1')}" defer></script>
+  <script src="${attr(base)}assets/js/ui.js?v=${esc(site.buildInfo?.version || '1')}" defer></script>
 </head>`;
 }
 

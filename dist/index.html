@@ -2,7 +2,7 @@
 <html lang="hu" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>ReComplex Kft. | Életminőség. Egészség. Technológia.</title>
   <meta name="description" content="A ReComplex egy komplex szolgáltatási ökoszisztéma, amely az egészségtől a regeneráción át a vállalati hatékonyságig nyújt modern megoldásokat.">
   <link rel="canonical" href="https://recomplex.hu/">
@@ -20,16 +20,43 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     body { font-family:'Inter',sans-serif; }
+    /* Mobil: fix oldal, nincs vízszintes elcsúszás, nincs dupla koppintásos nagyítás */
+    html, body { max-width:100%; overflow-x:hidden; overscroll-behavior:none; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    html { touch-action:pan-y; } body { touch-action:pan-y; }
+    img, video, svg { max-width:100%; }
+    h1, h2, h3 { overflow-wrap:anywhere; hyphens:auto; }
     .glass-light { background:rgba(255,255,255,.72); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
     .gradient-text { background:linear-gradient(135deg,#3b82f6 0%,#8b5cf6 50%,#14b8a6 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
     .hero-mesh { background:radial-gradient(900px 500px at 15% 10%,rgba(59,130,246,.14),transparent 55%),radial-gradient(700px 400px at 85% 20%,rgba(139,92,246,.12),transparent 55%),radial-gradient(600px 400px at 50% 100%,rgba(20,184,166,.1),transparent 60%); }
-    .soft-shadow { box-shadow:0 10px 40px -12px rgba(15,23,42,.12); }
-    .card-hover { transition:transform .25s ease, box-shadow .25s ease; }
-    .card-hover:hover { transform:translateY(-4px); box-shadow:0 20px 50px -12px rgba(15,23,42,.18); }
+    /* Rétegzett, természetes árnyék minden dobozon */
+    .soft-shadow { box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 2px rgba(15,23,42,.06),0 8px 20px -8px rgba(15,23,42,.12),0 24px 48px -18px rgba(15,23,42,.18); }
+    .card-hover { transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+    .card-hover:hover { transform:translateY(-4px); box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 4px rgba(15,23,42,.06),0 28px 56px -18px rgba(15,23,42,.26); }
+    /* Apple-szerű üveghatás: áttetsző, homályosító, telítő háttér, finom fehér perem */
+    .bg-white.rounded-xl,.bg-white.rounded-2xl,.bg-white.rounded-3xl,.rounded-3xl.bg-white/40 {
+      background:rgba(255,255,255,.62)!important;
+      -webkit-backdrop-filter:blur(20px) saturate(180%); backdrop-filter:blur(20px) saturate(180%);
+      border-color:rgba(255,255,255,.75)!important;
+    }
+    @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+      .bg-white.rounded-xl,.bg-white.rounded-2xl,.bg-white.rounded-3xl { background:rgba(255,255,255,.92)!important; }
+    }
+    /* 3D kártyák (assets/js/ui.js) */
+    .rcx-3d { transform-style:preserve-3d; will-change:transform; transition:transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .6s ease; }
+    .rcx-3d.rcx-3d-aktiv { transition:transform .12s ease-out, box-shadow .2s ease-out; }
+    .rcx-feny { position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:2; opacity:0; transition:opacity .4s;
+      background:radial-gradient(600px circle at var(--fx,50%) var(--fy,0%),rgba(255,255,255,.35),transparent 40%); mix-blend-mode:soft-light; }
+    .rcx-3d.rcx-3d-aktiv .rcx-feny { opacity:1; }
+    @media (prefers-reduced-motion:no-preference) {
+      .hero-mesh .rcx-3d:not(.rcx-3d-aktiv) { animation:rcxUszik 9s ease-in-out infinite; }
+      .hero-mesh .rcx-3d:nth-child(2):not(.rcx-3d-aktiv) { animation-delay:-4.5s; }
+    }
+    @keyframes rcxUszik { 0%,100% { translate:0 0; rotate:x 0deg; } 50% { translate:0 -6px; rotate:x 1.5deg; } }
   </style>
   <!-- Szezonális és ünnepi design réteg (assets/js/season.js) -->
   <script>window.RCX_SEASON={switcher:true};</script>
-  <script src="./assets/js/season.js?v=1.10.0" defer></script>
+  <script src="./assets/js/season.js?v=1.11.0" defer></script>
+  <script src="./assets/js/ui.js?v=1.11.0" defer></script>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased">
 <header class="sticky top-0 z-50 glass-light border-b border-slate-200/70">
@@ -121,8 +148,8 @@
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="text-center max-w-3xl mx-auto mb-8"><p class="text-xs font-bold tracking-widest text-slate-500 mb-3">RECOMPLEX KFT.</p><h1 class="text-4xl sm:text-5xl font-black tracking-tight">Két üzletág. <span class="gradient-text">Egy közös szemlélet.</span></h1><p class="text-slate-600 mt-4">Életminőség és vállalati innováció – válaszd ki, melyik terület érdekel.</p></div>
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-<article class="rounded-3xl bg-white overflow-hidden border border-orange-100 soft-shadow flex flex-col"><div class="relative"><img src="./assets/img/reactive-content.jpg" alt="ReActive fitness – tervezett edzőtermi környezet" class="w-full h-64 sm:h-80 object-cover"><span class="absolute top-4 left-4 bg-white/95 rounded-full px-4 py-2 text-orange-700 text-sm font-bold"><i class="fa-solid fa-clock mr-2"></i>24/7 · tervezett nyitvatartás</span></div><div class="p-6 sm:p-8 flex-1"><p class="text-orange-600 font-bold text-xs tracking-widest mb-2">HEALTH & FITNESS</p><h2 class="text-3xl font-black mb-3">Egészség és fitness</h2><p class="text-slate-600 mb-5">Személyzet nélküli, önkiszolgáló fitness, fizioterápia, regeneráció és egészségtudatos táplálkozás. Mozogj a saját ritmusodban.</p><div class="flex flex-wrap gap-2 mb-6"><span class="rounded-full bg-orange-50 text-orange-800 text-xs font-semibold px-3 py-1">ReActive</span><span class="rounded-full bg-orange-50 text-orange-800 text-xs font-semibold px-3 py-1">ReMovePain</span><span class="rounded-full bg-orange-50 text-orange-800 text-xs font-semibold px-3 py-1">ReSauna</span><span class="rounded-full bg-orange-50 text-orange-800 text-xs font-semibold px-3 py-1">ReFuel</span><span class="rounded-full bg-orange-50 text-orange-800 text-xs font-semibold px-3 py-1">ReNTer</span></div><a href="#szolgaltatasok" class="inline-flex rounded-xl bg-orange-600 text-white font-bold px-5 py-3">Egészség és fitness →</a></div></article>
-<article class="rounded-3xl bg-white overflow-hidden border border-violet-100 soft-shadow flex flex-col"><div class="relative w-full h-64 sm:h-80 bg-gradient-to-br from-slate-950 via-indigo-900 to-teal-700 p-6 sm:p-9 text-white flex flex-col justify-center"><div class="flex items-center justify-between mb-4"><span class="font-black text-xl tracking-tight">DEPARTIFY</span><span class="text-xs text-teal-200">Powered by ReComplex</span></div><div class="bg-white/10 border border-white/20 rounded-2xl p-4"><div class="text-xs text-teal-200 font-semibold mb-3">BUSINESS OPERATING SYSTEM</div><div class="grid grid-cols-2 sm:grid-cols-3 gap-2"><div class="rounded-xl bg-white/10 border border-white/10 p-2 text-xs"><i class="fa-solid fa-bullhorn text-teal-300 mr-1"></i>Marketing</div><div class="rounded-xl bg-white/10 border border-white/10 p-2 text-xs"><i class="fa-solid fa-chart-line text-teal-300 mr-1"></i>Értékesítés</div><div class="rounded-xl bg-white/10 border border-white/10 p-2 text-xs"><i class="fa-solid fa-gear text-teal-300 mr-1"></i>Operáció</div><div class="rounded-xl bg-white/10 border border-white/10 p-2 text-xs"><i class="fa-solid fa-clipboard text-teal-300 mr-1"></i>Adminisztráció</div><div class="rounded-xl bg-white/10 border border-white/10 p-2 text-xs"><i class="fa-solid fa-pen-nib text-teal-300 mr-1"></i>Tartalom</div><div class="rounded-xl bg-white/10 border border-white/10 p-2 text-xs"><i class="fa-solid fa-headset text-teal-300 mr-1"></i>Ügyfélszolgálat</div></div><p class="text-xs text-white/80 mt-3">Diagnosztika → Javaslat → Jóváhagyás</p></div><span class="text-xs text-white/60 mt-3">Szemléltető grafika</span></div><div class="p-6 sm:p-8 flex-1"><p class="text-violet-600 font-bold text-xs tracking-widest mb-2">BUSINESS & TECHNOLOGY</p><h2 class="text-3xl font-black mb-3">Technológiai megoldások</h2><p class="text-slate-600 mb-5">Van egy üzleti ötleted, vagy a napi ismétlődő feladatokkal küzdesz? A Departify a mikrovállalkozások működésének átgondolásában és a következő lépések megtervezésében támogat.</p><div class="flex flex-wrap gap-2 mb-6"><span class="rounded-full bg-violet-50 text-violet-800 text-xs font-semibold px-3 py-1">Business OS</span><span class="rounded-full bg-violet-50 text-violet-800 text-xs font-semibold px-3 py-1">AI · üzleti diagnosztika</span></div><a href="#technologia" class="inline-flex rounded-xl bg-violet-700 text-white font-bold px-5 py-3">Technológiai megoldások →</a></div></article>
+<article class="rounded-3xl bg-white overflow-hidden border border-orange-100 soft-shadow rcx-3d flex flex-col"><div class="relative overflow-hidden" style="aspect-ratio:1400 / 787"><img src="./assets/img/reactive-content.jpg" alt="ReActive fitness – tervezett edzőtermi környezet" class="absolute inset-0 w-full h-full object-cover"><span class="absolute top-4 left-4 bg-white/95 rounded-full px-4 py-2 text-orange-700 text-sm font-bold"><i class="fa-solid fa-clock mr-2"></i>24/7 · tervezett nyitvatartás</span></div><div class="p-6 sm:p-8 flex-1"><p class="text-orange-600 font-bold text-xs tracking-widest mb-2">HEALTH & FITNESS</p><h2 class="text-3xl font-black mb-3">Egészség és fitness</h2><p class="text-slate-600 mb-5">Személyzet nélküli, önkiszolgáló fitness, fizioterápia, regeneráció és egészségtudatos táplálkozás. Mozogj a saját ritmusodban.</p><div class="flex flex-wrap gap-2 mb-6"><span class="rounded-full bg-orange-50 text-orange-800 text-xs font-semibold px-3 py-1">ReActive</span><span class="rounded-full bg-orange-50 text-orange-800 text-xs font-semibold px-3 py-1">ReMovePain</span><span class="rounded-full bg-orange-50 text-orange-800 text-xs font-semibold px-3 py-1">ReSauna</span><span class="rounded-full bg-orange-50 text-orange-800 text-xs font-semibold px-3 py-1">ReFuel</span><span class="rounded-full bg-orange-50 text-orange-800 text-xs font-semibold px-3 py-1">ReNTer</span></div><a href="#szolgaltatasok" class="inline-flex rounded-xl bg-orange-600 text-white font-bold px-5 py-3">Egészség és fitness →</a></div></article>
+<article class="rounded-3xl bg-white overflow-hidden border border-violet-100 soft-shadow rcx-3d flex flex-col"><div style="aspect-ratio:1400 / 787" class="relative w-full bg-gradient-to-br from-slate-950 via-indigo-900 to-teal-700 p-6 sm:p-9 text-white flex flex-col justify-center"><div class="flex items-center justify-between mb-4"><span class="font-black text-xl tracking-tight">DEPARTIFY</span><span class="text-xs text-teal-200">Powered by ReComplex</span></div><div class="bg-white/10 border border-white/20 rounded-2xl p-4"><div class="text-xs text-teal-200 font-semibold mb-3">BUSINESS OPERATING SYSTEM</div><div class="grid grid-cols-2 sm:grid-cols-3 gap-2"><div class="rounded-xl bg-white/10 border border-white/10 p-2 text-xs"><i class="fa-solid fa-bullhorn text-teal-300 mr-1"></i>Marketing</div><div class="rounded-xl bg-white/10 border border-white/10 p-2 text-xs"><i class="fa-solid fa-chart-line text-teal-300 mr-1"></i>Értékesítés</div><div class="rounded-xl bg-white/10 border border-white/10 p-2 text-xs"><i class="fa-solid fa-gear text-teal-300 mr-1"></i>Operáció</div><div class="rounded-xl bg-white/10 border border-white/10 p-2 text-xs"><i class="fa-solid fa-clipboard text-teal-300 mr-1"></i>Adminisztráció</div><div class="rounded-xl bg-white/10 border border-white/10 p-2 text-xs"><i class="fa-solid fa-pen-nib text-teal-300 mr-1"></i>Tartalom</div><div class="rounded-xl bg-white/10 border border-white/10 p-2 text-xs"><i class="fa-solid fa-headset text-teal-300 mr-1"></i>Ügyfélszolgálat</div></div><p class="text-xs text-white/80 mt-3">Diagnosztika → Javaslat → Jóváhagyás</p></div><span class="text-xs text-white/60 mt-3">Szemléltető grafika</span></div><div class="p-6 sm:p-8 flex-1"><p class="text-violet-600 font-bold text-xs tracking-widest mb-2">BUSINESS & TECHNOLOGY</p><h2 class="text-3xl font-black mb-3">Technológiai megoldások</h2><p class="text-slate-600 mb-5">Van egy üzleti ötleted, vagy a napi ismétlődő feladatokkal küzdesz? A Departify a mikrovállalkozások működésének átgondolásában és a következő lépések megtervezésében támogat.</p><div class="flex flex-wrap gap-2 mb-6"><span class="rounded-full bg-violet-50 text-violet-800 text-xs font-semibold px-3 py-1">Business OS</span><span class="rounded-full bg-violet-50 text-violet-800 text-xs font-semibold px-3 py-1">AI · üzleti diagnosztika</span></div><a href="#technologia" class="inline-flex rounded-xl bg-violet-700 text-white font-bold px-5 py-3">Technológiai megoldások →</a></div></article>
 </div></div></section>
 
 <section id="szolgaltatasok" class="py-16 lg:py-20">
@@ -133,8 +160,8 @@
       <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-teal-400 rounded-full mx-auto mt-5"></div>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-    <a href="./reactive/" class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 soft-shadow card-hover group">
-      <div class="relative h-44 flex items-center justify-center ">
+    <a href="./reactive/" class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 soft-shadow card-hover rcx-3d group">
+      <div class="relative  flex items-center justify-center overflow-hidden " style="aspect-ratio:1400 / 787">
         <img src="./assets/img/reactive-content.jpg" alt="ReActive Fitness GYM" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
         <span class="absolute top-3 right-3 bg-white/90 backdrop-blur text-[9px] font-bold tracking-[0.14em] text-slate-500 px-2.5 py-1 rounded-full border border-slate-200/80">BEVEZETÉS ALATT</span>
       </div>
@@ -144,8 +171,8 @@
         <span class="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs font-bold px-4 py-2 rounded-lg">Részletek <i class="fa-solid fa-arrow-right text-[9px]"></i></span>
       </div>
     </a>
-    <a href="./removepain/" class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 soft-shadow card-hover group">
-      <div class="relative h-44 flex items-center justify-center ">
+    <a href="./removepain/" class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 soft-shadow card-hover rcx-3d group">
+      <div class="relative  flex items-center justify-center overflow-hidden " style="aspect-ratio:1400 / 830">
         <img src="./assets/img/removepain-original.jpg" alt="ReMovePain" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
         <span class="absolute top-3 right-3 bg-white/90 backdrop-blur text-[9px] font-bold tracking-[0.14em] text-slate-500 px-2.5 py-1 rounded-full border border-slate-200/80">FOGLALHATÓ</span>
       </div>
@@ -155,8 +182,8 @@
         <span class="inline-flex items-center gap-2 bg-gradient-to-r from-teal-500 to-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-lg">Részletek <i class="fa-solid fa-arrow-right text-[9px]"></i></span>
       </div>
     </a>
-    <a href="./resauna/" class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 soft-shadow card-hover group">
-      <div class="relative h-44 flex items-center justify-center ">
+    <a href="./resauna/" class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 soft-shadow card-hover rcx-3d group">
+      <div class="relative  flex items-center justify-center overflow-hidden " style="aspect-ratio:1400 / 787">
         <img src="./assets/img/resauna-character.jpg" alt="ReSauna" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
         <span class="absolute top-3 right-3 bg-white/90 backdrop-blur text-[9px] font-bold tracking-[0.14em] text-slate-500 px-2.5 py-1 rounded-full border border-slate-200/80">BEVEZETÉS ALATT</span>
       </div>
@@ -166,8 +193,8 @@
         <span class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-bold px-4 py-2 rounded-lg">Részletek <i class="fa-solid fa-arrow-right text-[9px]"></i></span>
       </div>
     </a>
-    <a href="./refuel/" class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 soft-shadow card-hover group">
-      <div class="relative h-44 flex items-center justify-center ">
+    <a href="./refuel/" class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 soft-shadow card-hover rcx-3d group">
+      <div class="relative  flex items-center justify-center overflow-hidden " style="aspect-ratio:1400 / 788">
         <img src="./assets/img/refuel-character.jpg" alt="ReFuel" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
         <span class="absolute top-3 right-3 bg-white/90 backdrop-blur text-[9px] font-bold tracking-[0.14em] text-slate-500 px-2.5 py-1 rounded-full border border-slate-200/80">BEVEZETÉS ALATT</span>
       </div>
@@ -177,8 +204,8 @@
         <span class="inline-flex items-center gap-2 bg-gradient-to-r from-lime-500 to-green-500 text-white text-xs font-bold px-4 py-2 rounded-lg">Részletek <i class="fa-solid fa-arrow-right text-[9px]"></i></span>
       </div>
     </a>
-    <a href="./renter/" class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 soft-shadow card-hover group">
-      <div class="relative h-44 flex items-center justify-center ">
+    <a href="./renter/" class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 soft-shadow card-hover rcx-3d group">
+      <div class="relative  flex items-center justify-center overflow-hidden " style="aspect-ratio:1400 / 787">
         <img src="./assets/img/renter-content.jpg" alt="reNTer" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
         <span class="absolute top-3 right-3 bg-white/90 backdrop-blur text-[9px] font-bold tracking-[0.14em] text-slate-500 px-2.5 py-1 rounded-full border border-slate-200/80">BEVEZETÉS ALATT</span>
       </div>
@@ -280,9 +307,9 @@
       <p class="text-xs text-slate-500">&copy; 2026 ReComplex Kft. | Engineered by Ágoston Zoltán · <a href="https://omtg.hu" target="_blank" class="text-orange-400 hover:underline">OMTG</a></p>
       <!-- Verzió, ág és commit: build közben töltődik ki (build.mjs → site.buildInfo) -->
       <div class="flex flex-wrap items-center gap-2 text-[10px] font-mono">
-        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">VERSION:</span> <span class="text-orange-400">v1.10.0</span></span>
+        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">VERSION:</span> <span class="text-orange-400">v1.11.0</span></span>
         <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">BRANCH:</span> <span class="text-sky-400">preview</span></span>
-        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">COMMIT:</span> <span class="text-emerald-400">989532c</span></span>
+        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">COMMIT:</span> <span class="text-emerald-400">61a7378</span></span>
       </div>
     </div>
   </div>

@@ -1,5 +1,6 @@
 import { esc, attr } from '../lib/html.mjs';
 import { existsSync } from 'node:fs';
+import { arany } from '../lib/kep.mjs';
 import { head, header, footer, colorMap } from './parts.mjs';
 import { renderDepartify } from './departify.mjs';
 
@@ -75,7 +76,7 @@ export function renderDivision(site, page, { base = '', path = '/' }) {
     : `<div class="mt-5 inline-flex items-center gap-2 text-xs font-bold ${statusCls} px-3 py-1.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full ${statusDot}"></span> ${esc(statusLabel)}</div>`;
 
   const heroMedia = isDep ? `
-        <div class="relative overflow-hidden rounded-3xl soft-shadow border border-white/60 bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-600 p-9 sm:p-12 text-white">
+        <div class="relative overflow-hidden rounded-3xl soft-shadow rcx-3d border border-white/60 bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-600 p-9 sm:p-12 text-white">
           <div class="absolute -top-20 -right-16 w-64 h-64 rounded-full bg-white/10"></div>
           <div class="absolute -bottom-24 -left-16 w-56 h-56 rounded-full bg-black/10"></div>
           <div class="relative z-10">
@@ -87,8 +88,8 @@ export function renderDivision(site, page, { base = '', path = '/' }) {
             </div>
           </div>
         </div>` : `
-        <div class="rounded-3xl overflow-hidden soft-shadow border border-white/60 ${isCover ? 'bg-white/40' : isPhoto ? 'bg-white' : `bg-gradient-to-br ${col.soft} to-white`}">
-          <img src="${attr(base + page.image)}" alt="${attr(page.title)}" class="w-full ${isCover ? 'h-[320px] lg:h-[400px] object-cover' : isPhoto ? 'h-[320px] lg:h-[400px] object-contain' : 'h-[320px] lg:h-[400px] object-contain mix-blend-multiply'}">
+        <div class="rounded-3xl overflow-hidden soft-shadow rcx-3d border border-white/60 ${isCover ? 'bg-white/40' : isPhoto ? 'bg-white' : `bg-gradient-to-br ${col.soft} to-white`}">
+          <img src="${attr(base + page.image)}" alt="${attr(page.title)}" class="block w-full ${isCover ? 'h-auto object-cover' : isPhoto ? 'h-auto object-contain' : 'h-[320px] lg:h-[400px] object-contain mix-blend-multiply'}"${(isCover || isPhoto) ? ` style="aspect-ratio:${arany(page.image)}"` : ''}>
         </div>`;
 
   const gallery = {reactive:[['reactive-content.jpg','Edzőtermi koncepció'],['reactive-character.jpg','ReActive arculati látványterv']],resauna:[['resauna-content.jpg','Rooftop wellness koncepció'],['resauna-character.jpg','ReSauna arculati látványterv']],refuel:[['refuel-content.jpg','Smoothie-k, shake-ek és street food'],['refuel-character.jpg','ReFuel arculati látványterv']],renter:[['renter-content.jpg','Bérleti koncepció']],removepain:[['removepain-original.jpg','A hivatalos weboldal eredeti képernyőképe']]}[page.slug]||[];

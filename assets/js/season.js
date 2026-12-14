@@ -189,6 +189,44 @@
     'html[data-season] .card-hover:hover{border-color:color-mix(in srgb,var(--rcx-a) 45%,transparent)!important}',
     'html[data-season] ::selection{background:color-mix(in srgb,var(--rcx-a) 30%,transparent)}',
     'html[data-season] footer{border-top:3px solid color-mix(in srgb,var(--rcx-a) 60%,transparent)}',
+    // ---- nappal / éjszaka ----
+    '.rcx-napgomb{position:fixed;right:16px;bottom:16px;z-index:1000;width:46px;height:46px;border-radius:50%;cursor:pointer;font:22px/1 system-ui;color:#f59e0b;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 26px -10px rgba(15,23,42,.45);transition:transform .3s,background .6s,color .6s}',
+    '.rcx-napgomb:hover{transform:rotate(-18deg) scale(1.08)}',
+    'html.rcx-teszt .rcx-napgomb{right:80px;bottom:20px}',
+    'html[data-napszak=ejjel] .rcx-napgomb{color:#fde68a;background:rgba(15,23,42,.6);border-color:rgba(255,255,255,.18);box-shadow:0 0 24px -4px rgba(253,230,138,.55)}',
+    // átmenet váltáskor
+    'html.rcx-valtas .rcx-kep,html.rcx-valtas .rcx-fatyol,html.rcx-valtas body *{transition:background-color 1.6s,color 1.2s,border-color 1.6s,filter 2s,opacity 1.6s!important}',
+    '.rcx-kep{transition:opacity .8s,filter 2s}',
+    'html[data-napszak=ejjel] .rcx-kep:not(.rcx-sajat-ejjel){filter:brightness(.5) saturate(.75) contrast(1.1) hue-rotate(-10deg)}',
+    'html[data-napszak=ejjel] .rcx-fatyol{background:linear-gradient(90deg,rgba(6,10,24,.15) 0,rgba(6,10,24,.45) 8%,rgba(8,12,28,.78) 26%,rgba(8,12,28,.82) 50%,rgba(8,12,28,.78) 74%,rgba(6,10,24,.45) 92%,rgba(6,10,24,.15) 100%)}',
+    '@media(max-width:900px){html[data-napszak=ejjel] .rcx-fatyol{background:linear-gradient(180deg,rgba(6,10,24,.4),rgba(8,12,28,.8) 35%,rgba(8,12,28,.86))}}',
+    // lámpák: meleg fénykúp a két felső sarokban, váltáskor pislákolva gyúlnak
+    '.rcx-lampa{position:fixed;top:-18vh;width:60vw;height:90vh;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1s;background:radial-gradient(closest-side,rgba(255,196,110,.42),rgba(255,170,80,.14) 45%,transparent 75%);mix-blend-mode:screen}',
+    '.rcx-lampa0{left:-22vw}.rcx-lampa1{right:-22vw}',
+    'html[data-napszak=ejjel] .rcx-lampa{opacity:1;animation:rcxLobog 7s ease-in-out infinite}',
+    'html.rcx-valtas[data-napszak=ejjel] .rcx-lampa{animation:rcxGyul 1.8s steps(1) both}',
+    'html.rcx-valtas[data-napszak=ejjel] .rcx-lampa1{animation-delay:.45s}',
+    '@keyframes rcxGyul{0%{opacity:0}12%{opacity:.8}18%{opacity:.1}30%{opacity:.9}36%{opacity:.25}50%,100%{opacity:1}}',
+    '@keyframes rcxLobog{0%,100%{opacity:1}45%{opacity:.88}50%{opacity:.96}}',
+    // csillagok éjjel
+    '.rcx-csillagok{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 2s;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 8%,#fff,transparent),radial-gradient(1.4px 1.4px at 46% 14%,#fff,transparent),radial-gradient(1px 1px at 64% 6%,#fff,transparent),radial-gradient(1.3px 1.3px at 82% 16%,#fff,transparent),radial-gradient(1px 1px at 92% 30%,#fff,transparent),radial-gradient(1px 1px at 6% 36%,#fff,transparent),radial-gradient(1.2px 1.2px at 38% 28%,#fff,transparent),radial-gradient(1px 1px at 74% 26%,#fff,transparent);animation:rcxCsillag 5s ease-in-out infinite alternate}',
+    'html[data-napszak=ejjel] .rcx-csillagok{opacity:.8}',
+    '@keyframes rcxCsillag{to{filter:brightness(.55)}}',
+    // sötét üveg dobozok, háttérvilágítással (shine-glow)
+    'html[data-napszak=ejjel] body{color:#e2e8f0}',
+    'html[data-napszak=ejjel] .bg-white.rounded-xl,html[data-napszak=ejjel] .bg-white.rounded-2xl,html[data-napszak=ejjel] .bg-white.rounded-3xl,html[data-napszak=ejjel] .rounded-3xl.bg-white\\/40{background:rgba(15,23,42,.58)!important;border-color:rgba(255,255,255,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(255,255,255,.04),0 0 38px -8px color-mix(in srgb,var(--rcx-a) 55%,transparent),0 24px 48px -18px rgba(0,0,0,.6)!important}',
+    'html[data-napszak=ejjel] .bg-white\\/80,html[data-napszak=ejjel] .bg-white\\/90,html[data-napszak=ejjel] .bg-white\\/95,html[data-napszak=ejjel] .bg-white{background-color:rgba(15,23,42,.62)!important}',
+    'html[data-napszak=ejjel] .bg-slate-50,html[data-napszak=ejjel] .bg-slate-100{background-color:rgba(30,41,59,.55)!important}',
+    'html[data-napszak=ejjel] .text-slate-900,html[data-napszak=ejjel] .text-slate-800{color:#f1f5f9!important}',
+    'html[data-napszak=ejjel] .text-slate-700,html[data-napszak=ejjel] .text-slate-600{color:#cbd5e1!important}',
+    'html[data-napszak=ejjel] .text-slate-500,html[data-napszak=ejjel] .text-slate-400{color:#94a3b8!important}',
+    'html[data-napszak=ejjel] [class*=border-slate-1],html[data-napszak=ejjel] [class*=border-slate-2]{border-color:rgba(255,255,255,.12)!important}',
+    'html[data-napszak=ejjel] header.sticky{background:rgba(8,12,28,.7)!important;border-color:rgba(255,255,255,.08)!important}',
+    'html[data-napszak=ejjel] .rcx-udv{background:rgba(15,23,42,.85);color:#f1f5f9}',
+    // fénycsík végigsöpör a dobozokon éjjel (a .rcx-feny réteget a ui.js adja)
+    'html[data-napszak=ejjel] .rcx-feny{opacity:1;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.10) 48%,rgba(255,255,255,.02) 56%,transparent 65%) no-repeat;background-size:250% 100%;animation:rcxSopor 7s ease-in-out infinite;mix-blend-mode:screen}',
+    'html[data-napszak=ejjel] .rcx-3d.rcx-3d-aktiv .rcx-feny{animation:none;background:radial-gradient(500px circle at var(--fx,50%) var(--fy,0%),color-mix(in srgb,var(--rcx-a) 35%,transparent),transparent 45%)}',
+    '@keyframes rcxSopor{0%{background-position:160% 0}55%,100%{background-position:-60% 0}}',
     // díszek (képek)
     '.rcx-deko-host{position:relative}',
     '.rcx-deko{position:absolute;pointer-events:none;z-index:3;filter:drop-shadow(0 6px 8px rgba(15,23,42,.25))}',
@@ -522,13 +560,7 @@
     var t = TEMA[kulcs], html = document.documentElement;
     html.setAttribute('data-theme', kulcs);
     html.style.setProperty('--rcx-a', t.a); html.style.setProperty('--rcx-b', t.b); html.style.setProperty('--rcx-c', t.c);
-    var k = document.querySelector('.rcx-kep');
-    if (k && k.getAttribute('data-kep') !== t.kep) {
-      var url = kepUrl(t.kep, window.innerWidth < 700), pre = new Image();
-      k.style.opacity = '0'; k.setAttribute('data-kep', t.kep);
-      pre.onload = function () { k.style.backgroundImage = 'url("' + url + '")'; k.style.opacity = '1'; };
-      pre.src = url;
-    }
+    ejjeliKep();
     dekoral(kulcs);
   }
 
@@ -601,6 +633,67 @@
       };
     });
   }
+  /* --------------------------------------------- nappal / éjszaka -- */
+  // Automatikus: a helyi napkelte és napnyugta szerint (Dunaszeg, é. sz. 47,77°, k. h. 17,54°).
+  // Kézi váltás: a lebegő nap/hold gombbal (élesen is), a választás megmarad.
+  var NAPSZAK_KULCS = 'rcx-napszak';
+  function napIdok(d) { // egyszerűsített NOAA-számítás, ± néhány perc pontosság
+    var lat = 47.77 * Math.PI / 180, lon = 17.54;
+    var n = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
+    var g = 2 * Math.PI / 365 * (n - 1);
+    var dekl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g);
+    var ido = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+    var ha = Math.acos(Math.cos(90.833 * Math.PI / 180) / (Math.cos(lat) * Math.cos(dekl)) - Math.tan(lat) * Math.tan(dekl)) * 180 / Math.PI;
+    var del = 720 - 4 * lon - ido; // UTC perc
+    var utc0 = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+    return { kel: new Date(utc0 + (del - 4 * ha) * 6e4), nyug: new Date(utc0 + (del + 4 * ha) * 6e4) };
+  }
+  function autoNapszak() { var m = new Date(), n = napIdok(m); return (m < n.kel || m > n.nyug) ? 'ejjel' : 'nappal'; }
+  var napszakValasztas = 'auto';
+  try { napszakValasztas = localStorage.getItem(NAPSZAK_KULCS) || 'auto'; } catch (e) {}
+  function napszakAlkalmaz(animal) {
+    var html = document.documentElement;
+    var cel = napszakValasztas === 'auto' ? autoNapszak() : napszakValasztas;
+    if (html.getAttribute('data-napszak') === cel) return;
+    if (animal) { html.classList.add('rcx-valtas'); setTimeout(function () { html.classList.remove('rcx-valtas'); }, 2600); }
+    html.setAttribute('data-napszak', cel);
+    var g = document.querySelector('.rcx-napgomb');
+    if (g) { g.innerHTML = cel === 'ejjel' ? '☾' : '☀'; g.title = g.ariaLabel = cel === 'ejjel' ? 'Váltás nappali nézetre' : 'Váltás éjszakai nézetre'; }
+    ejjeliKep();
+  }
+  // Éjszakai háttérkép, ha van (bg-<téma>-ejjel.webp); ha nincs, a nappali kép sötétített változata látszik
+  function ejjeliKep() {
+    var k = document.querySelector('.rcx-kep'); if (!k) return;
+    var t = TEMA[document.documentElement.getAttribute('data-theme')]; if (!t) return;
+    var ejjel = document.documentElement.getAttribute('data-napszak') === 'ejjel';
+    var mobil = window.innerWidth < 700 ? '-m' : '';
+    var nappali = ALAP + 'assets/img/season/bg-' + t.kep + mobil + '.webp';
+    var url = ejjel ? ALAP + 'assets/img/season/bg-' + t.kep + '-ejjel' + mobil + '.webp' : nappali;
+    if (k.getAttribute('data-url') === url) return;
+    var betolt = function (u, sajat) {
+      var pre = new Image();
+      pre.onload = function () { k.style.backgroundImage = 'url("' + u + '")'; k.setAttribute('data-url', url); k.classList.toggle('rcx-sajat-ejjel', sajat); k.style.opacity = '1'; };
+      // nincs saját éjszakai kép: a nappali kép sötétítve
+      pre.onerror = function () { if (sajat) betolt(nappali, false); };
+      pre.src = u;
+    };
+    betolt(url, ejjel);
+  }
+  function napGomb() {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'rcx-napgomb';
+    b.onclick = function () {
+      var most = document.documentElement.getAttribute('data-napszak');
+      napszakValasztas = most === 'ejjel' ? 'nappal' : 'ejjel';
+      // ha a kézi választás egyezik az automatikussal, visszaállunk automatikusra
+      if (napszakValasztas === autoNapszak()) napszakValasztas = 'auto';
+      try { localStorage.setItem(NAPSZAK_KULCS, napszakValasztas); } catch (e) {}
+      napszakAlkalmaz(true);
+    };
+    document.body.appendChild(b);
+    setInterval(function () { if (napszakValasztas === 'auto') napszakAlkalmaz(true); }, 60000);
+  }
+
   function valtoGomb() {
     var dob = document.createElement('div');
     dob.className = 'rcx-valto';
@@ -616,7 +709,11 @@
     var kep = document.createElement('div'); kep.className = 'rcx-kep'; kep.setAttribute('aria-hidden', 'true'); document.body.prepend(kep);
     var fatyol = document.createElement('div'); fatyol.className = 'rcx-fatyol'; kep.after(fatyol);
     var sav = document.createElement('div'); sav.className = 'rcx-sav'; document.body.appendChild(sav);
-    if (KAPCSOLO) valtoGomb();
+    for (var li = 0; li < 2; li++) { var l = document.createElement('div'); l.className = 'rcx-lampa rcx-lampa' + li; l.setAttribute('aria-hidden', 'true'); fatyol.after(l); }
+    var csillag = document.createElement('div'); csillag.className = 'rcx-csillagok'; csillag.setAttribute('aria-hidden', 'true'); fatyol.after(csillag);
+    napGomb();
+    if (KAPCSOLO) { document.documentElement.classList.add('rcx-teszt'); valtoGomb(); }
+    napszakAlkalmaz(false);
     alkalmaz();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', indit); else indit();
