@@ -128,7 +128,7 @@ const site = {
   },
 };
 
-site.cards.reactive.short='24/7 · személyzet nélküli, önkiszolgáló fitness (tervezett).';
+site.cards.reactive.short='0–24 órás, személyzet nélküli edzőterem bérletes rendszerrel (tervezett).';
 site.cards.reactive.image='assets/img/reactive-content.jpg';
 Object.assign(site.pages.reactive,{
  title:'Edzés a saját ritmusodban. 24/7.',
@@ -136,8 +136,17 @@ Object.assign(site.pages.reactive,{
  lead:'A ReActive Fitness GYM tervezett koncepciója a hét minden napján, napi 24 órában elérhető, személyzet nélküli, önkiszolgáló edzőterem. Edzés akkor, amikor neked megfelel – a megszokott nyitvatartási korlátok nélkül.',
  image:'assets/img/reactive-content.jpg',
  ctas:[{label:'Érdeklődés a nyitásról',icon:'fa-envelope',primary:true},{label:'Hogyan működik?',icon:'fa-circle-info',primary:false}],
- stats:[{label:'Órában elérhető (tervezett)',value:'24/7'},{label:'Működési modell',value:'Önkiszolgáló'},{label:'Helyszíni személyzet',value:'Nélküli'},{label:'Státusz',value:'Kialakítás alatt'}],
- features:[{icon:'fa-clock',title:'0–24 órás nyitvatartás',text:'A tervek szerint a hét minden napján, nappal és éjszaka is edzhetsz.'},{icon:'fa-user-check',title:'Személyzet nélküli működés',text:'Önálló használatra kialakított edzőtermi koncepció.'},{icon:'fa-dumbbell',title:'Erő és állóképesség',text:'Erőnléti, kardió- és funkcionális edzésre tervezett környezet.'},{icon:'fa-heart-pulse',title:'Mozgás és regeneráció',text:'Kapcsolódás a ReComplex egészség- és wellness szolgáltatásaihoz.'}]
+ stats:[{label:'Nyitvatartás a hét minden napján',value:'0–24'},{label:'Rugalmas bérletek',value:'Bérletes'},{label:'Személyzet nélküli működés',value:'Önkiszolgáló'},{label:'Okos öltözőszekrények',value:'Automatizált'}],
+ features:[
+  {icon:'fa-clock',title:'0–24 órás nyitvatartás',text:'A tervek szerint a hét minden napján, éjjel-nappal edzhetsz.'},
+  {icon:'fa-id-card',title:'Bérletes rendszer',text:'Rugalmas bérletek egyszerű online vásárlással és megújítással.'},
+  {icon:'fa-mobile-screen',title:'Digitális beléptetés',text:'Belépés a bérleteddel – recepció és sorban állás nélkül.'},
+  {icon:'fa-lock',title:'Automatizált szekrények',text:'Kulcs nélküli, okos öltözőszekrények, a bérletedhez kötve.'},
+  {icon:'fa-user-check',title:'Személyzet nélküli működés',text:'Önálló használatra kialakított terek és edzőeszközök.'},
+  {icon:'fa-shield-halved',title:'Biztonság',text:'Folyamatos megfigyelés és segélyhívási lehetőség a nap 24 órájában.'},
+  {icon:'fa-dumbbell',title:'Erő és állóképesség',text:'Erőnléti, kardió- és funkcionális edzésre tervezett környezet.'},
+  {icon:'fa-heart-pulse',title:'Mozgás és regeneráció',text:'Kapcsolódás a ReComplex egészség- és wellness-szolgáltatásaihoz.'}
+ ]
 });
 site.pages.departify.stats=[{label:'Első lépés',value:'Diagnosztika'},{label:'Üzleti területek',value:'6'},{label:'Döntés',value:'Emberi kontroll'}];
 site.nav=[{label:'Kezdőlap',href:'/'},{label:'Egészség és fitness',href:'/#szolgaltatasok',dropdown:true},{label:'Technológia',href:'/#technologia'},{label:'Departify',href:'/departify/'},{label:'Rólunk',href:'/#rolunk'},{label:'Kapcsolat',href:'/#kapcsolat'}];
