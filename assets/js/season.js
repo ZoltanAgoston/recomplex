@@ -111,11 +111,11 @@
     '.rcx-fatyol{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 500px at 100% 0,color-mix(in srgb,var(--rcx-s1) 14%,transparent),transparent 60%),radial-gradient(700px 420px at 0 100%,color-mix(in srgb,var(--rcx-s2) 12%,transparent),transparent 60%)}',
     '.rcx-anim{position:fixed;inset:0;z-index:55;pointer-events:none}',
     // ünnepi üdvözlő címke
-    '.rcx-udv{position:fixed;left:16px;bottom:16px;z-index:61;font:700 12px/1 Inter,system-ui,sans-serif;color:#0f172a;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border:1px solid rgba(15,23,42,.08);border-radius:30px;padding:9px 14px;box-shadow:0 8px 24px -10px rgba(15,23,42,.3);display:flex;align-items:center;gap:8px}',
+    '.rcx-udv{position:fixed;left:16px;bottom:16px;z-index:999;font:700 12px/1 Inter,system-ui,sans-serif;color:#0f172a;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border:1px solid rgba(15,23,42,.08);border-radius:30px;padding:9px 14px;box-shadow:0 8px 24px -10px rgba(15,23,42,.3);display:flex;align-items:center;gap:8px}',
     '.rcx-udv i{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--rcx-s1),var(--rcx-s2))}',
     '.rcx-udv button{border:0;background:none;color:#64748b;font-size:14px;cursor:pointer;padding:0 0 0 4px}',
     // váltógomb (csak teszt)
-    '.rcx-valto{position:fixed;right:16px;bottom:16px;z-index:62;font-family:Inter,system-ui,sans-serif}',
+    '.rcx-valto{position:fixed;right:16px;bottom:16px;z-index:1000;font-family:Inter,system-ui,sans-serif}',
     '.rcx-valto>button{width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;color:#fff;font-size:22px;background:linear-gradient(135deg,var(--rcx-s1),var(--rcx-s2));box-shadow:0 12px 30px -10px rgba(15,23,42,.5)}',
     '.rcx-panel{position:absolute;right:0;bottom:62px;width:min(320px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 20px 50px -15px rgba(15,23,42,.35);padding:14px;font-size:13px;color:#0f172a}',
     '.rcx-panel[hidden]{display:none}',
