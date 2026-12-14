@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://recomplex.hu/renter/">
   <meta property="og:image" content="https://recomplex.hu/assets/img/upload-2.png">
-  <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+  <link rel="icon" href="../assets/img/original-emblem.png?v=1.2.2" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { theme:{ extend:{ fontFamily:{ sans:['Inter','sans-serif'] }, colors:{ brand:{ orange:'#ff6b00', teal:'#10b981', blue:'#0284c7', violet:'#8b5cf6' } } } } }
@@ -27,17 +27,19 @@
     .card-hover { transition:transform .25s ease, box-shadow .25s ease; }
     .card-hover:hover { transform:translateY(-4px); box-shadow:0 20px 50px -12px rgba(15,23,42,.18); }
   </style>
+  <!-- Szezonális és ünnepi design réteg (assets/js/season.js) -->
+  <script>window.RCX_SEASON={switcher:true};</script>
+  <script src="../assets/js/season.js?v=1.9.0" defer></script>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased">
 <header class="sticky top-0 z-50 glass-light border-b border-slate-200/70">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="h-[72px] flex items-center justify-between gap-4">
+    <div class="h-[80px] flex items-center justify-between gap-4">
       <a href="../" class="flex items-center gap-2.5 shrink-0">
-        <img src="../assets/img/rcx-mark-color.png" alt="ReComplex" class="w-10 h-10 rounded-xl object-contain">
-        <span class="text-xl font-extrabold tracking-tight text-slate-900">ReComplex <span class="text-[10px] font-bold text-orange-500 bg-orange-100 px-1.5 py-0.5 rounded-md align-middle">KFT.</span></span>
+        <img src="../assets/img/original-company-logo.png" alt="ReComplex Kft." class="w-[210px] sm:w-[248px] h-[68px] object-contain">
       </a>
-      <nav class="hidden lg:flex items-center gap-7 text-sm"><a href="../" class="text-slate-600 hover:text-slate-900 transition-colors">Kezdőlap</a><div class="relative group">
-        <a href="../#szolgaltatasok" class="text-slate-600 hover:text-slate-900 transition-colors flex items-center">Szolgáltatások <i class="fa-solid fa-chevron-down text-[9px] ml-1"></i></a>
+      <nav class="hidden lg:flex items-center gap-4 text-sm"><a href="../" class="text-slate-600 hover:text-slate-900 transition-colors">Kezdőlap</a><div class="relative group">
+        <a href="../#szolgaltatasok" class="text-slate-600 hover:text-slate-900 transition-colors flex items-center">Egészség és fitness <i class="fa-solid fa-chevron-down text-[9px] ml-1"></i></a>
         <div class="absolute left-1/2 -translate-x-1/2 top-full pt-4 hidden group-hover:block z-50">
           <div class="w-72 bg-white rounded-2xl border border-slate-200 soft-shadow p-2"><a href="../reactive/" class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50 transition-colors">
       <span class="w-8 h-8 rounded-lg bg-orange-50 text-orange-500 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-person-running"></i></span>
@@ -59,7 +61,7 @@
       <span class="leading-tight"><span class="block text-sm font-semibold text-slate-800">Departify</span><span class="block text-[10px] text-slate-400">Business OS</span></span>
     </a></div>
         </div>
-      </div><a href="../departify/" class="text-slate-600 hover:text-slate-900 transition-colors">Departify</a><a href="../renter/" class="text-slate-900 font-semibold transition-colors">ReNTer</a><a href="../#rolunk" class="text-slate-600 hover:text-slate-900 transition-colors">Rólunk</a><a href="../#kapcsolat" class="text-slate-600 hover:text-slate-900 transition-colors">Kapcsolat</a></nav>
+      </div><a href="../#technologia" class="text-slate-600 hover:text-slate-900 transition-colors">Technológia</a><a href="../departify/" class="text-slate-600 hover:text-slate-900 transition-colors">Departify</a><a href="../#rolunk" class="text-slate-600 hover:text-slate-900 transition-colors">Rólunk</a><a href="../#kapcsolat" class="text-slate-600 hover:text-slate-900 transition-colors">Kapcsolat</a></nav>
       <div class="hidden lg:flex items-center gap-3">
         <a href="mailto:hello@recomplex.hu" class="bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-blue-500/20 transition-all flex items-center gap-2"><i class="fa-solid fa-envelope"></i> Kapcsolat</a>
       </div>
@@ -86,7 +88,7 @@
     </a></div>
   </div>
   <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-6 py-4 space-y-3">
-    <a href="../" onclick="toggleMobileMenu()" class="block text-slate-600 hover:text-slate-900 py-1 font-medium">Kezdőlap</a><a href="../#szolgaltatasok" onclick="toggleMobileMenu()" class="block text-slate-600 hover:text-slate-900 py-1 font-medium">Szolgáltatások</a><a href="../departify/" onclick="toggleMobileMenu()" class="block text-slate-600 hover:text-slate-900 py-1 font-medium">Departify</a><a href="../renter/" onclick="toggleMobileMenu()" class="block text-slate-600 hover:text-slate-900 py-1 font-medium">ReNTer</a><a href="../#rolunk" onclick="toggleMobileMenu()" class="block text-slate-600 hover:text-slate-900 py-1 font-medium">Rólunk</a><a href="../#kapcsolat" onclick="toggleMobileMenu()" class="block text-slate-600 hover:text-slate-900 py-1 font-medium">Kapcsolat</a>
+    <a href="../" onclick="toggleMobileMenu()" class="block text-slate-600 hover:text-slate-900 py-1 font-medium">Kezdőlap</a><a href="../#szolgaltatasok" onclick="toggleMobileMenu()" class="block text-slate-600 hover:text-slate-900 py-1 font-medium">Egészség és fitness</a><a href="../#technologia" onclick="toggleMobileMenu()" class="block text-slate-600 hover:text-slate-900 py-1 font-medium">Technológia</a><a href="../departify/" onclick="toggleMobileMenu()" class="block text-slate-600 hover:text-slate-900 py-1 font-medium">Departify</a><a href="../#rolunk" onclick="toggleMobileMenu()" class="block text-slate-600 hover:text-slate-900 py-1 font-medium">Rólunk</a><a href="../#kapcsolat" onclick="toggleMobileMenu()" class="block text-slate-600 hover:text-slate-900 py-1 font-medium">Kapcsolat</a>
     <div class="pt-2 border-t border-slate-100">
       <p class="text-[10px] font-bold tracking-[0.2em] text-slate-400 py-2">SZOLGÁLTATÁSOK</p>
       <div class="grid grid-cols-2 gap-2">
@@ -127,7 +129,9 @@
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.08] text-slate-900 mb-4">Bérelj teret, eszközt, szobát vagy felszerelést – rugalmasan!</h1>
         <p class="text-slate-600 text-lg leading-relaxed mb-7 max-w-xl">A reNTer a ReComplex rugalmas bérleti részlege: eszközök, terek és szolgáltatások egyszerű, átlátható bérlése.</p>
         <div class="flex flex-wrap gap-3"><a href="mailto:hello@recomplex.hu?subject=reNTer%20%E2%80%93%20%C3%A9rdekl%C5%91d%C3%A9s" class="bg-gradient-to-r from-sky-500 to-blue-500 text-white shadow-lg font-semibold px-6 py-3.5 rounded-xl transition-all flex items-center gap-2"><i class="fa-solid fa-calendar-check"></i> Foglalás</a><a href="#szolgaltatasok" class="bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold px-6 py-3.5 rounded-xl transition-all flex items-center gap-2"><i class="fa-solid fa-key"></i> Bérlés</a></div>
-        <div class="mt-5 inline-flex items-center gap-2 text-xs font-bold text-amber-600 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Kialakítás alatt · Hamarosan nyitunk</div>
+        
+        <div class="mt-5 inline-flex items-center gap-2 text-xs font-bold text-amber-600 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Bevezetés alatt · a megvalósítás folyamatban</div>
+        
       </div>
       <div class="relative">
         
@@ -154,6 +158,8 @@
 
 
 
+
+
 <section class="py-10">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="bg-white rounded-3xl border border-slate-200/80 p-6 soft-shadow flex flex-col sm:flex-row items-center justify-between gap-5">
@@ -173,17 +179,15 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <div class="flex flex-col md:flex-row items-center justify-between gap-6">
       <div class="flex items-center gap-3">
-        <img src="../assets/img/rcx-mark-color.png" alt="ReComplex" class="w-9 h-9 rounded-lg object-contain">
-        <div>
-          <p class="text-slate-200 font-bold text-sm">ReComplex Kft.</p>
-          <p class="text-[11px] text-slate-500">LIFESTYLE · WELLNESS · BUSINESS</p>
-        </div>
+        <img src="../assets/img/original-company-logo.png" alt="ReComplex Kft." class="w-[200px] h-auto object-contain bg-white rounded-md">
+        
       </div>
-      <p class="text-xs text-slate-500">&copy; 2026 ReComplex Kft. | Engineered by <a href="https://omtg.hu" target="_blank" class="text-orange-400 hover:underline">OMTG</a></p>
+      <p class="text-xs text-slate-500">&copy; 2026 ReComplex Kft. | Engineered by Ágoston Zoltán · <a href="https://omtg.hu" target="_blank" class="text-orange-400 hover:underline">OMTG</a></p>
+      <!-- Verzió, ág és commit: build közben töltődik ki (build.mjs → site.buildInfo) -->
       <div class="flex flex-wrap items-center gap-2 text-[10px] font-mono">
-        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">VERSION:</span> <span class="text-orange-400">v1.1.0</span></span>
+        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">VERSION:</span> <span class="text-orange-400">v1.9.0</span></span>
         <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">BRANCH:</span> <span class="text-sky-400">preview</span></span>
-        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">COMMIT:</span> <span class="text-emerald-400">2cb0404</span></span>
+        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">COMMIT:</span> <span class="text-emerald-400">da0cb4b</span></span>
       </div>
     </div>
   </div>

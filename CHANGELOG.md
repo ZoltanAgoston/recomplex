@@ -4,6 +4,13 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 és minden alverzió mellé rövid leírás kerül arról, melyik módosítási feladathoz tartozik.
 A verzió, az ág és a commit a footerben is látszik.
 
+## v1.9.0 – realisztikus szezonális réteg
+- Fotórealisztikus, generált háttérképek minden évszakhoz és ünnephez (tél, tavasz, nyár, ősz,
+  karácsony/Mikulás, szilveszter, Valentin-nap, húsvét, nemzeti ünnepek, halloween)
+- A kép a két szélen teljes színben látszik, középen áttetsző fátyol tartja olvashatóan a tartalmat; lassú közelítő mozgás
+- Valószerű animáció: puha, életlen szélű hópelyhek, bokeh fények, szirmok, erezett falevelek, arany csillámpor
+- A rajzfilmes SVG minták és dobozdíszek megszűntek (a kivágott, valószerű díszek a következő lépésben jönnek)
+
 ## v1.8.1 – mikulássapka
 - Nagyobb, jobban látható mikulássapka a dobozokon
 

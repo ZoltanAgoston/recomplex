@@ -19,7 +19,9 @@
   húsvét (nagypéntek előtt 1 héttől húsvéthétfőig, évente számolva), anyák napja (május 1. vasárnapja),
   pünkösd, augusztus 20., október 23., halloween, Mikulás, karácsony (dec. 17–26.).
 - A teszt oldalon lebegő ✦ gomb: évszak, esemény és animáció kézi váltása (localStorage-ban marad).
-- Új évszak- vagy ünnepi design: a `CSS` és `SZIN` blokkban kell bővíteni.
+- Háttérképek: `assets/img/season/bg-<téma>.webp` (+ `-m` mobil változat), fotórealisztikus, generált képek
+  (Gemini 3.1 Flash Image / „Nano Banana”, Figma). A két szélen teljes színben látszanak, középen fátyol.
+- Új évszak- vagy ünnepi design: a `TEMA` objektumban kell bővíteni (színek, kép, részecskék, díszek).
 
 ## Verziózás
 - A verzió a `package.json`-ban van, a leírás a `CHANGELOG.md`-ben.
