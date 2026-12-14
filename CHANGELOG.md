@@ -4,6 +4,16 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 és minden alverzió mellé rövid leírás kerül arról, melyik módosítási feladathoz tartozik.
 A verzió, az ág és a commit a footerben is látszik.
 
+## v1.10.0 – élő szezonális réteg, ReSauna, ReFuel és reNTer tartalom
+- Szezonális élő réteg: kártyákra, gombokra véletlenszerűen telepedő, majd továbbálló lények és tárgyak,
+  valamint az oldalon közeledve (a kártyák előtt) és távolodva (mögöttük) átrepülő lények. A képek a következő lépésben jönnek.
+- Valószerű tűzijáték szilveszterre és augusztus 20-ra
+- Minden esemény saját témát kap (Mikulás, anyák napja, pünkösd, március 15., augusztus 20., október 23. külön)
+- ReSauna: egészségi hatások, relax és komfort, szaunaetikett, orvosi figyelmeztetéssel
+- ReFuel: beszélgetős, zenés találkozóhely, pihenő kerékpárosoknak és motorosoknak
+- reNTer: bérelhető terek kezdő vállalkozásoknak és mikro startupoknak, elektromos kerékpár bérlés
+- Dunaszeg és a Szigetköz látnivalói a ReFuel és a reNTer oldalon (ellenőrzött helyek)
+
 ## v1.9.0 – realisztikus szezonális réteg
 - Fotórealisztikus, generált háttérképek minden évszakhoz és ünnephez (tél, tavasz, nyár, ősz,
   karácsony/Mikulás, szilveszter, Valentin-nap, húsvét, nemzeti ünnepek, halloween)

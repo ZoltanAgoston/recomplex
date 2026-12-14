@@ -112,34 +112,43 @@
   var HO_HAT = { f: 'snow', n: 80, r: [1.2, 3.4], v: [0.25, 0.75] };
   var HO_ELO = { f: 'snow', n: 16, r: [4, 8], v: [0.9, 1.7] };
   var TEMA = {
-    winter: { a: '#3b6fb6', b: '#8fb8ea', c: '#eef4fb', nev: 'Tél', kep: 'winter',
+    winter: { a: '#3b6fb6', b: '#8fb8ea', c: '#eef4fb', lakok: { ul: ['vorosbegy', 'cinege', 'sufi'], repul: ['cinege'] }, nev: 'Tél', kep: 'winter',
       bg: [HO_HAT, { f: 'bokeh', n: 8, r: [24, 60], v: [0.04, 0.12], sz: ['#ffffff', '#cfe0f7'] }], fg: [HO_ELO] },
-    spring: { a: '#4f9a5b', b: '#f2a7c3', c: '#f6fbf3', nev: 'Tavasz', kep: 'spring',
+    spring: { a: '#4f9a5b', b: '#f2a7c3', c: '#f6fbf3', lakok: { ul: ['katica', 'pillango'], repul: ['pillango', 'citromlepke', 'meh'] }, nev: 'Tavasz', kep: 'spring',
       bg: [{ f: 'petal', n: 26, r: [5, 10], v: [0.35, 0.9], sz: ['#fbd3e1', '#f7b8cf', '#ffffff', '#fce4ec'] }, { f: 'bokeh', n: 10, r: [18, 46], v: [-0.05, -0.15], sz: ['#fff7d6', '#ffffff'] }],
       fg: [{ f: 'petal', n: 5, r: [10, 15], v: [0.8, 1.3], sz: ['#f7b8cf', '#fbd3e1'] }] },
-    summer: { a: '#0e8fa8', b: '#f5b942', c: '#f3fbfd', nev: 'Nyár', kep: 'summer',
+    summer: { a: '#0e8fa8', b: '#f5b942', c: '#f3fbfd', lakok: { ul: ['katica', 'szitakoto', 'pillango'], repul: ['meh', 'szitakoto', 'pillango'] }, nev: 'Nyár', kep: 'summer',
       bg: [{ f: 'rays', n: 1, r: [0, 0], v: [0, 0] }, { f: 'bokeh', n: 22, r: [6, 26], v: [-0.12, -0.4], sz: ['#ffe9a8', '#fff6d5', '#ffffff'] }], fg: [] },
-    autumn: { a: '#c2571a', b: '#e9a23b', c: '#fdf7f0', nev: 'Ősz', kep: 'autumn',
+    autumn: { a: '#c2571a', b: '#e9a23b', c: '#fdf7f0', lakok: { ul: ['mokus', 'sun', 'juharlevel'], repul: [] }, nev: 'Ősz', kep: 'autumn',
       bg: [{ f: 'leaf', n: 18, r: [9, 17], v: [0.45, 1.1], sz: ['#c0392b', '#d35400', '#e67e22', '#b8860b', '#a0522d'] }],
       fg: [{ f: 'leaf', n: 4, r: [18, 26], v: [1, 1.6], sz: ['#c0392b', '#d35400', '#e08a1e'] }] },
-    christmas: { a: '#b3202a', b: '#c9a24a', c: '#fbf8f3', nev: 'Karácsony', kep: 'christmas',
+    christmas: { a: '#b3202a', b: '#c9a24a', c: '#fbf8f3', lakok: { ul: ['vorosbegy', 'gomb', 'gomb'], repul: [] }, nev: 'Karácsony', kep: 'christmas',
       bg: [HO_HAT, { f: 'bokeh', n: 14, r: [10, 34], v: [0.03, 0.1], sz: ['#ffd98a', '#ffe9b8', '#ffffff'] }], fg: [HO_ELO] },
-    mikulas: { a: '#c62828', b: '#e2b04a', c: '#fbf8f3', nev: 'Mikulás', kep: 'christmas',
+    mikulas: { a: '#c62828', b: '#e2b04a', c: '#fbf8f3', lakok: { ul: ['mikulassapka', 'mikulassapka', 'csizma'], repul: [] }, nev: 'Mikulás', kep: 'mikulas',
       bg: [HO_HAT, { f: 'bokeh', n: 10, r: [10, 30], v: [0.03, 0.1], sz: ['#ffd98a', '#ffffff'] }], fg: [HO_ELO] },
-    newyear: { a: '#a9821f', b: '#e3c26b', c: '#fcfaf4', nev: 'Szilveszter és újév', kep: 'newyear',
+    newyear: { a: '#a9821f', b: '#e3c26b', c: '#fcfaf4', tuzijatek: true, lakok: { ul: ['malac', 'lohere'], repul: [] }, nev: 'Szilveszter és újév', kep: 'newyear',
       bg: [{ f: 'glitter', n: 60, r: [1.5, 3.5], v: [0.3, 0.8] }, { f: 'bokeh', n: 16, r: [10, 36], v: [-0.05, -0.15], sz: ['#ffe08a', '#fff1c4'] }], fg: [{ f: 'glitter', n: 14, r: [3, 5], v: [0.8, 1.4] }] },
-    valentine: { a: '#be123c', b: '#f48fb1', c: '#fff6f8', nev: 'Valentin-nap', kep: 'valentine',
+    valentine: { a: '#be123c', b: '#f48fb1', c: '#fff6f8', lakok: { ul: ['rozsa'], repul: ['galamb'] }, nev: 'Valentin-nap', kep: 'valentine',
       bg: [{ f: 'petal', n: 20, r: [7, 13], v: [0.35, 0.85], sz: ['#c2185b', '#d81b60', '#e57399', '#b71c1c'] }, { f: 'bokeh', n: 8, r: [18, 40], v: [-0.05, -0.12], sz: ['#ffd1dc', '#ffffff'] }], fg: [] },
-    easter: { a: '#5f9c3c', b: '#e7b93e', c: '#f8fbf2', nev: 'Húsvét', kep: 'easter',
+    easter: { a: '#5f9c3c', b: '#e7b93e', c: '#f8fbf2', lakok: { ul: ['nyuszi', 'tojas', 'tojas'], repul: ['pillango'] }, nev: 'Húsvét', kep: 'easter',
       bg: [{ f: 'petal', n: 22, r: [5, 10], v: [0.3, 0.8], sz: ['#ffffff', '#fdf3d0', '#fbd3e1'] }, { f: 'bokeh', n: 12, r: [14, 40], v: [-0.05, -0.15], sz: ['#fff6cc', '#ffffff'] }], fg: [] },
-    march15: { a: '#b22234', b: '#3f7a4b', c: '#fafbfa', nev: 'Nemzeti ünnep', kep: 'national',
+    march15: { a: '#b22234', b: '#3f7a4b', c: '#fafbfa', lakok: { ul: ['kokarda'], repul: [] }, nev: 'Nemzeti ünnep', kep: 'national',
       bg: [{ f: 'bokeh', n: 14, r: [14, 42], v: [-0.04, -0.12], sz: ['#ffffff', '#f5d0d4', '#d3e8d6'] }], fg: [] },
-    halloween: { a: '#c2410c', b: '#7c3aed', c: '#fbf6f1', nev: 'Halloween', kep: 'halloween',
+    halloween: { a: '#c2410c', b: '#7c3aed', c: '#fbf6f1', lakok: { ul: ['tok', 'pok'], repul: ['denever'] }, nev: 'Halloween', kep: 'halloween',
       bg: [{ f: 'leaf', n: 14, r: [9, 16], v: [0.4, 1], sz: ['#b45309', '#c2410c', '#92400e', '#78350f'] }, { f: 'bokeh', n: 10, r: [12, 34], v: [-0.04, -0.12], sz: ['#ffb067', '#ffd29a'] }], fg: [] },
   };
-  TEMA.mothersday = Object.assign({}, TEMA.spring, { a: '#c2185b', b: '#f48fb1', nev: 'Anyák napja' });
-  TEMA.pentecost = Object.assign({}, TEMA.spring, { a: '#c0392b', b: '#f4c542', nev: 'Pünkösd' });
-  TEMA.aug20 = TEMA.march15; TEMA.oct23 = TEMA.march15;
+  // Minden esemény saját képet és saját lényeket kap
+  TEMA.mothersday = Object.assign({}, TEMA.spring, { a: '#c2185b', b: '#f48fb1', c: '#fff7fa', nev: 'Anyák napja', kep: 'mothersday',
+    lakok: { ul: ['tulipan', 'gyongyvirag'], repul: ['pillango', 'citromlepke'] } });
+  TEMA.pentecost = Object.assign({}, TEMA.spring, { a: '#c0392b', b: '#f4c542', c: '#fffaf5', nev: 'Pünkösd', kep: 'pentecost',
+    bg: [{ f: 'petal', n: 22, r: [7, 12], v: [0.35, 0.85], sz: ['#e75480', '#f7a1c4', '#ffffff'] }, { f: 'bokeh', n: 10, r: [16, 40], v: [-0.05, -0.12], sz: ['#fff3c4', '#ffffff'] }],
+    lakok: { ul: ['bazsarozsa'], repul: ['galamb'] } });
+  TEMA.aug20 = Object.assign({}, TEMA.march15, { nev: 'Augusztus 20.', kep: 'aug20', tuzijatek: true, tuzSzin: ['#ce2939', '#ffffff', '#4caf50', '#ffd27a'],
+    lakok: { ul: ['kenyer', 'kokarda'], repul: [] } });
+  TEMA.oct23 = Object.assign({}, TEMA.march15, { nev: 'Október 23.', kep: 'oct23', c: '#f9f8f6',
+    bg: [{ f: 'leaf', n: 12, r: [9, 15], v: [0.4, 0.95], sz: ['#b45309', '#c2410c', '#a16207'] }, { f: 'bokeh', n: 10, r: [12, 34], v: [-0.04, -0.1], sz: ['#ffd29a', '#ffffff'] }],
+    lakok: { ul: ['kokarda', 'gyertya'], repul: [] } });
+  TEMA.march15 = Object.assign({}, TEMA.march15, { kep: 'march15' });
 
   /* ---------------------------------------- díszek a dobozokon (képek) -- */
   // Valószerű, kivágott (átlátszó hátterű) képekkel bővíthető: { hely, kep }.
@@ -186,6 +195,17 @@
     '.rcx-balfent{top:-30px;left:-22px;width:92px;transform:rotate(-14deg)}',
     '.rcx-jobbfent{top:-22px;right:-14px;width:78px}',
     '.rcx-anim{position:fixed;inset:0;pointer-events:none}',
+    // élő réteg: telepedő és átrepülő lények
+    '.rcx-lako{position:absolute;z-index:6;pointer-events:none;height:auto;filter:drop-shadow(0 5px 6px rgba(15,23,42,.28))}',
+    '.rcx-lako.rcx-m-bolint{animation:rcxBolint 3.2s ease-in-out infinite}',
+    '.rcx-lako.rcx-m-lebeg{animation:rcxLeng 4.5s ease-in-out infinite;transform-origin:50% 0}',
+    '.rcx-lako.rcx-m-szarny{animation:rcxSzarny .5s ease-in-out infinite}',
+    '@keyframes rcxBolint{0%,100%{rotate:0deg;scale:var(--tk,1) 1}40%{rotate:-6deg;scale:var(--tk,1) .97}55%{rotate:4deg;scale:var(--tk,1) 1}}',
+    '@keyframes rcxLeng{0%,100%{rotate:-4deg;scale:var(--tk,1) 1}50%{rotate:4deg;scale:var(--tk,1) 1}}',
+    '@keyframes rcxSzarny{0%,100%{scale:var(--tk,1) 1}50%{scale:calc(var(--tk,1)*.45) 1}}',
+    '.rcx-repulo{position:fixed;left:0;top:0;pointer-events:none;height:auto;will-change:transform;transform-origin:50% 50%}',
+    '.rcx-repulo.rcx-m-szarny{animation:rcxSzarny .32s ease-in-out infinite}',
+    '.rcx-repulo.rcx-m-bolint,.rcx-repulo.rcx-m-lebeg{scale:var(--tk,1) 1}',
     '.rcx-anim.hat{z-index:-1}.rcx-anim.elo{z-index:55}',
     // ünnepi üdvözlő címke
     '.rcx-udv{position:fixed;left:16px;bottom:16px;z-index:999;font:700 12px/1 Inter,system-ui,sans-serif;color:#0f172a;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--rcx-a) 30%,transparent);border-radius:30px;padding:6px 12px 6px 6px;box-shadow:0 10px 28px -10px rgba(15,23,42,.35);display:flex;align-items:center;gap:8px}',
@@ -204,7 +224,7 @@
     '.rcx-info{margin-top:10px;padding-top:10px;border-top:1px solid #f1f5f9;color:#64748b;font-size:11px;line-height:1.5}',
     '.rcx-naptar{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}',
     '.rcx-naptar td{padding:3px 0;border-bottom:1px solid #f1f5f9}.rcx-naptar td:last-child{text-align:right;color:#64748b;white-space:nowrap}',
-    '@media(prefers-reduced-motion:reduce){.rcx-anim{display:none}.rcx-kep{animation:none}}',
+    '@media(prefers-reduced-motion:reduce){.rcx-anim,.rcx-lako,.rcx-repulo{display:none}.rcx-kep{animation:none}}',
     '@media(max-width:700px){.rcx-balfent{width:56px;top:-18px;left:-12px}.rcx-jobbfent{width:48px;top:-12px;right:-6px}}',
   ].join('');
 
@@ -326,7 +346,146 @@
       rajz(x, this.p[i], W, H, ido);
     }
   };
-  var hatter, elo, futo = null, aktivTema = null, W = 0, H = 0;
+  /* ------------------------------------------------------ tűzijáték -- */
+  // Valószerű tűzijáték a háttérben: felszálló rakéta, majd gravitációval hulló, halványuló szikrák
+  var TUZ_SZINEK = ['#ffd27a', '#ff6b6b', '#ffffff', '#7ad0ff', '#b98bff', '#ffe4a0', '#7dffb0'];
+  function Tuzijatek() { this.raketak = []; this.szikrak = []; this.kov = 0; }
+  Tuzijatek.prototype.lepes = function (x, W, H, ido, szinek) {
+    if (ido > this.kov) {
+      this.kov = ido + rnd(700, 1900);
+      this.raketak.push({ x: rnd(W * 0.12, W * 0.88), y: H + 10, vy: -rnd(7.5, 10.5), vx: rnd(-0.6, 0.6), cel: rnd(H * 0.12, H * 0.42), szin: valaszt(szinek || TUZ_SZINEK) });
+    }
+    x.save(); x.shadowBlur = 6;
+    for (var i = this.raketak.length - 1; i >= 0; i--) {
+      var r = this.raketak[i];
+      r.x += r.vx; r.y += r.vy; r.vy += 0.08;
+      x.strokeStyle = 'rgba(255,220,160,.7)'; x.lineWidth = 2;
+      x.beginPath(); x.moveTo(r.x, r.y); x.lineTo(r.x - r.vx * 4, r.y - r.vy * 4); x.stroke();
+      if (r.y <= r.cel || r.vy >= -1) {
+        var db = Math.round(rnd(70, 120)), ero = rnd(2.6, 4.2), ketszin = Math.random() < 0.4 ? valaszt(TUZ_SZINEK) : r.szin;
+        for (var k = 0; k < db; k++) {
+          var sz = rnd(0, 6.283), v = ero * Math.sqrt(Math.random());
+          this.szikrak.push({ x: r.x, y: r.y, px: r.x, py: r.y, vx: Math.cos(sz) * v, vy: Math.sin(sz) * v, elet: 1, fogy: rnd(0.009, 0.016), szin: k % 3 ? r.szin : ketszin, csill: Math.random() < 0.3 });
+        }
+        this.raketak.splice(i, 1);
+      }
+    }
+    for (var j = this.szikrak.length - 1; j >= 0; j--) {
+      var s = this.szikrak[j];
+      s.px = s.x; s.py = s.y; s.vx *= 0.985; s.vy = s.vy * 0.985 + 0.035; s.x += s.vx; s.y += s.vy; s.elet -= s.fogy;
+      if (s.elet <= 0) { this.szikrak.splice(j, 1); continue; }
+      var a = s.elet * (s.csill ? (0.5 + 0.5 * Math.sin(ido / 40 + j)) : 1);
+      x.strokeStyle = hexRgba(s.szin, a); x.shadowColor = hexRgba(s.szin, a); x.lineWidth = 2;
+      x.beginPath(); x.moveTo(s.px - s.vx * 2, s.py - s.vy * 2); x.lineTo(s.x, s.y); x.stroke();
+    }
+    x.restore();
+  };
+
+  /* --------------------------------------- élő réteg: lények, tárgyak -- */
+  // Kivágott, átlátszó hátterű valószerű képek (assets/img/season/lako-*.webp).
+  // ul: kártya tetejére, sarkára vagy gombra telepszik, majd továbbáll;
+  // repul: az egész oldalon átrepül, közeledve (a kártyák előtt) és távolodva (mögöttük).
+  // mozg: 'szarny' = szárnycsapás (vízszintes összenyomás), 'bolint' = billegés, 'lebeg' = lassú himbálózás
+  var LAKO = {
+    vorosbegy: { w: 54, mozg: 'bolint' }, sufi: { w: 50, mozg: 'bolint' }, cinege: { w: 46, mozg: 'bolint' },
+    katica: { w: 26, mozg: 'bolint' }, pillango: { w: 58, mozg: 'szarny' }, citromlepke: { w: 50, mozg: 'szarny' },
+    meh: { w: 34, mozg: 'szarny' }, szitakoto: { w: 70, mozg: 'szarny' }, mokus: { w: 70, mozg: 'bolint' },
+    sun: { w: 64, mozg: 'bolint' }, nyuszi: { w: 72, mozg: 'bolint' }, tojas: { w: 34, mozg: 'lebeg' },
+    malac: { w: 60, mozg: 'bolint' }, lohere: { w: 38, mozg: 'lebeg' }, mikulassapka: { w: 84, mozg: 'lebeg' },
+    csizma: { w: 54, mozg: 'lebeg' }, gomb: { w: 40, mozg: 'lebeg' }, rozsa: { w: 56, mozg: 'lebeg' },
+    galamb: { w: 80, mozg: 'szarny' }, tulipan: { w: 50, mozg: 'lebeg' }, gyongyvirag: { w: 52, mozg: 'lebeg' },
+    bazsarozsa: { w: 60, mozg: 'lebeg' }, kokarda: { w: 46, mozg: 'lebeg' }, kenyer: { w: 66, mozg: 'lebeg' },
+    gyertya: { w: 34, mozg: 'lebeg' }, tok: { w: 60, mozg: 'lebeg' }, denever: { w: 64, mozg: 'szarny' },
+    pok: { w: 30, mozg: 'lebeg' }, juharlevel: { w: 44, mozg: 'lebeg' },
+  };
+  function lakoUrl(nev) { return ALAP + 'assets/img/season/lako-' + nev + '.webp'; }
+  var LAKO_OK = {}; // betöltött képek – a hiányzókat kihagyjuk
+  function lakoBetolt(nevek, kesz) {
+    nevek.forEach(function (n) {
+      if (LAKO_OK[n] !== undefined) return;
+      LAKO_OK[n] = false;
+      var i = new Image(); i.onload = function () { LAKO_OK[n] = true; if (kesz) kesz(); }; i.src = lakoUrl(n);
+    });
+  }
+  function elerheto(lista) { return (lista || []).filter(function (n) { return LAKO_OK[n] && LAKO[n]; }); }
+
+  var lakoIdo = null, repuloIdo = null, aktivLakok = null;
+  var CEL_UL = CEL + ', a.rounded-full, button.rounded-full, a.rounded-xl, a.rounded-2xl';
+  function lathatoCelok() {
+    var vh = window.innerHeight, vw = window.innerWidth;
+    return Array.prototype.filter.call(document.querySelectorAll(CEL_UL), function (el) {
+      if (el.closest('.rcx-valto,.rcx-udv,header')) return false;
+      var r = el.getBoundingClientRect();
+      return r.width > 60 && r.top > 70 && r.top < vh - 60 && r.left >= 0 && r.right <= vw && !el.querySelector(':scope > .rcx-lako');
+    });
+  }
+  function ulLetrehoz() {
+    var t = aktivLakok; if (!t) return;
+    var nevek = elerheto(t.ul); if (!nevek.length) return;
+    if (document.querySelectorAll('.rcx-lako').length >= (window.innerWidth < 700 ? 1 : 3)) return;
+    var celok = lathatoCelok(); if (!celok.length) return;
+    var el = valaszt(celok), nev = valaszt(nevek), d = LAKO[nev];
+    var mobilSz = window.innerWidth < 700 ? 0.75 : 1, w = Math.round(d.w * mobilSz * rnd(0.9, 1.1));
+    var cs = getComputedStyle(el); if (cs.position === 'static') el.style.position = 'relative';
+    var hely = valaszt(['bal', 'jobb', 'tetej']), img = document.createElement('img');
+    img.src = lakoUrl(nev); img.alt = ''; img.setAttribute('aria-hidden', 'true');
+    img.className = 'rcx-lako rcx-m-' + d.mozg;
+    var tukor = Math.random() < 0.5 ? -1 : 1;
+    img.style.width = w + 'px';
+    img.style.setProperty('--tk', tukor);
+    if (hely === 'bal') { img.style.left = (-w * 0.3) + 'px'; img.style.top = (-w * 0.62) + 'px'; }
+    else if (hely === 'jobb') { img.style.right = (-w * 0.3) + 'px'; img.style.top = (-w * 0.62) + 'px'; }
+    else { img.style.left = rnd(15, 70) + '%'; img.style.top = (-w * 0.72) + 'px'; }
+    // érkezés: távolról, nagyobb méretből „leszáll” – távozás: elrepül és elhalványul
+    var tavol = (Math.random() < 0.5 ? -1 : 1) * rnd(120, 260);
+    img.animate([{ transform: 'translate(' + tavol + 'px,-160px) scale(1.8)', opacity: 0 }, { transform: 'translate(0,0) scale(1)', opacity: 1 }],
+      { duration: 1400, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    el.appendChild(img);
+    setTimeout(function () {
+      var a = img.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: 'translate(' + (-tavol) + 'px,-220px) scale(.35)', opacity: 0 }],
+        { duration: 1600, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' });
+      a.onfinish = function () { img.remove(); };
+    }, rnd(7000, 15000));
+  }
+  // Átrepülő lény: mélységben mozog – kicsi = távol, a kártyák mögött; nagy = közel, előttük
+  function repuloLetrehoz() {
+    var t = aktivLakok; if (!t) return;
+    var nevek = elerheto(t.repul); if (!nevek.length) return;
+    if (document.querySelectorAll('.rcx-repulo').length >= 2) return;
+    var nev = valaszt(nevek), d = LAKO[nev], W = window.innerWidth, H = window.innerHeight;
+    var img = document.createElement('img');
+    img.src = lakoUrl(nev); img.alt = ''; img.setAttribute('aria-hidden', 'true');
+    img.className = 'rcx-repulo rcx-m-' + d.mozg; img.style.width = d.w + 'px';
+    document.body.appendChild(img);
+    var balrol = Math.random() < 0.5, x0 = balrol ? -120 : W + 120, x1 = balrol ? W + 120 : -120;
+    var y0 = rnd(H * 0.15, H * 0.8), y1 = rnd(H * 0.1, H * 0.85), hossz = rnd(9000, 16000), kezd = performance.now();
+    var mely0 = rnd(0, 6.28), hullam = rnd(30, 90);
+    img.style.setProperty('--tk', balrol ? -1 : 1);
+    (function lep(most) {
+      var p = (most - kezd) / hossz; if (p >= 1 || !img.isConnected) { img.remove(); return; }
+      // mélység: 0.35 (távol) … 1.6 (közel); közel előre kerül, távol a kártyák mögé
+      var m = 0.5 + 0.5 * Math.sin(mely0 + p * 6.28 * 0.8), sk = 0.35 + m * 1.25;
+      var x = x0 + (x1 - x0) * p, y = y0 + (y1 - y0) * p + Math.sin(p * 12) * hullam * 0.4;
+      img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + sk.toFixed(3) + ')';
+      img.style.zIndex = sk > 1 ? 56 : -1;
+      img.style.filter = 'blur(' + (sk < 0.6 ? (0.6 - sk) * 4 : sk > 1.3 ? (sk - 1.3) * 3 : 0).toFixed(2) + 'px) drop-shadow(0 ' + (6 * sk).toFixed(1) + 'px ' + (8 * sk).toFixed(1) + 'px rgba(15,23,42,.25))';
+      img.style.opacity = Math.min(1, p * 8, (1 - p) * 8).toFixed(2);
+      requestAnimationFrame(lep);
+    })(kezd);
+  }
+  function lakokIndit(kulcs) {
+    clearInterval(lakoIdo); clearInterval(repuloIdo); lakoIdo = repuloIdo = null;
+    document.querySelectorAll('.rcx-lako,.rcx-repulo').forEach(function (e) { e.remove(); });
+    var t = kulcs && TEMA[kulcs] && TEMA[kulcs].lakok;
+    aktivLakok = t || null;
+    if (!t || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    lakoBetolt((t.ul || []).concat(t.repul || []), null);
+    setTimeout(ulLetrehoz, 1500); setTimeout(repuloLetrehoz, 4000);
+    lakoIdo = setInterval(function () { if (!document.hidden) ulLetrehoz(); }, 4500);
+    repuloIdo = setInterval(function () { if (!document.hidden && Math.random() < 0.6) repuloLetrehoz(); }, 9000);
+  }
+
+  var hatter, elo, tuz = null, futo = null, aktivTema = null, W = 0, H = 0;
   function meretez() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth; H = window.innerHeight;
@@ -335,6 +494,7 @@
   }
   function ciklus(ido) {
     hatter.lepes(W, H, ido); elo.lepes(W, H, ido);
+    if (tuz) tuz.lepes(hatter.x, W, H, ido, TEMA[aktivTema].tuzSzin);
     futo = requestAnimationFrame(ciklus);
   }
   function animacio(kulcs) {
@@ -354,6 +514,7 @@
     meretez();
     var t = TEMA[kulcs], mobil = W < 700;
     hatter.feltolt(t.bg, W, H, mobil); elo.feltolt(t.fg, W, H, mobil);
+    tuz = t.tuzijatek ? new Tuzijatek() : null;
     futo = requestAnimationFrame(ciklus);
   }
 
@@ -394,6 +555,7 @@
     var kulcs = e && TEMA[e.id] ? e.id : s;
     temaAlkalmaz(kulcs);
     animacio(allapot.anim ? kulcs : null);
+    lakokIndit(allapot.anim ? kulcs : null);
     var udv = document.querySelector('.rcx-udv');
     if (e && sessionStorage.getItem('rcx-udv-zarva') !== e.id) {
       if (!udv) {

@@ -33,6 +33,24 @@ const legal = {
   ],
 };
 
+// Dunaszeg és a Szigetköz látnivalói – a ReFuel és a reNTer oldalon is megjelenik.
+// Forrás: programturizmus.hu (Dunaszeg), hungaryunlocked.com (Szigetköz), Wikipédia (Dunaszeg–Győr útvonal).
+const regio = {
+  eyebrow:'A KÖRNYÉK', title:'Dunaszeg és a Szigetköz',
+  lead:'Dunaszeg a Szigetköz keleti részén, a Mosoni-Duna kanyarulatában fekszik, Győrtől kb. 12 km-re. Ártéri erdők, holtágak, gátakon futó bicikliutak: ideális kiindulópont egy könnyű túrához vagy egy egész napos kiránduláshoz.',
+  items:[
+    {icon:'fa-water', title:'Mosoni-Duna', text:'Dunaszeg a folyó bal partján fekszik. Kenuval és kajakkal is népszerű vízi útvonal, csendes, zöld partokkal.'},
+    {icon:'fa-person-biking', title:'Dunaszeg – Győr útvonal', text:'Kb. 14 km-es gyalog- és kerékpáros útvonal, szép kilátással a Szigetközre. Fél nap alatt kényelmesen bejárható.'},
+    {icon:'fa-route', title:'EuroVelo 6 és a gátak', text:'Az európai Duna-menti kerékpárút Rajkától Mosonmagyaróváron és a szigetközi falvakon át Győrig vezet. A gátakon autóforgalom nélkül tekerhetsz.'},
+    {icon:'fa-tree', title:'Szigetközi Natúrpark', text:'A Szigetközi Tájvédelmi Körzet 1987 óta védett. A 2018-ban alakult natúrpark 29 települést fog össze, holtágakkal és ártéri erdőkkel.'},
+    {icon:'fa-chess-rook', title:'Hédervári kastély', text:'Kastély és kastélypark, előtte az Árpád-fa, egy hatalmas kocsányos tölgy a Boldogasszony-kápolna mellett.'},
+    {icon:'fa-water-ladder', title:'Lipót, termál- és élményfürdő', text:'Termálfürdő kempinggel, a szigetközi túrák kedvelt pihenőpontja. Egy kiadós biciklizés után különösen jólesik.'},
+    {icon:'fa-sailboat', title:'Ásványráró, Bagaméri-ág', text:'Kenutúrák kedvelt holtága, ahol egy régi betonhajó roncsa is látható a vízben.'},
+    {icon:'fa-landmark', title:'Győr belvárosa', text:'Barokk óváros, folyóparti sétányok és kávézók, mindössze negyedórányi autóútra Dunaszegtől.'},
+  ],
+  note:'Nyáron Dunaszegen családi falunapot rendeznek ecetes hal fesztivállal. Az aktuális programokat és a vízállást indulás előtt érdemes ellenőrizni.',
+};
+
 const site = {
   ...shared,
   legal,
@@ -114,20 +132,70 @@ const site = {
       ctas:[{label:'Hamarosan nyitunk', icon:'fa-calendar-check', primary:true},{label:'Értesítést kérek', icon:'fa-bell', primary:false}],
       stats:[{label:'Finn szauna', value:'90°C'},{label:'Bio szauna', value:'60°C'},{label:'Infraszauna', value:'40–50°C'}],
       features:[{icon:'fa-spa', title:'Regeneráció', text:'Gyorsabb izomregeneráció és jobb közérzet.'},{icon:'fa-shield-heart', title:'Egészség', text:'Immunrendszer erősítése és stresszcsökkentés.'},{icon:'fa-brain', title:'Mentális feltöltődés', text:'Pihenés, fókusz, kiegyensúlyozottság.'},{icon:'fa-users', title:'Közösség', text:'Egy inspiráló, aktív életmód részeként.'}],
+      info:{
+        eyebrow:'A SZAUNÁZÁSRÓL', title:'Egészség, relax és komfort egy helyen',
+        lead:'A rendszeres szaunázás a test és a fej pihenése egyszerre. Így hat rád, és így lesz igazán kényelmes.',
+        images:[{file:'resauna-egeszseg.jpg', alt:'Finn szauna meleg fénnyel és faillattal'},{file:'resauna-relax.jpg', alt:'Pihenés a tetőteraszon a szaunázás után'}],
+        groups:[
+          {icon:'fa-heart-pulse', title:'Egészségi hatások', items:[
+            'A hő tágítja az ereket és élénkíti a keringést, a szív közben enyhe, egyenletes terhelést kap.',
+            'Edzés után segíti az izmok ellazulását, csökkentheti az izomlázat és a merevséget.',
+            'A rendszeres meleg–hideg váltakozás edzi a szervezet alkalmazkodóképességét.',
+            'Az izzadás és a meleg pára jótékony a bőrnek és a légutaknak.',
+          ]},
+          {icon:'fa-spa', title:'Relax és mentális feltöltődés', items:[
+            'A meleg csend kikapcsol: csökken a feszültség, lelassul a légzés.',
+            'Esti szaunázás után sokaknál mélyebb, pihentetőbb az alvás.',
+            'Telefon és képernyő nélküli idő, amely csak a tiéd.',
+            'A kör (szauna, lehűlés, pihenés) természetes ritmust ad, ettől lesz igazi kikapcsolódás.',
+          ]},
+          {icon:'fa-couch', title:'Komfort és szaunaetikett', items:[
+            'Három hőfok: finn szauna 90 °C körül, bioszauna 60 °C, infraszauna 40–50 °C. Mindenki megtalálja a neki valót.',
+            'Egy kör 8–15 perc, utána hűtsd le magad és pihenj legalább ugyanannyit.',
+            'Igyál sok vizet, és ülj törölközőre. A csendet és egymás nyugalmát tiszteljük.',
+            'Pihenőzóna a tetőn, friss levegővel a körök között.',
+          ]},
+        ],
+        note:'Szív- és érrendszeri betegség, magas vérnyomás, láz vagy várandósság esetén a szaunázás előtt kérd ki orvosod véleményét. Az itt leírtak általános tájékoztatások, nem orvosi tanácsok.',
+      },
       sections:[],
     },
     refuel: {
-      slug:'refuel', href:'/refuel/', eyebrow:'ReComplex Food Division', logo:'reFuel', logoSub:'SMOOTHIES · SHAKES · BITES', title:'Egészség, energia, élmény.', lead:'Friss smoothie-k, tápláló shake-ek és egészségtudatos street food falatok az aktív mindennapokhoz. A dunaszegi koncepció kialakítás alatt áll.', image:'assets/img/refuel-character.jpg', fit:'cover', color:'lime',
+      slug:'refuel', href:'/refuel/', eyebrow:'ReComplex Food Division', logo:'reFuel', logoSub:'SMOOTHIES · SHAKES · BITES', title:'Egészség, energia, élmény.', lead:'Friss smoothie-k, tápláló shake-ek és egészségtudatos falatok egy hangulatos helyen, ahol jó leülni beszélgetni, a barátokkal csetelni, jó zene mellett. Dunaszegen, a Szigetköz kapujában, ahol a kerékpárosok és a motorosok is megpihenhetnek. A koncepció kialakítás alatt áll.', image:'assets/img/refuel-character.jpg', fit:'cover', color:'lime',
       ctas:[{label:'Nézd meg a kínálatot', icon:'fa-blender', primary:true},{label:'Hol találsz minket?', icon:'fa-location-dot', primary:false}],
-      stats:[{label:'frissen készül', value:'Smoothie-k'},{label:'fehérjével', value:'Shake-ek'},{label:'könnyedén', value:'Bite-ek'},{label:'mindennap', value:'Menük'}],
-      features:[{icon:'fa-blender', title:'Smoothie-k', text:'Friss gyümölcsből.'},{icon:'fa-mug-hot', title:'Shake-ek', text:'Fehérje, energia, regeneráció.'},{icon:'fa-utensils', title:'Bite-ek', text:'Könnyű, tápláló ételek.'},{icon:'fa-bowl-food', title:'Egészséges menük', text:'Fit és kiegyensúlyozott választék.'}],
+      stats:[{label:'frissen készül', value:'Smoothie-k'},{label:'fehérjével', value:'Shake-ek'},{label:'könnyedén', value:'Bite-ek'},{label:'bringásoknak, motorosoknak', value:'Pihenő'}],
+      features:[{icon:'fa-blender', title:'Smoothie-k', text:'Friss gyümölcsből, zöldségből, helyben turmixolva.'},{icon:'fa-mug-hot', title:'Shake-ek és kávé', text:'Fehérje, energia, regeneráció, és egy jó kávé is.'},{icon:'fa-utensils', title:'Bite-ek', text:'Könnyű, tápláló street food falatok.'},{icon:'fa-bowl-food', title:'Egészséges menük', text:'Fit és kiegyensúlyozott választék minden napra.'}],
+      info:{
+        eyebrow:'A HANGULAT', title:'Több mint egy büfé: a találkozóhely',
+        lead:'A reFuel ott van, ahol az egészséges étel, a jó társaság és a pihenés találkozik.',
+        images:[{file:'refuel-terasz.jpg', alt:'Terasz smoothie-kkal, napfényben'},{file:'refuel-piheno.jpg', alt:'Kerékpárosok és motorosok pihenője a Szigetközben'}],
+        groups:[
+          {icon:'fa-comments', title:'Beszélgetésre hangolva', items:['Kényelmes ülőhelyek bent és a teraszon.','Jó zene, nem túl hangosan, hogy beszélgetni is lehessen.','Ingyenes wifi: csetelj, dolgozz, vagy csak lazíts egy shake mellett.']},
+          {icon:'fa-person-biking', title:'Pihenő bringásoknak', items:['Útba esik a szigetközi kerékpárutakon, köztük az EuroVelo 6 közelében.','Biztonságos kerékpártároló, kulacstöltés friss vízzel.','Gyors, tápláló falatok és frissítők a következő szakaszhoz.']},
+          {icon:'fa-motorcycle', title:'Megálló motorosoknak', items:['Kényelmes megálló a szigetközi kanyargós utakon.','Parkolás közvetlenül a bejárat mellett.','Alkoholmentes frissítők és kávé, hogy biztonságosan folytasd az utat.']},
+        ],
+        note:'A felsoroltak a kialakítás alatt álló reFuel tervezett szolgáltatásai, a nyitásig még változhatnak.',
+      },
+      regio,
       sections:[],
     },
     renter: {
-      slug:'renter', href:'/renter/', eyebrow:'ReComplex Rental Division', logo:'reNTer', logoSub:'TE HOZOD AZ ÜGYFELET, MI ADJUK A TERET.', title:'Bérelj teret, eszközt, szobát vagy felszerelést – rugalmasan!', lead:'A reNTer a ReComplex rugalmas bérleti részlege: eszközök, terek és szolgáltatások egyszerű, átlátható bérlése.', image:'assets/img/renter-content.jpg', fit:'cover', color:'sky',
-      ctas:[{label:'Foglalás', icon:'fa-calendar-check', primary:true},{label:'Bérlés', icon:'fa-key', primary:false}],
-      stats:[{label:'Irodák, tárgyalók', value:'Terek'},{label:'Gépek, eszközök', value:'Bérlés'},{label:'Rugalmas használat', value:'Szobák'},{label:'Teljes körű', value:'Felszerelés'}],
-      features:[{icon:'fa-house', title:'Terek', text:'Irodák, tárgyalók, rendezvényterek.'},{icon:'fa-screwdriver-wrench', title:'Eszközök', text:'Gépek és felszerelések rugalmasan.'},{icon:'fa-bed', title:'Szobák', text:'Igény szerinti használat.'},{icon:'fa-box', title:'Felszerelések', text:'Bérlés egyszerűen.'}],
+      slug:'renter', href:'/renter/', eyebrow:'ReComplex Rental Division', logo:'reNTer', logoSub:'TE HOZOD AZ ÜGYFELET, MI ADJUK A TERET.', title:'Bérelhető terek kezdő vállalkozásoknak, és minden, ami egy jó naphoz kell.', lead:'A reNTer kellemes, jól felszerelt termeket és helyiségeket ad bérbe a régió kezdő vállalkozásainak és mikro startupjainak, hogy az első lépésekhez ne kelljen drága irodát fenntartani. Emellett minden bérelhető nálunk, amit a ReComplex kínál, például elektromos kerékpárok családi vagy egyéni túrákhoz.', image:'assets/img/renter-content.jpg', fit:'cover', color:'sky',
+      ctas:[{label:'Érdeklődöm a terekről', icon:'fa-calendar-check', primary:true},{label:'E-bike bérlés', icon:'fa-bicycle', primary:false}],
+      stats:[{label:'Iroda, tárgyaló, műhely', value:'Terek'},{label:'Kezdő vállalkozásoknak', value:'Startup'},{label:'Családi és egyéni túrákhoz', value:'E-bike'},{label:'Órára, napra, hónapra', value:'Rugalmas'}],
+      features:[{icon:'fa-building', title:'Irodák és termek', text:'Világos, bútorozott helyiségek, gyors internettel, rugalmas bérletben.'},{icon:'fa-people-group', title:'Tárgyaló és rendezvénytér', text:'Ügyféltalálkozókhoz, workshopokhoz, képzésekhez, kivetítővel.'},{icon:'fa-bicycle', title:'Elektromos kerékpárok', text:'Családi vagy egyéni túrákhoz a Szigetközben, sisakkal és útvonaltippekkel.'},{icon:'fa-box', title:'Eszközök és felszerelések', text:'Minden, ami a ReComplexen keresztül bérelhető.'}],
+      info:{
+        eyebrow:'STARTUP TÁMOGATÁS', title:'Az első irodád, kockázat nélkül',
+        lead:'A régióban induló vállalkozásoknak olyan teret adunk, ahol rögtön dolgozni lehet, és ahol egymást is segíthetik.',
+        images:[{file:'renter-iroda.jpg', alt:'Világos, felszerelt iroda kezdő vállalkozásoknak'},{file:'renter-ebike.jpg', alt:'Elektromos kerékpártúra a Szigetközben'}],
+        groups:[
+          {icon:'fa-rocket', title:'Kezdő vállalkozásoknak', items:['Bútorozott, azonnal használható helyiségek.','Gyors internet, nyomtató, konyhasarok.','Rugalmas, rövid távú szerződés, nincs hosszú elköteleződés.','Közös térben más alapítókkal is találkozhatsz.']},
+          {icon:'fa-handshake', title:'Tárgyalás és rendezvény', items:['Tárgyaló ügyféltalálkozókhoz, órára is.','Workshop- és képzési terem kivetítővel.','A ReFuel frissítői és falatai rendezvényekre is rendelhetők.']},
+          {icon:'fa-bicycle', title:'E-bike és túraeszközök', items:['Elektromos kerékpárok felnőtteknek, családi túrákhoz is.','Sisak, zár és töltés a bérlés része.','Útvonaltippek a Szigetközhöz: gátak, holtágak, Lipót, Hédervár.']},
+        ],
+        note:'A terek és az eszközök bérlése bevezetés alatt áll. Az árakat és a foglalás módját hamarosan közzétesszük, addig írj nekünk, és jelezzük, amint indul.',
+      },
+      regio,
       sections:[],
     },
     departify: {

@@ -1,4 +1,5 @@
 import { esc, attr } from '../lib/html.mjs';
+import { existsSync } from 'node:fs';
 import { head, header, footer, colorMap } from './parts.mjs';
 import { renderDepartify } from './departify.mjs';
 
@@ -91,6 +92,38 @@ export function renderDivision(site, page, { base = '', path = '/' }) {
         </div>`;
 
   const gallery = {reactive:[['reactive-content.jpg','Edzőtermi koncepció'],['reactive-character.jpg','ReActive arculati látványterv']],resauna:[['resauna-content.jpg','Rooftop wellness koncepció'],['resauna-character.jpg','ReSauna arculati látványterv']],refuel:[['refuel-content.jpg','Smoothie-k, shake-ek és street food'],['refuel-character.jpg','ReFuel arculati látványterv']],renter:[['renter-content.jpg','Bérleti koncepció']],removepain:[['removepain-original.jpg','A hivatalos weboldal eredeti képernyőképe']]}[page.slug]||[];
+  // Témakörös tájékoztató blokk (pl. ReSauna: egészség, relax, komfort). A kép csak akkor kerül be, ha létezik.
+  const info = page.info;
+  const infoKepek = (info?.images || []).filter(k => existsSync('assets/img/' + k.file));
+  const infoHtml = info ? `<section id="tudnivalok" class="py-14">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <p class="text-[11px] font-extrabold tracking-[0.2em] text-slate-500 mb-2">${esc(info.eyebrow || 'TUDNIVALÓK')}</p>
+      <h2 class="text-3xl font-black tracking-tight text-slate-900 mb-3">${esc(info.title)}</h2>
+      <p class="text-slate-600">${esc(info.lead || '')}</p>
+    </div>
+    ${infoKepek.length ? `<div class="grid sm:grid-cols-${Math.min(infoKepek.length, 2)} gap-5 mb-8">${infoKepek.map(k => `<figure class="rounded-3xl overflow-hidden bg-white border border-slate-200 soft-shadow"><img class="w-full aspect-[16/9] object-cover" loading="lazy" src="${attr(base + 'assets/img/' + k.file)}" alt="${attr(k.alt)}"><figcaption class="p-4 text-sm text-slate-600">${esc(k.alt)}</figcaption></figure>`).join('')}</div>` : ''}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">${(info.groups || []).map(g => `<div class="bg-white rounded-3xl border border-slate-200/80 p-7 soft-shadow">
+      <div class="w-12 h-12 rounded-xl ${col.bg} flex items-center justify-center ${col.icon} text-xl mb-4"><i class="fa-solid ${g.icon}"></i></div>
+      <h3 class="text-xl font-extrabold text-slate-900 mb-3">${esc(g.title)}</h3>
+      <ul class="space-y-2.5">${g.items.map(i => `<li class="flex gap-2.5 text-sm text-slate-600 leading-relaxed"><i class="fa-solid fa-check ${col.text} mt-1 text-xs"></i><span>${esc(i)}</span></li>`).join('')}</ul>
+    </div>`).join('')}</div>
+    ${info.note ? `<p class="mt-6 text-xs text-slate-500 text-center max-w-3xl mx-auto"><i class="fa-solid fa-circle-info mr-1"></i>${esc(info.note)}</p>` : ''}
+  </div>
+</section>` : '';
+  // Régiós látnivalók (ReFuel, reNTer)
+  const regio = page.regio;
+  const regioHtml = regio ? `<section id="latnivalok" class="py-14">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <p class="text-[11px] font-extrabold tracking-[0.2em] text-slate-500 mb-2">${esc(regio.eyebrow)}</p>
+      <h2 class="text-3xl font-black tracking-tight text-slate-900 mb-3">${esc(regio.title)}</h2>
+      <p class="text-slate-600">${esc(regio.lead)}</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">${regio.items.map(i => `<div class="bg-white rounded-2xl border border-slate-200/80 p-6 soft-shadow card-hover"><div class="w-11 h-11 rounded-xl ${col.bg} flex items-center justify-center ${col.icon} text-lg mb-3"><i class="fa-solid ${i.icon}"></i></div><h3 class="font-extrabold text-slate-900 mb-1.5">${esc(i.title)}</h3><p class="text-slate-500 text-sm leading-relaxed">${esc(i.text)}</p></div>`).join('')}</div>
+    ${regio.note ? `<p class="mt-6 text-xs text-slate-500 text-center max-w-3xl mx-auto"><i class="fa-solid fa-circle-info mr-1"></i>${esc(regio.note)}</p>` : ''}
+  </div>
+</section>` : '';
   const extraVisuals=gallery.filter(([file])=>!page.image.endsWith(file));
   const galleryHtml=extraVisuals.length ? '<section class="py-10"><div class="max-w-7xl mx-auto px-6"><h2 class="text-3xl font-black mb-6">Vizuális koncepció</h2><div class="grid sm:grid-cols-2 gap-6">'+extraVisuals.map(([file,label])=>'<figure class="rounded-3xl overflow-hidden bg-white border border-slate-200 soft-shadow"><img class="w-full aspect-video object-contain bg-slate-50" loading="lazy" src="'+attr(base+'assets/img/'+file)+'" alt="'+attr(label)+'"><figcaption class="p-4 text-sm text-slate-600">'+esc(label)+'</figcaption></figure>').join('')+'</div></div></section>':'';
   const ecoText = isDep
@@ -147,6 +180,8 @@ ${specialties ? `<section id="szakertuletek" class="py-14 bg-white border-y bord
 
 ${isFitness ? `<section class="py-10"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="grid lg:grid-cols-2 gap-6"><div class="bg-white rounded-3xl p-8 border border-slate-200 soft-shadow"><h2 class="text-2xl font-black mb-5">Hogyan működik a tervezett önkiszolgáló gym?</h2><div class="space-y-5">${[{t:"01 · Válaszd meg az edzésidődet",d:"Bármely napszakban, a saját időbeosztásod szerint."},{t:"02 · Önálló belépés",d:"A személyzet nélküli működéshez illeszkedő beléptetési megoldás kialakítás alatt."},{t:"03 · Edzés saját ritmusban",d:"A tervezett edzőtér önálló használatra készül."}].map(x=>`<div><h3 class="font-bold text-orange-700">${x.t}</h3><p class="text-slate-600 text-sm">${x.d}</p></div>`).join("")}</div></div><div class="bg-slate-900 text-white rounded-3xl p-8"><p class="text-orange-300 font-bold text-xs tracking-widest mb-3">HAMAROSAN</p><h2 class="text-3xl font-black mb-4">A szabadság az edzés része.</h2><p class="text-slate-300 mb-6">A nyitás időpontja, a tagsági feltételek, az árak és a pontos beléptetési rendszer később kerülnek közzétételre.</p><a class="inline-flex bg-orange-600 rounded-xl px-5 py-3 font-bold" href="${attr(mailto)}">Érdeklődés a nyitásról</a></div></div></div></section>` : ""}
 ${doctor}
+${infoHtml}
+${regioHtml}
 ${galleryHtml}
 
 <section class="py-10">
