@@ -17,10 +17,12 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var finom = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   // Nagy (hero) dobozok erősebben, a többi kártya finomabban dől
+  // 3D dőlés csak a hero dobozokon (.rcx-3d); a többi doboz csak fényt kap:
+  // az egérrel mozgó, évszak- és napszakszínű ragyogást és éjjel a végigsöprő fénycsíkot
   function felkeszit(el) {
-    var hero = !!el.closest('.hero-mesh') && el.offsetWidth > 360;
-    var MAX_X = hero ? 7 : 4, MAX_Y = hero ? 9 : 5;
-    el.classList.add('rcx-3d');
+    var dol = el.classList.contains('rcx-3d');
+    var MAX_X = 6, MAX_Y = 8;
+    el.classList.add('rcx-fenyes');
     if (el.__rcx3d) return; el.__rcx3d = true;
     if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
     var feny = document.createElement('span');
@@ -35,16 +37,17 @@
         keret = null;
         var r = el.getBoundingClientRect();
         var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        el.style.setProperty('--fx', (px * 100).toFixed(1) + '%');
+        el.style.setProperty('--fy', (py * 100).toFixed(1) + '%');
+        if (!dol) return;
         var rx = (0.5 - py) * MAX_X * 2, ry = (px - 0.5) * MAX_Y * 2;
         el.style.transform = 'perspective(1000px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-6px) scale(1.012)';
         el.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.85),' + (-ry * 1.6).toFixed(1) + 'px ' + (rx * 1.6 + 28).toFixed(1) + 'px 60px -16px rgba(15,23,42,.32)';
-        el.style.setProperty('--fx', (px * 100).toFixed(1) + '%');
-        el.style.setProperty('--fy', (py * 100).toFixed(1) + '%');
       });
     });
     el.addEventListener('pointerleave', function () {
       el.classList.remove('rcx-3d-aktiv');
-      el.style.transform = ''; el.style.boxShadow = '';
+      if (dol) { el.style.transform = ''; el.style.boxShadow = ''; }
     });
   }
   var CEL = '.rcx-3d, .soft-shadow.rounded-2xl, .soft-shadow.rounded-3xl, .card-hover';

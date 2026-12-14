@@ -37,7 +37,7 @@ export function head(site, { title, description, path, base = '' }) {
   <style>
     body { font-family:'Inter',sans-serif; }
     /* Mobil: fix oldal, nincs vízszintes elcsúszás, nincs dupla koppintásos nagyítás */
-    html, body { max-width:100%; overflow-x:hidden; overscroll-behavior:none; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    html, body { max-width:100%; overflow-x:clip; overscroll-behavior-x:none; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     html { touch-action:pan-y; } body { touch-action:pan-y; }
     img, video, svg { max-width:100%; }
     h1, h2, h3 { overflow-wrap:anywhere; hyphens:auto; }
@@ -62,7 +62,10 @@ export function head(site, { title, description, path, base = '' }) {
     .rcx-3d.rcx-3d-aktiv { transition:transform .12s ease-out, box-shadow .2s ease-out; }
     .rcx-feny { position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:2; opacity:0; transition:opacity .4s;
       background:radial-gradient(600px circle at var(--fx,50%) var(--fy,0%),rgba(255,255,255,.35),transparent 40%); mix-blend-mode:soft-light; }
-    .rcx-3d.rcx-3d-aktiv .rcx-feny { opacity:1; }
+    .rcx-3d-aktiv .rcx-feny { opacity:1; }
+    /* nem 3D dobozok: az egér alatt halvány, az évszak színét öltő ragyogás */
+    .rcx-fenyes:not(.rcx-3d).rcx-3d-aktiv .rcx-feny { animation:none; background:radial-gradient(420px circle at var(--fx,50%) var(--fy,0%),color-mix(in srgb,var(--rcx-a,#3b82f6) 18%,transparent),transparent 45%); mix-blend-mode:normal; }
+    .rcx-fenyes:not(.rcx-3d).rcx-3d-aktiv { box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 0 1px color-mix(in srgb,var(--rcx-a,#3b82f6) 25%,transparent),0 0 34px -8px color-mix(in srgb,var(--rcx-a,#3b82f6) 45%,transparent),0 24px 48px -18px rgba(15,23,42,.22); }
     @media (prefers-reduced-motion:no-preference) {
       .hero-mesh .rcx-3d:not(.rcx-3d-aktiv) { animation:rcxUszik 9s ease-in-out infinite; }
       .hero-mesh .rcx-3d:nth-child(2):not(.rcx-3d-aktiv) { animation-delay:-4.5s; }

@@ -21,7 +21,7 @@ export function renderHome(site, { base = '', path = '/' }) {
       ? `<img src="${attr(base + card.image)}" alt="${attr(card.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">`
       : `<img src="${attr(base + card.image)}" alt="${attr(card.name)}" class="max-h-[72%] max-w-[82%] object-contain group-hover:scale-105 transition-transform duration-500">`;
     return `
-    <a href="${attr(base + card.href.replace(/^\//,''))}" class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 soft-shadow card-hover rcx-3d group">
+    <a href="${attr(base + card.href.replace(/^\//,''))}" class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 soft-shadow card-hover group">
       <div class="relative ${isCover ? '' : 'h-44'} flex items-center justify-center overflow-hidden ${(isCover || isDep) ? '' : `bg-gradient-to-br ${col.soft} to-white p-6`}"${isCover ? ` style="aspect-ratio:${arany(card.image)}"` : ''}>
         ${media}
         <span class="absolute top-3 right-3 bg-white/90 backdrop-blur text-[9px] font-bold tracking-[0.14em] text-slate-500 px-2.5 py-1 rounded-full border border-slate-200/80">${key==='removepain'?'FOGLALHATÓ':'BEVEZETÉS ALATT'}</span>
