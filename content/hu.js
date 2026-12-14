@@ -78,7 +78,7 @@ const site = {
     resauna: { name:'ReSauna', short:'Rooftop szauna és regeneráció.', href:'/resauna/', image:'assets/img/resauna-character.jpg', fit:'cover', color:'amber', logo:'ReSauna', logoSub:'ROOFTOP SAUNA' },
     refuel: { name:'ReFuel', short:'Egészséges ételek, italok és street food.', href:'/refuel/', image:'assets/img/refuel-character.jpg', fit:'cover', color:'lime', logo:'reFuel', logoSub:'SMOOTHIES · SHAKES · BITES' },
     renter: { name:'reNTer', short:'Eszköz-, tér- és szolgáltatásbérlés egyszerűen.', href:'/renter/', image:'assets/img/renter-content.jpg', fit:'cover', color:'sky', logo:'reNTer', logoSub:'BÉRLÉS' },
-    departify: { name:'Departify', short:'Business Operating System vállalkozásoknak.', href:'/departify/', image:'assets/img/departify-logo-circle.png', fit:'contain', color:'violet', logo:'DEPARTIFY', logoSub:'Business Operating System' },
+    departify: { name:'Departify', short:'Vállalatirányítási szoftver kisvállalkozásoknak, digitális csapattal.', href:'/departify/', image:'assets/img/departify-logo-circle.png', fit:'contain', color:'violet', logo:'DEPARTIFY', logoSub:'Business Operating System' },
   },
   pages: {
     reactive: {
@@ -119,11 +119,11 @@ const site = {
       sections:[],
     },
     departify: {
-      slug:'departify', href:'/departify/', eyebrow:'Külön digitális ágazat', logo:'DEPARTIFY', logoSub:'Business Operating System', title:'Business Operating System vállalkozásoknak.', lead:'A Departify először megismeri a vállalkozásod működését, majd az elemzés alapján javasol intelligens üzleti részlegeket. A döntés és a jóváhagyás nálad marad.', image:'assets/img/departify-logo-circle.png', fit:'contain', color:'violet', separate:true,
+      slug:'departify', href:'/departify/', eyebrow:'Külön digitális ágazat', logo:'DEPARTIFY', logoSub:'Business Operating System', title:'Business Operating System vállalkozásoknak.', lead:'Kilenc eszköz helyett egyetlen rendszer: ügyfelek, számlák, közösségi média, naptár és webshop egy helyen. A munkát mesterséges intelligenciával működő asszisztensek végzik, te csak jóváhagyod.', image:'assets/img/departify-logo-circle.png', fit:'contain', color:'violet', separate:true,
       ctas:[{label:'departify.app', icon:'fa-globe', primary:true},{label:'Powered by ReComplex', icon:'fa-bolt', primary:false}],
       stats:[{label:'Business Health', value:'92%'},{label:'Osztályok', value:'6'},{label:'AI Assistant', value:'24/7'},{label:'Folyamatok', value:'automatizálva'}],
       features:[{icon:'fa-bullhorn', title:'Marketing', text:'Kampányok, tartalom, jóváhagyás.'},{icon:'fa-chart-line', title:'Sales', text:'Értékesítés és ügyfélkezelés.'},{icon:'fa-gear', title:'Operations', text:'Működési folyamatok.'},{icon:'fa-clipboard', title:'Administration', text:'Adminisztráció és dokumentumok.'},{icon:'fa-pen-nib', title:'Content', text:'Tartalomkészítés és ütemezés.'},{icon:'fa-headset', title:'Customer Care', text:'Ügyfélszolgálat és támogatás.'}],
-      external:{label:'departify.app', href:'https://departify.app'},
+      external:{label:'departify.app', href:'https://www.departify.app/hu'},
     },
   },
 };
