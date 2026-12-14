@@ -23,7 +23,7 @@ export function renderHome(site, { base = '', path = '/' }) {
     <a href="${attr(base + card.href.replace(/^\//,''))}" class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 soft-shadow card-hover group">
       <div class="relative h-44 flex items-center justify-center ${(isCover || isDep) ? '' : `bg-gradient-to-br ${col.soft} to-white p-6`}">
         ${media}
-        <span class="absolute top-3 right-3 bg-white/90 backdrop-blur text-[9px] font-bold tracking-[0.14em] text-slate-500 px-2.5 py-1 rounded-full border border-slate-200/80">${key==='removepain'?'ELÉRHETŐ':'HAMAROSAN'}</span>
+        <span class="absolute top-3 right-3 bg-white/90 backdrop-blur text-[9px] font-bold tracking-[0.14em] text-slate-500 px-2.5 py-1 rounded-full border border-slate-200/80">${key==='removepain'?'FOGLALHATÓ':'BEVEZETÉS ALATT'}</span>
       </div>
       <div class="p-5">
         <h3 class="text-lg font-extrabold text-slate-900 mb-1">${esc(card.name)}</h3>
@@ -70,7 +70,7 @@ ${header(site, path, base)}
   </div>
 </section>
 
-<section id="technologia" class="py-16 bg-white border-y border-slate-200"><div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-8 items-center"><div><p class="text-xs font-bold tracking-widest text-teal-700 mb-3">ÖNÁLLÓ TECHNOLÓGIAI ÜZLETÁG</p><h2 class="text-4xl font-black mb-4">Departify · Business Operating System</h2><p class="text-slate-600 mb-5">${esc(site.pages.departify.lead)}</p><p class="font-semibold mb-5">3–30 fős kisvállalkozásoknak · havi 49 €-tól</p><a href="${attr(base)}departify/" class="inline-flex bg-teal-700 text-white rounded-xl px-6 py-3 font-semibold">Departify bemutatása →</a><p class="text-xs text-slate-500 mt-4">Powered by ReComplex</p></div>${depGraphic()}<style>.dep-window{background:white;border:1px solid #d6e0d9;border-radius:14px;overflow:hidden;color:#172b30}.dep-window-top,.dep-window-bottom{display:flex;justify-content:space-between;gap:8px;padding:14px;border-bottom:1px solid #d6e0d9;font-size:12px}.dep-window-body{padding:20px}.dep-window-label,.dep-note{font-size:10px;color:#52645f}.dep-window h3{font-size:24px;font-weight:750;margin:8px 0 16px}.dep-task{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #e3ebe5;font-size:13px}.dep-task small{display:block;color:#52645f}.dep-task em{margin-left:auto;font-size:10px;color:#226d62;background:#e6f0e9;padding:5px;border-radius:4px}.dep-dot{display:none}</style></div></section>
+<section id="technologia" class="py-16 bg-white border-y border-slate-200"><div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-8 items-center"><div><p class="text-xs font-bold tracking-widest text-teal-700 mb-3">ÖNÁLLÓ TECHNOLÓGIAI ÜZLETÁG</p><h2 class="text-4xl font-black mb-4">Departify · Business Operating System</h2><p class="text-slate-600 mb-5">${esc(site.pages.departify.lead)}</p><p class="font-semibold mb-2">3–30 fős kisvállalkozásoknak · havi 49 €-tól</p><p class="inline-flex items-center gap-2 text-xs font-bold text-violet-700 bg-violet-50 border border-violet-200 px-3 py-1.5 rounded-full mb-5"><span class="w-1.5 h-1.5 rounded-full bg-violet-500 animate-pulse"></span>Hamarosan indul · a bevezetés várhatóan január végén kezdődik</p><a href="${attr(base)}departify/" class="inline-flex bg-teal-700 text-white rounded-xl px-6 py-3 font-semibold">Departify bemutatása →</a><p class="text-xs text-slate-500 mt-4">Powered by ReComplex</p></div>${depGraphic()}<style>.dep-window{background:white;border:1px solid #d6e0d9;border-radius:14px;overflow:hidden;color:#172b30}.dep-window-top,.dep-window-bottom{display:flex;justify-content:space-between;gap:8px;padding:14px;border-bottom:1px solid #d6e0d9;font-size:12px}.dep-window-body{padding:20px}.dep-window-label,.dep-note{font-size:10px;color:#52645f}.dep-window h3{font-size:24px;font-weight:750;margin:8px 0 16px}.dep-task{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #e3ebe5;font-size:13px}.dep-task small{display:block;color:#52645f}.dep-task em{margin-left:auto;font-size:10px;color:#226d62;background:#e6f0e9;padding:5px;border-radius:4px}.dep-dot{display:none}</style></div></section>
 <section class="py-6">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="bg-white rounded-3xl border border-slate-200/80 soft-shadow p-4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">${features}</div>
@@ -89,6 +89,22 @@ ${header(site, path, base)}
         </div>
       </div>
       <div class="grid grid-cols-2 gap-4">${aboutTiles}</div>
+    </div>
+    <!-- Csapat: a két fejlesztő és szerepük -->
+    <div class="mt-14">
+      <p class="text-[11px] font-extrabold tracking-[0.2em] text-slate-500 mb-4">${esc(h.team.kicker)}</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        ${h.team.people.map(m => `<div class="bg-white rounded-3xl border border-slate-200/80 soft-shadow p-6 flex gap-5 items-start">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${m.grad} text-white flex items-center justify-center text-xl font-black shrink-0">${esc(m.name.split(' ').map(w => w[0]).join(''))}</div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">${esc(m.name)}</h3>
+            <p class="text-sm font-semibold ${m.roleColor} mb-2">${esc(m.role)}</p>
+            <p class="text-slate-500 text-sm leading-relaxed">${esc(m.text)}</p>
+            <div class="flex flex-wrap gap-2 mt-3">${m.tags.map(t => `<span class="text-[11px] font-semibold text-slate-600 bg-slate-100 rounded-full px-2.5 py-1">${esc(t)}</span>`).join('')}</div>
+            ${m.link ? `<a href="${attr(m.link.href)}" target="_blank" rel="noopener" class="inline-flex mt-3 text-sm font-semibold ${m.roleColor} hover:underline">${esc(m.link.label)} ↗</a>` : ''}
+          </div>
+        </div>`).join('')}
+      </div>
     </div>
   </div>
 </section>

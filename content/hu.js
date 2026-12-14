@@ -63,11 +63,22 @@ const site = {
     bottomLead: 'Fedezd fel, hogyan kapcsolódnak össze szolgáltatásaink a Te életedben vagy vállalkozásodban.',
     about: {
       title: 'Rólunk',
-      lead: 'A ReComplex nem egyetlen szolgáltatás, hanem egy gondosan felépített ökoszisztéma. Célunk, hogy az egészség, a regeneráció, a táplálkozás és a digitális hatékonyság egy közös, prémium minőségű rendszerben találkozzon.',
+      lead: 'A ReComplex nem egyetlen szolgáltatás, hanem egy gondosan felépített ökoszisztéma. Célunk, hogy az egészség, a regeneráció, a táplálkozás és a digitális hatékonyság egy közös, prémium minőségű rendszerben találkozzon. Szolgáltatásaink bevezetése folyamatban van: lépésről lépésre építjük fel és indítjuk el őket.',
       points: [
         { title:'Egészség és életminőség', text:'Mozgás, regeneráció, fájdalommentesség és tudatos táplálkozás egy rendszerben.' },
         { title:'Technológia és hatékonyság', text:'A Departify külön digitális ágazatként ad modern vállalati operációs megoldást.' },
-        { title:'Közösség és partnerség', text:'Fenntartható, prémium szolgáltatások, OMTG technológiai kivitelezéssel.' },
+        { title:'Folyamatos bevezetés', text:'A részlegek megvalósítása folyamatban van, és fokozatosan nyitnak meg.' },
+      ],
+    },
+    team: {
+      kicker: 'A CSAPAT',
+      people: [
+        { name:'Ágoston Zoltán', role:'Tulajdonos, ügyvezető · ReComplex Kft.', roleColor:'text-orange-600', grad:'from-orange-500 to-amber-500',
+          text:'A ReComplex Kft. alapítója és vezetője, a cég minden részlegének gazdája. Webfejlesztőként az OMTG-vel építi a ReComplex digitális felületeit, a Departifyban pedig társfejlesztőként dolgozik.',
+          tags:['ReComplex Kft.','Webfejlesztés · OMTG','Departify társfejlesztő'], link:{ label:'omtg.hu', href:'https://omtg.hu' } },
+        { name:'Valentin Buibar', role:'Alapító, vezető fejlesztő · Departify', roleColor:'text-violet-600', grad:'from-violet-600 to-indigo-600',
+          text:'A Departify alapítója és vezető fejlesztője. Ő felel a kisvállalkozásoknak készülő vállalatirányítási szoftver termékéért és fejlesztéséért.',
+          tags:['Departify'], link:{ label:'departify.app', href:'https://www.departify.app/hu' } },
       ],
     },
     contact: { title:'Kapcsolat', lead:'Érdekel a ReComplex vagy valamelyik részleg? Írj nekünk.', email:'hello@recomplex.hu', partner:'Digitális kivitelező partner: OMTG', partnerHref:'https://omtg.hu' },

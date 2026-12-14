@@ -23,7 +23,7 @@ const T = {
     desc: 'Új weboldalunk hamarosan elkészül. ReComplex – életminőség, egészség és technológia egy helyen.',
     h1: 'Életminőség. Egészség. Technológia.', h1em: 'Hamarosan egy helyen.',
     lead: 'Új weboldalunkon dolgozunk. Hamarosan itt mutatjuk be a ReComplex szolgáltatási ökoszisztémáját – az egészség és életminőség részlegeitől a Departify üzleti rendszerig.',
-    health: 'Egészség és életminőség', tech: 'Technológia · új üzleti részleg',
+    health: 'Egészség és életminőség · bevezetés alatt', launch: 'Hamarosan indul · a bevezetés várhatóan január végén kezdődik', tech: 'Technológia · új üzleti részleg',
     dep: 'Vállalatirányítási szoftver kisvállalkozásoknak: ügyfelek, számlák, közösségi média és naptár egy helyen, digitális csapattal.',
     depMore: 'departify.app ↗', ask: 'Kérdésed van, vagy értesülnél elsőként?',
     legal: 'ReComplex Kft. · Dunaszeg, Magyarország', dev: 'webfejlesztés',
@@ -32,7 +32,7 @@ const T = {
     desc: 'Our new website is coming soon. ReComplex – quality of life, health and technology in one place.',
     h1: 'Quality of life. Health. Technology.', h1em: 'Soon in one place.',
     lead: 'We are working on our new website. Soon we will present the ReComplex service ecosystem here – from our health and wellbeing divisions to the Departify business system.',
-    health: 'Health and wellbeing', tech: 'Technology · new business division',
+    health: 'Health and wellbeing · being rolled out', launch: 'Launching soon · roll-out expected to start in late January', tech: 'Technology · new business division',
     dep: 'Business management software for small businesses: clients, invoices, social media and calendar in one place, with a digital team.',
     depMore: 'departify.app ↗', ask: 'Have a question, or want to be the first to know?',
     legal: 'ReComplex Kft. · Dunaszeg, Hungary', dev: 'web development',
@@ -41,7 +41,7 @@ const T = {
     desc: 'Unsere neue Website ist bald fertig. ReComplex – Lebensqualität, Gesundheit und Technologie an einem Ort.',
     h1: 'Lebensqualität. Gesundheit. Technologie.', h1em: 'Bald an einem Ort.',
     lead: 'Wir arbeiten an unserer neuen Website. Bald stellen wir hier das Service-Ökosystem von ReComplex vor – von unseren Bereichen für Gesundheit und Wohlbefinden bis zum Unternehmenssystem Departify.',
-    health: 'Gesundheit und Wohlbefinden', tech: 'Technologie · neuer Geschäftsbereich',
+    health: 'Gesundheit und Wohlbefinden · in Einführung', launch: 'Startet bald · die Einführung beginnt voraussichtlich Ende Januar', tech: 'Technologie · neuer Geschäftsbereich',
     dep: 'Unternehmenssoftware für kleine Betriebe: Kunden, Rechnungen, Social Media und Kalender an einem Ort, mit einem digitalen Team.',
     depMore: 'departify.app ↗', ask: 'Haben Sie Fragen, oder möchten Sie als Erste informiert werden?',
     legal: 'ReComplex Kft. · Dunaszeg, Ungarn', dev: 'Webentwicklung',
@@ -50,7 +50,7 @@ const T = {
     desc: 'Nuestra nueva web estará lista muy pronto. ReComplex – calidad de vida, salud y tecnología en un solo lugar.',
     h1: 'Calidad de vida. Salud. Tecnología.', h1em: 'Pronto en un solo lugar.',
     lead: 'Estamos preparando nuestra nueva web. Muy pronto presentaremos aquí el ecosistema de servicios de ReComplex: desde nuestras divisiones de salud y bienestar hasta el sistema empresarial Departify.',
-    health: 'Salud y bienestar', tech: 'Tecnología · nueva división de negocio',
+    health: 'Salud y bienestar · en fase de implantación', launch: 'Muy pronto · el lanzamiento está previsto para finales de enero', tech: 'Tecnología · nueva división de negocio',
     dep: 'Software de gestión para pequeñas empresas: clientes, facturas, redes sociales y calendario en un solo lugar, con un equipo digital.',
     depMore: 'departify.app ↗', ask: '¿Tienes alguna pregunta o quieres ser el primero en enterarte?',
     legal: 'ReComplex Kft. · Dunaszeg, Hungría', dev: 'desarrollo web',
@@ -102,6 +102,7 @@ ${alternates}
   .nyelvek a{font-size:12px;font-weight:700;letter-spacing:1px;color:#475569;text-decoration:none;padding:7px 11px;border-radius:20px;border:1px solid #e2e8f0;background:rgba(255,255,255,.7)}
   .nyelvek a[aria-current]{color:#fff;background:#0f172a;border-color:#0f172a}
   a.departify{text-decoration:none}
+  .departify .launch{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:#fff;background:rgba(255,255,255,.16);border-radius:20px;padding:4px 10px}
   .departify em{font-style:normal;font-size:13px;font-weight:700;color:#fff;white-space:nowrap}
   .cimke{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:2px;color:#6d28d9;
     background:rgba(255,255,255,.8);border:1px solid #e9e3ff;border-radius:30px;padding:7px 14px}
@@ -158,7 +159,7 @@ ${alternates}
       <h2>${esc(t.tech)}</h2>
       <a class="departify" href="${attr(DEP_URL[lang])}" target="_blank" rel="noopener">
         <strong>Departify</strong>
-        <span>${esc(t.dep)}</span>
+        <span>${esc(t.dep)}<br><b class="launch">${esc(t.launch)}</b></span>
         <em>${esc(t.depMore)}</em>
       </a>
     </section>
