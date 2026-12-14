@@ -8,7 +8,7 @@ import site from './content/hu.js';
 import { renderHome } from './templates/home.mjs';
 import { renderDivision } from './templates/division.mjs';
 import { renderLegal } from './templates/legal.mjs';
-import { renderComingSoon } from './templates/coming-soon.mjs';
+import { renderComingSoon, CS_LANGS, csPath } from './templates/coming-soon.mjs';
 
 const git = (cmd) => { try { return execSync(cmd, {encoding:'utf8'}).trim(); } catch { return 'unknown'; } };
 const env = process.env;
@@ -53,9 +53,13 @@ copyDir(path.join(ROOT, 'assets', 'img'), path.join(DIST, 'assets', 'img'));
    Csak egy "Hamarosan" oldal készül, a teljes oldal nem kerül ki élesre. */
 if (process.argv.includes('--coming-soon')) {
   fs.copyFileSync(path.join(ROOT, 'assets', 'img', 'original-emblem.png'), path.join(DIST, 'favicon.png'));
-  write(path.join(DIST, 'index.html'), renderComingSoon(site));
-  write(path.join(DIST, '404.html'), renderComingSoon(site));
-  write(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n`);
+  // Négy nyelv: / (magyar), /en/, /de/, /es/
+  for (const lang of CS_LANGS) {
+    write(path.join(DIST, csPath(lang).slice(1), 'index.html'), renderComingSoon(site, lang));
+  }
+  write(path.join(DIST, '404.html'), renderComingSoon(site, 'hu'));
+  write(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: https://recomplex.hu/sitemap.xml\n`);
+  write(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${CS_LANGS.map((l) => `  <url><loc>https://recomplex.hu${csPath(l)}</loc></url>`).join('\n')}\n</urlset>\n`);
   console.log('✓ coming soon build kész');
   process.exit(0);
 }
