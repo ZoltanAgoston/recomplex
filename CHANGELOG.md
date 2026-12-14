@@ -1,0 +1,23 @@
+# Változásnapló
+
+Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (`v1.4.3: …`),
+és minden alverzió mellé rövid leírás kerül arról, melyik módosítási feladathoz tartozik.
+A verzió, az ág és a commit a footerben is látszik.
+
+## v1.4.3 – verziózás és footer
+- Verzió, ág és commit kis betűkkel a footerben (a Hamarosan oldalon is)
+- Webfejlesztő feltüntetése: Ágoston Zoltán · OMTG
+- CHANGELOG és verziózási szabály
+
+## v1.4.2 – Departify aloldal
+- A hivatalos departify.app/hu tartalmának rövidített átvétele, hivatkozással
+
+## v1.4.1 – ReActive kártyák
+- Bérletes, személyzet nélküli, automatizált szekrényes edzőterem kártyái
+
+## v1.4.0 – teszt és éles környezet
+- Access kódos belépő a teszt oldalra (middleware.js)
+- Hamarosan oldal a recomplex.hu-ra (`node build.mjs --coming-soon`)
+
+## v1.3.1 és korábbi
+- Lásd a git előzményeket.

@@ -113,6 +113,12 @@ export function header(site, activePath = '/', base = '') {
 </header>`;
 }
 
+// Kis betűs build sor a footerbe: v1.4.3 · preview · 96379e7
+export function buildLine(site) {
+  const b = site.buildInfo || {};
+  return esc(`v${b.version || '0.0.0'} · ${b.branch || 'dev'} · ${b.commit || 'dev'}`.toLowerCase());
+}
+
 export function footer(site, base = '') {
   return `<footer class="bg-slate-950 text-slate-400 text-sm">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -121,11 +127,10 @@ export function footer(site, base = '') {
         <img src="${attr(base)}assets/img/original-company-logo.png" alt="ReComplex Kft." class="w-[200px] h-auto object-contain bg-white rounded-md">
         
       </div>
-      <p class="text-xs text-slate-500">&copy; 2026 ReComplex Kft. | Engineered by <a href="https://omtg.hu" target="_blank" class="text-orange-400 hover:underline">OMTG</a></p>
-      <div class="flex flex-wrap items-center gap-2 text-[10px] font-mono">
-        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">VERSION:</span> <span class="text-orange-400">v${esc(site.buildInfo?.version || '1.0.0')}</span></span>
-        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">BRANCH:</span> <span class="text-sky-400">${esc(site.buildInfo?.branch || 'preview')}</span></span>
-        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">COMMIT:</span> <span class="text-emerald-400">${esc(site.buildInfo?.commit || 'dev')}</span></span>
+      <div class="text-center md:text-right">
+        <p class="text-xs text-slate-500">&copy; 2026 ReComplex Kft. · webfejlesztés: Ágoston Zoltán · <a href="https://omtg.hu" target="_blank" rel="noopener" class="text-orange-400 hover:underline">OMTG</a></p>
+        <!-- Verzió, ág és commit: build közben töltődik ki (build.mjs → site.buildInfo) -->
+        <p class="mt-1 text-[10px] font-mono lowercase text-slate-600">${buildLine(site)}</p>
       </div>
     </div>
   </div>

@@ -1,4 +1,5 @@
 import { esc, attr } from '../lib/html.mjs';
+import { buildLine } from './parts.mjs';
 
 /**
  * "Hamarosan" oldal a recomplex.hu production környezethez.
@@ -73,6 +74,8 @@ export function renderComingSoon(site) {
     box-shadow:0 12px 30px -12px rgba(37,99,235,.55)}
   .gomb:focus-visible{outline:3px solid #0ea5e9;outline-offset:4px}
   footer{padding:20px 18px 28px;text-align:center;font-size:12px;color:#64748b}
+  footer a{color:#ea580c;text-decoration:none}
+  footer .build{margin-top:4px;font:10px ui-monospace,monospace;color:#94a3b8}
   @media(min-width:720px){
     main{padding-top:56px}
     ul{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
@@ -105,7 +108,10 @@ export function renderComingSoon(site) {
       <a class="gomb" href="mailto:${attr(site.email)}">${esc(site.email)}</a>
     </div>
   </main>
-  <footer>${esc(site.legalLine)}</footer>
+  <footer>
+    <div>${esc(site.legalLine)} · webfejlesztés: Ágoston Zoltán · <a href="https://omtg.hu" target="_blank" rel="noopener">OMTG</a></div>
+    <div class="build">${buildLine(site)}</div>
+  </footer>
 </body>
 </html>`;
 }
