@@ -127,13 +127,13 @@
     winter: { a: '#3b6fb6', b: '#8fb8ea', c: '#eef4fb', lakok: { ul: ['vorosbegy', 'cinege', 'sufi'], repul: ['cinege'] }, nev: 'Tél', kep: 'winter',
       bg: [HO_HAT, HO_KRISTALY, { f: 'bokeh', n: 8, r: [24, 60], v: [0.04, 0.12], sz: ['#ffffff', '#cfe0f7'] }], fg: [HO_ELO] },
     spring: { a: '#4f9a5b', b: '#f2a7c3', c: '#f6fbf3', lakok: { ul: ['katica', 'pillango'], repul: ['pillango', 'citromlepke', 'meh'] }, nev: 'Tavasz', kep: 'spring',
-      bg: [{ f: 'petal', n: 14, r: [8, 14], v: [0.35, 0.9], sz: ['#fbd3e1', '#f7b8cf', '#ffffff', '#fce4ec'] }, { f: 'bokeh', n: 10, r: [18, 46], v: [-0.05, -0.15], sz: ['#fff7d6', '#ffffff'] }],
-      fg: [{ f: 'petal', n: 5, r: [10, 15], v: [0.8, 1.3], sz: ['#f7b8cf', '#fbd3e1'] }] },
+      bg: [{ f: 'petal', n: 9, r: [10, 16], v: [0.35, 0.85], sz: ['#fbd3e1', '#f7b8cf', '#ffffff', '#fce4ec'] }, { f: 'bokeh', n: 10, r: [18, 46], v: [-0.05, -0.15], sz: ['#fff7d6', '#ffffff'] }],
+      fg: [{ f: 'petal', n: 3, r: [20, 28], v: [0.9, 1.3], sz: ['#f7b8cf', '#fbd3e1'] }] },
     summer: { a: '#0e8fa8', b: '#f5b942', c: '#f3fbfd', lakok: { ul: ['katica', 'szitakoto', 'pillango'], repul: ['meh', 'szitakoto', 'pillango'] }, nev: 'Nyár', kep: 'summer',
       bg: [{ f: 'rays', n: 1, r: [0, 0], v: [0, 0] }, { f: 'bokeh', n: 22, r: [6, 26], v: [-0.12, -0.4], sz: ['#ffe9a8', '#fff6d5', '#ffffff'] }], fg: [] },
-    autumn: { a: '#c2571a', b: '#e9a23b', c: '#fdf7f0', lakok: { ul: ['mokus', 'sun', 'juharlevel'], repul: [] }, nev: 'Ősz', kep: 'autumn',
-      bg: [{ f: 'leaf', n: 9, r: [14, 24], v: [0.45, 1.0], sz: ['#c0392b', '#d35400', '#e67e22', '#b8860b', '#a0522d'] }],
-      fg: [{ f: 'leaf', n: 3, r: [28, 40], v: [1, 1.5], sz: ['#c0392b', '#d35400', '#e08a1e'] }] },
+    autumn: { a: '#c2571a', b: '#e9a23b', c: '#fdf7f0', lakok: { ul: ['mokus', 'sun', 'juharlevel', 'tolgylevel'], repul: [] }, nev: 'Ősz', kep: 'autumn',
+      bg: [{ f: 'leaf', n: 7, r: [15, 26], v: [0.45, 1.0], sz: ['#c0392b', '#d35400', '#e67e22', '#b8860b', '#a0522d'] }],
+      fg: [{ f: 'leaf', n: 3, r: [32, 46], v: [1, 1.5], sz: ['#c0392b', '#d35400', '#e08a1e'] }] },
     christmas: { a: '#b3202a', b: '#c9a24a', c: '#fbf8f3', lakok: { ul: ['vorosbegy', 'gomb', 'gomb'], repul: [] }, nev: 'Karácsony', kep: 'christmas',
       bg: [HO_HAT, HO_KRISTALY, { f: 'bokeh', n: 14, r: [10, 34], v: [0.03, 0.1], sz: ['#ffd98a', '#ffe9b8', '#ffffff'] }], fg: [HO_ELO] },
     mikulas: { a: '#c62828', b: '#e2b04a', c: '#fbf8f3', lakok: { ul: ['mikulassapka', 'mikulassapka', 'csizma'], repul: [] }, nev: 'Mikulás', kep: 'mikulas',
@@ -141,24 +141,24 @@
     newyear: { a: '#a9821f', b: '#e3c26b', c: '#fcfaf4', tuzijatek: true, lakok: { ul: ['malac', 'lohere'], repul: [] }, nev: 'Szilveszter és újév', kep: 'newyear',
       bg: [{ f: 'glitter', n: 60, r: [1.5, 3.5], v: [0.3, 0.8] }, { f: 'bokeh', n: 16, r: [10, 36], v: [-0.05, -0.15], sz: ['#ffe08a', '#fff1c4'] }], fg: [{ f: 'glitter', n: 14, r: [3, 5], v: [0.8, 1.4] }] },
     valentine: { a: '#be123c', b: '#f48fb1', c: '#fff6f8', lakok: { ul: ['rozsa'], repul: ['galamb'] }, nev: 'Valentin-nap', kep: 'valentine',
-      bg: [{ f: 'petal', n: 12, r: [10, 16], v: [0.35, 0.85], sz: ['#c2185b', '#d81b60', '#e57399', '#b71c1c'] }, { f: 'bokeh', n: 8, r: [18, 40], v: [-0.05, -0.12], sz: ['#ffd1dc', '#ffffff'] }], fg: [] },
+      bg: [{ f: 'petal', n: 9, r: [11, 18], v: [0.35, 0.85], kepek: ['p-rozsaszirom'], sz: ['#c2185b', '#d81b60', '#e57399', '#b71c1c'] }, { f: 'bokeh', n: 8, r: [18, 40], v: [-0.05, -0.12], sz: ['#ffd1dc', '#ffffff'] }], fg: [] },
     easter: { a: '#5f9c3c', b: '#e7b93e', c: '#f8fbf2', lakok: { ul: ['nyuszi', 'tojas', 'tojas'], repul: ['pillango'] }, nev: 'Húsvét', kep: 'easter',
-      bg: [{ f: 'petal', n: 12, r: [8, 14], v: [0.3, 0.8], sz: ['#ffffff', '#fdf3d0', '#fbd3e1'] }, { f: 'bokeh', n: 12, r: [14, 40], v: [-0.05, -0.15], sz: ['#fff6cc', '#ffffff'] }], fg: [] },
+      bg: [{ f: 'egg', n: 4, r: [16, 24], v: [0.3, 0.6] }, { f: 'petal', n: 6, r: [9, 14], v: [0.3, 0.8], sz: ['#ffffff', '#fdf3d0', '#fbd3e1'] }, { f: 'bokeh', n: 10, r: [14, 40], v: [-0.05, -0.15], sz: ['#fff6cc', '#ffffff'] }], fg: [{ f: 'egg', n: 2, r: [30, 40], v: [0.6, 0.9] }] },
     march15: { a: '#b22234', b: '#3f7a4b', c: '#fafbfa', lakok: { ul: ['kokarda'], repul: [] }, nev: 'Nemzeti ünnep', kep: 'national',
       bg: [{ f: 'bokeh', n: 14, r: [14, 42], v: [-0.04, -0.12], sz: ['#ffffff', '#f5d0d4', '#d3e8d6'] }], fg: [] },
     halloween: { a: '#c2410c', b: '#7c3aed', c: '#fbf6f1', lakok: { ul: ['tok', 'pok'], repul: ['denever'] }, nev: 'Halloween', kep: 'halloween',
-      bg: [{ f: 'leaf', n: 8, r: [13, 22], v: [0.4, 0.95], sz: ['#b45309', '#c2410c', '#92400e', '#78350f'] }, { f: 'bokeh', n: 10, r: [12, 34], v: [-0.04, -0.12], sz: ['#ffb067', '#ffd29a'] }], fg: [] },
+      bg: [{ f: 'leaf', n: 6, r: [15, 24], v: [0.4, 0.95], kepek: ['p-tolgylevel', 'p-bukklevel', 'tolgylevel'], sz: ['#b45309', '#c2410c', '#92400e', '#78350f'] }, { f: 'bokeh', n: 10, r: [12, 34], v: [-0.04, -0.12], sz: ['#ffb067', '#ffd29a'] }], fg: [] },
   };
   // Minden esemény saját képet és saját lényeket kap
   TEMA.mothersday = Object.assign({}, TEMA.spring, { a: '#c2185b', b: '#f48fb1', c: '#fff7fa', nev: 'Anyák napja', kep: 'mothersday',
     lakok: { ul: ['tulipan', 'gyongyvirag'], repul: ['pillango', 'citromlepke'] } });
   TEMA.pentecost = Object.assign({}, TEMA.spring, { a: '#c0392b', b: '#f4c542', c: '#fffaf5', nev: 'Pünkösd', kep: 'pentecost',
-    bg: [{ f: 'petal', n: 12, r: [10, 15], v: [0.35, 0.85], sz: ['#e75480', '#f7a1c4', '#ffffff'] }, { f: 'bokeh', n: 10, r: [16, 40], v: [-0.05, -0.12], sz: ['#fff3c4', '#ffffff'] }],
+    bg: [{ f: 'petal', n: 9, r: [11, 17], v: [0.35, 0.85], kepek: ['p-rozsaszirom', 'p-cseresznyeszirom'], sz: ['#e75480', '#f7a1c4', '#ffffff'] }, { f: 'bokeh', n: 10, r: [16, 40], v: [-0.05, -0.12], sz: ['#fff3c4', '#ffffff'] }],
     lakok: { ul: ['bazsarozsa'], repul: ['galamb'] } });
   TEMA.aug20 = Object.assign({}, TEMA.march15, { nev: 'Augusztus 20.', kep: 'aug20', tuzijatek: true, tuzSzin: ['#ce2939', '#ffffff', '#4caf50', '#ffd27a'],
     lakok: { ul: ['kenyer', 'kokarda'], repul: [] } });
   TEMA.oct23 = Object.assign({}, TEMA.march15, { nev: 'Október 23.', kep: 'oct23', c: '#f9f8f6',
-    bg: [{ f: 'leaf', n: 8, r: [13, 22], v: [0.4, 0.9], sz: ['#b45309', '#c2410c', '#a16207'] }, { f: 'bokeh', n: 10, r: [12, 34], v: [-0.04, -0.1], sz: ['#ffd29a', '#ffffff'] }],
+    bg: [{ f: 'leaf', n: 6, r: [15, 24], v: [0.4, 0.9], sz: ['#b45309', '#c2410c', '#a16207'] }, { f: 'bokeh', n: 10, r: [12, 34], v: [-0.04, -0.1], sz: ['#ffd29a', '#ffffff'] }],
     lakok: { ul: ['kokarda', 'gyertya'], repul: [] } });
   TEMA.march15 = Object.assign({}, TEMA.march15, { kep: 'march15' });
 
@@ -338,6 +338,24 @@
       for (var i = 0; i < db; i++) self.p.push(uj(d, W, H, true));
     });
   };
+  // Valódi fotós részecskék (kivágott sprite-ok): levél, szirom, tojás. Ha a kép még nem töltött be,
+  // a levél és a szirom vektoros tartalékrajzzal jelenik meg, a tojás kimarad.
+  var FOTO = {
+    leaf: ['p-nyirlevel', 'p-juharlevel', 'p-tolgylevel', 'p-bukklevel'],
+    petal: ['p-cseresznyeszirom'],
+    egg: ['p-tojas-kek', 'p-tojas-sarga', 'tojas'],
+  };
+  var FOTO_KEP = {};
+  function fotoKep(nev) {
+    if (!FOTO_KEP[nev]) { var i = new Image(); i.decoding = 'async'; i.src = ALAP + 'assets/img/season/lako-' + nev + '.webp'; FOTO_KEP[nev] = i; }
+    return FOTO_KEP[nev];
+  }
+  function fotoRajz(x, p, szel) {
+    var k = p.foto && fotoKep(p.foto);
+    if (!k || !k.complete || !k.naturalWidth) return false;
+    var w = szel, h = w * k.naturalHeight / k.naturalWidth;
+    x.drawImage(k, -w / 2, -h / 2, w, h); return true;
+  }
   function uj(d, W, H, kezdet) {
     var fel = d.v[0] < 0, meret = rnd(d.r[0], d.r[1]);
     var melyseg = (meret - d.r[0]) / Math.max(0.001, d.r[1] - d.r[0]); // nagyobb = közelebbi = gyorsabb
@@ -351,6 +369,7 @@
       alfa: d.f === 'bokeh' ? rnd(0.12, 0.32) : d.f === 'snow' ? rnd(0.55, 0.95) : rnd(0.7, 0.95),
       t: rnd(0, 6.28),
       kep: d.f === 'flake' ? kristalyRajz(meret) : null,
+      foto: FOTO[d.f] ? valaszt(d.kepek || FOTO[d.f]) : null,
     };
   }
   // Egyedi hókristály: hatszoros szimmetria, véletlen dendrit-ágakkal és lemezzel,
@@ -447,12 +466,16 @@
         x.drawImage(p.kep.c, -p.kep.m / 2, -p.kep.m / 2, p.kep.m, p.kep.m); break;
       case 'leaf':
         x.rotate(p.rot); x.scale(0.35 + 0.65 * Math.abs(Math.cos(p.flip)), 1);
-        x.shadowColor = 'rgba(0,0,0,.18)'; x.shadowBlur = 3; x.shadowOffsetY = 2;
-        level(x, p.r, p.szin); break;
+        x.shadowColor = 'rgba(0,0,0,.22)'; x.shadowBlur = 6; x.shadowOffsetY = 4;
+        if (!fotoRajz(x, p, p.r * 2.6)) level(x, p.r, p.szin); break;
       case 'petal':
         x.rotate(p.rot); x.scale(0.3 + 0.7 * Math.abs(Math.cos(p.flip)), 1);
-        x.shadowColor = 'rgba(0,0,0,.12)'; x.shadowBlur = 2; x.shadowOffsetY = 1;
-        szirom(x, p.r, p.szin); break;
+        x.shadowColor = 'rgba(0,0,0,.14)'; x.shadowBlur = 4; x.shadowOffsetY = 2;
+        if (!fotoRajz(x, p, p.r * 2.2)) szirom(x, p.r, p.szin); break;
+      case 'egg': // húsvéti tojás: lassan imbolyogva hull
+        x.rotate(Math.sin(p.rot) * 0.5);
+        x.shadowColor = 'rgba(0,0,0,.2)'; x.shadowBlur = 6; x.shadowOffsetY = 4;
+        fotoRajz(x, p, p.r * 1.7); break;
     }
     x.restore();
   }
@@ -462,7 +485,7 @@
       var p = this.p[i];
       if (p.f === 'rays') { rajz(x, p, W, H, ido); continue; }
       p.fazis += p.fs; p.rot += p.vr; p.flip += p.vf;
-      var leng = p.f === 'snow' || p.f === 'bokeh' ? 0.3 : p.f === 'flake' ? 0.6 : p.f === 'glitter' ? 0.5 : 1.2;
+      var leng = p.f === 'snow' || p.f === 'bokeh' ? 0.3 : p.f === 'flake' ? 0.6 : p.f === 'glitter' ? 0.5 : p.f === 'egg' ? 0.5 : 1.2;
       p.x += p.vx + Math.sin(p.fazis) * leng;
       p.y += p.vy;
       if (p.y > H + 50 || p.y < -60 || p.x < -70 || p.x > W + 70) this.p[i] = uj(p.d, W, H, false);
@@ -519,7 +542,7 @@
     galamb: { w: 80, mozg: 'szarny' }, tulipan: { w: 50, mozg: 'lebeg' }, gyongyvirag: { w: 52, mozg: 'lebeg' },
     bazsarozsa: { w: 60, mozg: 'lebeg' }, kokarda: { w: 46, mozg: 'lebeg' }, kenyer: { w: 66, mozg: 'lebeg' },
     gyertya: { w: 34, mozg: 'lebeg' }, tok: { w: 60, mozg: 'lebeg' }, denever: { w: 64, mozg: 'szarny' },
-    pok: { w: 30, mozg: 'lebeg' }, juharlevel: { w: 44, mozg: 'lebeg' },
+    pok: { w: 30, mozg: 'lebeg' }, juharlevel: { w: 44, mozg: 'lebeg' }, tolgylevel: { w: 40, mozg: 'lebeg' },
   };
   function lakoUrl(nev) { return ALAP + 'assets/img/season/lako-' + nev + '.webp'; }
   var LAKO_OK = {}; // betöltött képek – a hiányzókat kihagyjuk

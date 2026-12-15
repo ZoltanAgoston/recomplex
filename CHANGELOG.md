@@ -4,6 +4,12 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 és minden alverzió mellé rövid leírás kerül arról, melyik módosítási feladathoz tartozik.
 A verzió, az ág és a commit a footerben is látszik.
 
+## v1.15.0 – Valódi fotós lények, levelek, szirmok és új ünnepi hátterek
+- 30 valószerű, kivágott lény és tárgy (madarak, lepkék, katica, mókus, sün, nyuszi, tojás, mikulássapka, kokárda, virágok stb.) a kártyákon és repülve (assets/img/season/lako-*.webp), Banana (Gemini) generálással, magenta háttérről kulcsolva.
+- A hulló falevelek, szirmok és a húsvéti tojások valódi fotós sprite-ok lettek a rajzolt formák helyett; kevesebb, de nagyobb elem.
+- Saját háttérkép: Mikulás, anyák napja, pünkösd, március 15.
+- Következik (napi keret miatt ütemezve): augusztus 20., október 23., éjszakai hátterek, oldalképek.
+
 ## v1.14.2 – Telefonszám a footerben
 - A footer elérhetőségébe bekerült a céges telefonszám (kattintható tel: link).
 
