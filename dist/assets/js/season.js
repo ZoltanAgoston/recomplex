@@ -124,19 +124,19 @@
   var HO_KRISTALY = { f: 'flake', n: 14, r: [9, 20], v: [0.35, 0.8] };
   var HO_ELO = { f: 'flake', n: 5, r: [22, 36], v: [0.8, 1.3] };
   var TEMA = {
-    winter: { a: '#3b6fb6', b: '#8fb8ea', c: '#eef4fb', lakok: { ul: ['vorosbegy', 'cinege', 'sufi'], repul: ['cinege'] }, nev: 'Tél', kep: 'winter',
+    winter: { a: '#3b6fb6', b: '#8fb8ea', c: '#eef4fb', lakok: { ul: ['vorosbegy', 'cinege', 'sufi'], repul: [] }, nev: 'Tél', kep: 'winter',
       bg: [HO_HAT, HO_KRISTALY, { f: 'bokeh', n: 8, r: [24, 60], v: [0.04, 0.12], sz: ['#ffffff', '#cfe0f7'] }], fg: [HO_ELO] },
     spring: { a: '#4f9a5b', b: '#f2a7c3', c: '#f6fbf3', lakok: { ul: ['katica', 'pillango'], repul: ['pillango', 'citromlepke', 'meh'] }, nev: 'Tavasz', kep: 'spring',
       bg: [{ f: 'petal', n: 9, r: [10, 16], v: [0.35, 0.85], sz: ['#fbd3e1', '#f7b8cf', '#ffffff', '#fce4ec'] }, { f: 'bokeh', n: 10, r: [18, 46], v: [-0.05, -0.15], sz: ['#fff7d6', '#ffffff'] }],
       fg: [{ f: 'petal', n: 3, r: [20, 28], v: [0.9, 1.3], sz: ['#f7b8cf', '#fbd3e1'] }] },
     summer: { a: '#0e8fa8', b: '#f5b942', c: '#f3fbfd', lakok: { ul: ['katica', 'szitakoto', 'pillango'], repul: ['meh', 'szitakoto', 'pillango'] }, nev: 'Nyár', kep: 'summer',
       bg: [{ f: 'rays', n: 1, r: [0, 0], v: [0, 0] }, { f: 'bokeh', n: 22, r: [6, 26], v: [-0.12, -0.4], sz: ['#ffe9a8', '#fff6d5', '#ffffff'] }], fg: [] },
-    autumn: { a: '#c2571a', b: '#e9a23b', c: '#fdf7f0', lakok: { ul: ['mokus', 'sun', 'juharlevel', 'tolgylevel'], repul: [] }, nev: 'Ősz', kep: 'autumn',
+    autumn: { a: '#c2571a', b: '#e9a23b', c: '#fdf7f0', lakok: { ul: ['mokus', 'mokus', 'sun', 'juharlevel', 'tolgylevel'], repul: [] }, nev: 'Ősz', kep: 'autumn',
       bg: [{ f: 'leaf', n: 7, r: [15, 26], v: [0.45, 1.0], sz: ['#c0392b', '#d35400', '#e67e22', '#b8860b', '#a0522d'] }],
       fg: [{ f: 'leaf', n: 3, r: [32, 46], v: [1, 1.5], sz: ['#c0392b', '#d35400', '#e08a1e'] }] },
     christmas: { a: '#b3202a', b: '#c9a24a', c: '#fbf8f3', lakok: { ul: ['vorosbegy', 'gomb', 'gomb'], repul: [] }, nev: 'Karácsony', kep: 'christmas',
       bg: [HO_HAT, HO_KRISTALY, { f: 'bokeh', n: 14, r: [10, 34], v: [0.03, 0.1], sz: ['#ffd98a', '#ffe9b8', '#ffffff'] }], fg: [HO_ELO] },
-    mikulas: { a: '#c62828', b: '#e2b04a', c: '#fbf8f3', lakok: { ul: ['mikulassapka', 'mikulassapka', 'csizma'], repul: [] }, nev: 'Mikulás', kep: 'mikulas',
+    mikulas: { a: '#c62828', b: '#e2b04a', c: '#fbf8f3', lakok: { ul: ['mikulassapka', 'mikulassapka', 'gomb'], repul: [] }, nev: 'Mikulás', kep: 'mikulas',
       bg: [HO_HAT, HO_KRISTALY, { f: 'bokeh', n: 10, r: [10, 30], v: [0.03, 0.1], sz: ['#ffd98a', '#ffffff'] }], fg: [HO_ELO] },
     newyear: { a: '#a9821f', b: '#e3c26b', c: '#fcfaf4', tuzijatek: true, lakok: { ul: ['malac', 'lohere'], repul: [] }, nev: 'Szilveszter és újév', kep: 'newyear',
       bg: [{ f: 'glitter', n: 60, r: [1.5, 3.5], v: [0.3, 0.8] }, { f: 'bokeh', n: 16, r: [10, 36], v: [-0.05, -0.15], sz: ['#ffe08a', '#fff1c4'] }], fg: [{ f: 'glitter', n: 14, r: [3, 5], v: [0.8, 1.4] }] },
@@ -146,7 +146,7 @@
       bg: [{ f: 'egg', n: 4, r: [16, 24], v: [0.3, 0.6] }, { f: 'petal', n: 6, r: [9, 14], v: [0.3, 0.8], sz: ['#ffffff', '#fdf3d0', '#fbd3e1'] }, { f: 'bokeh', n: 10, r: [14, 40], v: [-0.05, -0.15], sz: ['#fff6cc', '#ffffff'] }], fg: [{ f: 'egg', n: 2, r: [30, 40], v: [0.6, 0.9] }] },
     march15: { a: '#b22234', b: '#3f7a4b', c: '#fafbfa', lakok: { ul: ['kokarda'], repul: [] }, nev: 'Nemzeti ünnep', kep: 'national',
       bg: [{ f: 'bokeh', n: 14, r: [14, 42], v: [-0.04, -0.12], sz: ['#ffffff', '#f5d0d4', '#d3e8d6'] }], fg: [] },
-    halloween: { a: '#c2410c', b: '#7c3aed', c: '#fbf6f1', lakok: { ul: ['tok', 'pok'], repul: ['denever'] }, nev: 'Halloween', kep: 'halloween',
+    halloween: { a: '#c2410c', b: '#7c3aed', c: '#fbf6f1', lakok: { ul: ['tok', 'tok', 'pok', 'gyertya'], repul: ['denever', 'denever', 'boszorkany'] }, nev: 'Halloween', kep: 'halloween',
       bg: [{ f: 'leaf', n: 6, r: [15, 24], v: [0.4, 0.95], kepek: ['p-tolgylevel', 'p-bukklevel', 'tolgylevel'], sz: ['#b45309', '#c2410c', '#92400e', '#78350f'] }, { f: 'bokeh', n: 10, r: [12, 34], v: [-0.04, -0.12], sz: ['#ffb067', '#ffd29a'] }], fg: [] },
   };
   // Minden esemény saját képet és saját lényeket kap
@@ -155,9 +155,9 @@
   TEMA.pentecost = Object.assign({}, TEMA.spring, { a: '#c0392b', b: '#f4c542', c: '#fffaf5', nev: 'Pünkösd', kep: 'pentecost',
     bg: [{ f: 'petal', n: 9, r: [11, 17], v: [0.35, 0.85], kepek: ['p-rozsaszirom', 'p-cseresznyeszirom'], sz: ['#e75480', '#f7a1c4', '#ffffff'] }, { f: 'bokeh', n: 10, r: [16, 40], v: [-0.05, -0.12], sz: ['#fff3c4', '#ffffff'] }],
     lakok: { ul: ['bazsarozsa'], repul: ['galamb'] } });
-  TEMA.aug20 = Object.assign({}, TEMA.march15, { nev: 'Augusztus 20.', kep: 'aug20', tuzijatek: true, tuzSzin: ['#ce2939', '#ffffff', '#4caf50', '#ffd27a'],
+  TEMA.aug20 = Object.assign({}, TEMA.march15, { nev: 'Augusztus 20.', kep: 'aug20', tartalek: 'summer', tuzijatek: true, tuzSzin: ['#ce2939', '#ffffff', '#4caf50', '#ffd27a'],
     lakok: { ul: ['kenyer', 'kokarda'], repul: [] } });
-  TEMA.oct23 = Object.assign({}, TEMA.march15, { nev: 'Október 23.', kep: 'oct23', c: '#f9f8f6',
+  TEMA.oct23 = Object.assign({}, TEMA.march15, { nev: 'Október 23.', kep: 'oct23', tartalek: 'autumn', c: '#f9f8f6',
     bg: [{ f: 'leaf', n: 6, r: [15, 24], v: [0.4, 0.9], sz: ['#b45309', '#c2410c', '#a16207'] }, { f: 'bokeh', n: 10, r: [12, 34], v: [-0.04, -0.1], sz: ['#ffd29a', '#ffffff'] }],
     lakok: { ul: ['kokarda', 'gyertya'], repul: [] } });
   TEMA.march15 = Object.assign({}, TEMA.march15, { kep: 'march15' });
@@ -281,16 +281,19 @@
     '.rcx-jobbfent{top:-22px;right:-14px;width:78px}',
     '.rcx-anim{position:fixed;inset:0;pointer-events:none}',
     // élő réteg: telepedő és átrepülő lények
-    '.rcx-lako{position:absolute;z-index:6;pointer-events:none;height:auto;filter:drop-shadow(0 5px 6px rgba(15,23,42,.28))}',
-    '.rcx-lako.rcx-m-bolint{animation:rcxBolint 3.2s ease-in-out infinite}',
-    '.rcx-lako.rcx-m-lebeg{animation:rcxLeng 4.5s ease-in-out infinite;transform-origin:50% 0}',
-    '.rcx-lako.rcx-m-szarny{animation:rcxSzarny .5s ease-in-out infinite}',
-    '@keyframes rcxBolint{0%,100%{rotate:0deg;scale:var(--tk,1) 1}40%{rotate:-6deg;scale:var(--tk,1) .97}55%{rotate:4deg;scale:var(--tk,1) 1}}',
-    '@keyframes rcxLeng{0%,100%{rotate:-4deg;scale:var(--tk,1) 1}50%{rotate:4deg;scale:var(--tk,1) 1}}',
-    '@keyframes rcxSzarny{0%,100%{scale:var(--tk,1) 1}50%{scale:calc(var(--tk,1)*.45) 1}}',
-    '.rcx-repulo{position:fixed;left:0;top:0;pointer-events:none;height:auto;will-change:transform;transform-origin:50% 50%}',
-    '.rcx-repulo.rcx-m-szarny{animation:rcxSzarny .32s ease-in-out infinite}',
-    '.rcx-repulo.rcx-m-bolint,.rcx-repulo.rcx-m-lebeg{scale:var(--tk,1) 1}',
+    '.rcx-lakoreteg{position:absolute;left:0;top:0;width:100%;height:0;overflow:visible;pointer-events:none}',
+    '.rcx-lako{position:absolute;z-index:7;pointer-events:none;transform-origin:50% 100%;will-change:transform;filter:drop-shadow(0 4px 5px rgba(15,23,42,.25))}',
+    '.rcx-utazo{left:0;top:0}',
+    '.rcx-lako img{display:block;width:100%;height:100%;transform-origin:50% 100%;user-select:none}',
+    '.rcx-inga{transform-origin:50% 0;display:flex;flex-direction:column;align-items:center}',
+    '.rcx-inga img{transform-origin:50% 0;height:auto}',
+    '.rcx-szal{display:block;width:1.5px;background:linear-gradient(#8a6d3b,#c9a24a);border-radius:1px}',
+    '.rcx-selyem{width:1px;background:rgba(255,255,255,.75);box-shadow:0 0 1px rgba(0,0,0,.35)}',
+    '.rcx-ablak{overflow:hidden;filter:none;transform:none}',
+    '.rcx-futotest{position:absolute;left:0;top:0;will-change:transform;filter:drop-shadow(0 4px 5px rgba(15,23,42,.25))}',
+    '.rcx-futotest img{display:block;width:100%;height:100%}',
+    '.rcx-repulo{position:fixed;left:0;top:0;pointer-events:none;will-change:transform;transform-origin:50% 50%}',
+    '.rcx-repulo img{display:block;width:100%;height:100%;transform-origin:50% 50%}',
     '.rcx-anim.hat{z-index:-1}.rcx-anim.elo{z-index:55}',
     // ünnepi üdvözlő címke
     '.rcx-udv{position:fixed;left:16px;bottom:16px;z-index:999;font:700 12px/1 Inter,system-ui,sans-serif;color:#0f172a;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--rcx-a) 30%,transparent);border-radius:30px;padding:6px 12px 6px 6px;box-shadow:0 10px 28px -10px rgba(15,23,42,.35);display:flex;align-items:center;gap:8px}',
@@ -532,92 +535,335 @@
   // ul: kártya tetejére, sarkára vagy gombra telepszik, majd továbbáll;
   // repul: az egész oldalon átrepül, közeledve (a kártyák előtt) és távolodva (mögöttük).
   // mozg: 'szarny' = szárnycsapás (vízszintes összenyomás), 'bolint' = billegés, 'lebeg' = lassú himbálózás
+  /* ------------------------------------------- élő réteg: valószerű lények -- */
+  // Minden lény egy dokumentum-koordinátás rétegen él (nem a dobozok belsejében), így soha nem vágja le
+  // a doboz kerete, és mindig a doboz PEREMÉN kívül ül / lóg / szalad.
+  // tip: ul = madár, rovar, állat ül a doboz tetején | targy = tárgy, virág a tetején | sarok = sapka a doboz sarkán
+  //      log = a doboz alján madzagon lóg és leng | futo = a doboz mögül előbukkan, végigszalad a tetején, visszabújik
+  // repul: lepke = felülnézeti szárnycsukás | madar = oldalnézeti szárnycsapás | rovar = zümmögő, cikázó
+  // irany: a fotó merre néz (1 = jobbra, -1 = balra)
   var LAKO = {
-    vorosbegy: { w: 54, mozg: 'bolint' }, sufi: { w: 50, mozg: 'bolint' }, cinege: { w: 46, mozg: 'bolint' },
-    katica: { w: 26, mozg: 'bolint' }, pillango: { w: 58, mozg: 'szarny' }, citromlepke: { w: 50, mozg: 'szarny' },
-    meh: { w: 34, mozg: 'szarny' }, szitakoto: { w: 70, mozg: 'szarny' }, mokus: { w: 70, mozg: 'bolint' },
-    sun: { w: 64, mozg: 'bolint' }, nyuszi: { w: 72, mozg: 'bolint' }, tojas: { w: 34, mozg: 'lebeg' },
-    malac: { w: 60, mozg: 'bolint' }, lohere: { w: 38, mozg: 'lebeg' }, mikulassapka: { w: 84, mozg: 'lebeg' },
-    csizma: { w: 54, mozg: 'lebeg' }, gomb: { w: 40, mozg: 'lebeg' }, rozsa: { w: 56, mozg: 'lebeg' },
-    galamb: { w: 80, mozg: 'szarny' }, tulipan: { w: 50, mozg: 'lebeg' }, gyongyvirag: { w: 52, mozg: 'lebeg' },
-    bazsarozsa: { w: 60, mozg: 'lebeg' }, kokarda: { w: 46, mozg: 'lebeg' }, kenyer: { w: 66, mozg: 'lebeg' },
-    gyertya: { w: 34, mozg: 'lebeg' }, tok: { w: 60, mozg: 'lebeg' }, denever: { w: 64, mozg: 'szarny' },
-    pok: { w: 30, mozg: 'lebeg' }, juharlevel: { w: 44, mozg: 'lebeg' }, tolgylevel: { w: 40, mozg: 'lebeg' },
+    vorosbegy: { w: 54, tip: 'ul', madar: 1 }, sufi: { w: 52, tip: 'ul', madar: 1 }, cinege: { w: 48, tip: 'ul', madar: 1 },
+    katica: { w: 24, tip: 'ul', maszik: 1 }, pillango: { w: 58, tip: 'ul', repul: 'lepke' }, citromlepke: { w: 52, tip: 'ul', repul: 'lepke' },
+    meh: { w: 36, tip: 'ul', repul: 'rovar' }, szitakoto: { w: 76, tip: 'ul', repul: 'rovar' },
+    mokus: { w: 74, tip: 'futo', irany: -1, seb: 300, ugras: 12 }, sun: { w: 62, tip: 'futo', seb: 55, ugras: 1.5 },
+    nyuszi: { w: 72, tip: 'futo', seb: 150, ugras: 24 }, malac: { w: 58, tip: 'targy' }, lohere: { w: 38, tip: 'targy', ring: 1 },
+    tojas: { w: 34, tip: 'targy' }, mikulassapka: { w: 78, tip: 'sarok', par: 'csizma' }, csizma: { w: 40, tip: 'log' },
+    gomb: { w: 34, tip: 'log' }, rozsa: { w: 54, tip: 'targy', ring: 1 }, tulipan: { w: 40, tip: 'targy', ring: 1 },
+    gyongyvirag: { w: 50, tip: 'targy', ring: 1 }, bazsarozsa: { w: 60, tip: 'targy', ring: 1 }, kokarda: { w: 44, tip: 'log' },
+    kenyer: { w: 66, tip: 'targy' }, gyertya: { w: 30, tip: 'targy' }, tok: { w: 62, tip: 'targy' }, pok: { w: 30, tip: 'log', fonal: 1 },
+    juharlevel: { w: 44, tip: 'targy', level: 1 }, tolgylevel: { w: 40, tip: 'targy', level: 1 },
+    galamb: { w: 84, repul: 'madar', csapas: 5.5 }, denever: { w: 66, repul: 'madar', csapas: 9 },
+    boszorkany: { w: 120, repul: 'sepru' },
   };
   function lakoUrl(nev) { return ALAP + 'assets/img/season/lako-' + nev + '.webp'; }
-  var LAKO_OK = {}; // betöltött képek – a hiányzókat kihagyjuk
-  function lakoBetolt(nevek, kesz) {
+  var LAKO_OK = {}, LAKO_KEP = {}; // betöltött képek – a hiányzókat kihagyjuk
+  function lakoBetolt(nevek) {
     nevek.forEach(function (n) {
-      if (LAKO_OK[n] !== undefined) return;
+      if (LAKO_OK[n] !== undefined || !LAKO[n]) return;
       LAKO_OK[n] = false;
-      var i = new Image(); i.onload = function () { LAKO_OK[n] = true; if (kesz) kesz(); }; i.src = lakoUrl(n);
+      var i = new Image(); i.onload = function () { LAKO_OK[n] = true; }; i.src = lakoUrl(n); LAKO_KEP[n] = i;
+      if (LAKO[n].par) lakoBetolt([LAKO[n].par]);
+      if (LAKO[n].madar) ['-r1', '-r2'].forEach(function (x) { var j = new Image(); j.onload = function () { LAKO_OK[n + x] = true; }; j.src = lakoUrl(n + x); });
     });
   }
   function elerheto(lista) { return (lista || []).filter(function (n) { return LAKO_OK[n] && LAKO[n]; }); }
+  function arany(nev) { var k = LAKO_KEP[nev]; return k && k.naturalWidth ? k.naturalHeight / k.naturalWidth : 1; }
 
-  var lakoIdo = null, repuloIdo = null, aktivLakok = null;
+  // segédek: simítás, véletlen, animáció
+  function konnyit(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; } // ease-in-out
+  function kiFut(t) { return 1 - Math.pow(1 - t, 3); }                                      // ease-out
+  function rugo(t) { var c = 1.6; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); } // enyhe túllendülés
+  function lejatsz(ms, lep, kesz) {
+    var t0 = performance.now();
+    (function k(most) { var p = Math.min(1, (most - t0) / ms); lep(p); if (p < 1) requestAnimationFrame(k); else if (kesz) kesz(); })(t0);
+  }
+  // sima „zaj”: három, nem összemérhető frekvenciájú szinusz összege
+  function zaj(t, f) { return Math.sin(t * f[0] + f[3]) * 0.55 + Math.sin(t * f[1] + f[4]) * 0.3 + Math.sin(t * f[2] + f[5]) * 0.15; }
+  function zajMag() { return [rnd(0.2, 0.45), rnd(0.6, 1.1), rnd(1.4, 2.3), rnd(0, 6.28), rnd(0, 6.28), rnd(0, 6.28)]; }
+
+  var reteg = null;
+  function lakoReteg() {
+    if (!reteg || !reteg.isConnected) { reteg = document.createElement('div'); reteg.className = 'rcx-lakoreteg'; reteg.setAttribute('aria-hidden', 'true'); document.body.appendChild(reteg); }
+    return reteg;
+  }
+  function dokRect(el) { var r = el.getBoundingClientRect(); return { x: r.left + window.scrollX, y: r.top + window.scrollY, w: r.width, h: r.height, vt: r.top, vb: r.bottom }; }
+  function kepElem(nev, w) {
+    var img = document.createElement('img'); img.src = lakoUrl(nev); img.alt = ''; img.draggable = false;
+    img.style.width = w + 'px'; img.style.height = Math.round(w * arany(nev)) + 'px'; return img;
+  }
+
+  var lakoIdo = null, repuloIdo = null, aktivLakok = null, foglalt = typeof WeakSet !== 'undefined' ? new WeakSet() : null;
   var CEL_UL = CEL + ', a.rounded-full, button.rounded-full, a.rounded-xl, a.rounded-2xl';
-  function lathatoCelok() {
+  function lathatoCelok(min) {
     var vh = window.innerHeight, vw = window.innerWidth;
     return Array.prototype.filter.call(document.querySelectorAll(CEL_UL), function (el) {
-      if (el.closest('.rcx-valto,.rcx-udv,header')) return false;
+      if (el.closest('.rcx-valto,.rcx-udv,header,.rcx-3d') || (foglalt && foglalt.has(el))) return false;
       var r = el.getBoundingClientRect();
-      return r.width > 60 && r.top > 70 && r.top < vh - 60 && r.left >= 0 && r.right <= vw && !el.querySelector(':scope > .rcx-lako');
+      return r.width > (min || 60) && r.top > 110 && r.top < vh - 80 && r.left >= 4 && r.right <= vw - 4;
     });
   }
+  function lefoglal(el, ms) { if (foglalt) { foglalt.add(el); setTimeout(function () { foglalt.delete(el); }, ms); } }
+
+  // Ülő lény útja: a képernyő széléről érkezik, előbb a HÁTTÉRKÉPEN pihen meg (a kép szélén, ahol ágak,
+  // növények látszanak: kisebb, távolabbi, a dobozok mögött), onnan átrepül egy dobozra, a felső peremén ül
+  // (biccent, fordul, ugrik), végül visszarepül a háttérbe – ugyanarra vagy a másik oldalra –, és onnan el.
+  // A repülő képkockák (lako-<név>-r1/-r2.webp) ha vannak, szárnycsapáshoz cserélődnek; ha nincsenek, nyújtással csapkod.
+  function hatterPont(oldal) {
+    var W = window.innerWidth, H = window.innerHeight;
+    if (W < 1100) return null; // keskeny képernyőn nincs szabad háttérsáv
+    return { x: window.scrollX + (oldal < 0 ? rnd(0.025, 0.075) * W : W - rnd(0.025, 0.075) * W), y: window.scrollY + rnd(0.32, 0.78) * H };
+  }
+  function ul(el, nev) {
+    var d = LAKO[nev], W = window.innerWidth, H = window.innerHeight, mobil = W < 700;
+    var w = Math.round(d.w * (mobil ? 0.8 : 1) * rnd(0.92, 1.08)), h = Math.round(w * arany(nev));
+    var r = dokRect(el), cel = { x: r.x + rnd(0.15, 0.85) * r.w, y: r.y + 2 };
+    var doboz = document.createElement('div'); doboz.className = 'rcx-lako rcx-utazo';
+    doboz.style.width = w + 'px'; doboz.style.height = h + 'px';
+    var img = kepElem(nev, w); doboz.appendChild(img); lakoReteg().appendChild(doboz);
+    var kepek = [lakoUrl(nev)], r1 = LAKO_OK[nev + '-r1'], r2 = LAKO_OK[nev + '-r2'];
+    var szarnyas = d.madar || d.repul || d.maszik, lepke = d.repul === 'lepke';
+    var S = { x: 0, y: 0, sk: 1, rot: 0, sx: 1, sy: 1, irany: 1, alfa: 0, tav: 0 };
+    function rajzol() {
+      doboz.style.transform = 'translate(' + (S.x - w / 2).toFixed(1) + 'px,' + (S.y - h).toFixed(1) + 'px) scale(' + S.sk.toFixed(3) + ') rotate(' + S.rot.toFixed(2) + 'deg)';
+      img.style.transform = 'scale(' + (S.irany * (d.irany || 1) * S.sx).toFixed(3) + ',' + S.sy.toFixed(3) + ')';
+      doboz.style.opacity = S.alfa.toFixed(2);
+      doboz.style.zIndex = S.tav > 0.5 ? -1 : 7;                       // távol: a dobozok mögött
+      doboz.style.filter = 'blur(' + (S.tav * 0.7).toFixed(2) + 'px) drop-shadow(0 4px 5px rgba(15,23,42,' + (0.25 - S.tav * 0.12).toFixed(2) + '))';
+    }
+    function repulKep(van) { // repülő képkockák váltása, ha elérhetők
+      if (!(r1 && r2)) return;
+      img.src = van ? lakoUrl(nev + '-r1') : kepek[0];
+    }
+    // egy repülési szakasz: ívelt pálya (felfelé domborodó), szárnycsapás, a menetirányba néz
+    function repul(hova, ms, sk1, tav1, kesz) {
+      var x0 = S.x, y0 = S.y, sk0 = S.sk, tav0 = S.tav, ivm = Math.min(160, Math.hypot(hova.x - x0, hova.y - y0) * 0.35);
+      S.irany = hova.x >= x0 ? 1 : -1; repulKep(true);
+      var csapF = lepke ? 7 : d.maszik ? 14 : 8.5;
+      lejatsz(ms, function (p) {
+        var e = konnyit(p);
+        S.x = x0 + (hova.x - x0) * e; S.y = y0 + (hova.y - y0) * e - Math.sin(e * Math.PI) * ivm;
+        S.sk = sk0 + (sk1 - sk0) * e; S.tav = tav0 + (tav1 - tav0) * e;
+        var fz = p * ms / 1000 * csapF * 6.28, erosseg = Math.min(1, Math.sin(p * Math.PI) * 3);
+        if (r1 && r2) img.src = lakoUrl(nev + (Math.sin(fz) > 0 ? '-r1' : '-r2'));
+        else if (lepke) S.sx = 1 - Math.abs(Math.sin(fz)) * 0.62 * erosseg;
+        else if (szarnyas) { S.sy = 1 - Math.abs(Math.sin(fz)) * 0.15 * erosseg; S.sx = 1 + Math.abs(Math.sin(fz)) * 0.04 * erosseg; }
+        S.rot = -S.irany * (hova.y < y0 ? 10 : 4) * Math.sin(p * Math.PI);
+        rajzol();
+      }, function () {
+        S.sx = S.sy = 1; S.rot = 0; repulKep(false); rajzol();
+        lejatsz(240, function (p) { S.sy = 1 - Math.sin(p * Math.PI) * 0.06; rajzol(); }, kesz); // leszállás: kis rugózás
+      });
+    }
+    var el2 = false;
+    function teendo() { // nyugalmi viselkedés a doboz peremén
+      if (!el2 || !doboz.isConnected) return;
+      var v = Math.random();
+      if (d.maszik) {
+        var c = Math.max(r.x + w * 0.4, Math.min(r.x + r.w - w * 0.4, S.x + rnd(-60, 60))), a0 = S.x; S.irany = c > a0 ? 1 : -1;
+        lejatsz(Math.abs(c - a0) * 45 + 300, function (p) { S.x = a0 + (c - a0) * konnyit(p); S.rot = Math.sin(p * 40) * 2; rajzol(); }, function () { setTimeout(teendo, rnd(800, 2200)); });
+      } else if (v < 0.35) {
+        lejatsz(520, function (p) { S.rot = S.irany * Math.sin(p * Math.PI) * (d.madar ? 14 : 5); rajzol(); }, function () { setTimeout(teendo, rnd(1200, 3200)); });
+      } else if (v < 0.55) {
+        var k0 = S.irany; lejatsz(240, function (p) { S.sx = Math.max(0.02, Math.abs(Math.cos(p * Math.PI))); if (p > 0.5) S.irany = -k0; rajzol(); }, function () { S.sx = 1; rajzol(); setTimeout(teendo, rnd(1000, 2600)); });
+      } else if (v < 0.8 && d.madar) {
+        var a1 = S.x, c2 = Math.max(r.x + w * 0.4, Math.min(r.x + r.w - w * 0.4, a1 + S.irany * rnd(14, 34)));
+        lejatsz(380, function (p) { S.x = a1 + (c2 - a1) * p; S.y = cel.y - Math.sin(p * Math.PI) * 12; rajzol(); }, function () { S.y = cel.y; rajzol(); setTimeout(teendo, rnd(900, 2400)); });
+      } else setTimeout(teendo, rnd(900, 2200));
+    }
+    // az út: képernyő széle → háttér (ág, növény) → doboz → háttér → el
+    var oldal = Math.random() < 0.5 ? -1 : 1, hp = hatterPont(oldal);
+    S.x = window.scrollX + (oldal < 0 ? -w : W + w); S.y = window.scrollY + rnd(0.15, 0.5) * H; S.sk = 0.55; S.tav = 1; S.alfa = 1; rajzol();
+    lefoglal(el, 26000);
+    function dobozra() {
+      repul(cel, rnd(1500, 2100), 1, 0, function () {
+        el2 = true; setTimeout(teendo, rnd(700, 1500));
+        setTimeout(function () {
+          el2 = false;
+          var vissza = Math.random() < 0.5 ? oldal : -oldal, hp2 = hatterPont(vissza);
+          var kifele = function () { repul({ x: window.scrollX + (vissza < 0 ? -w * 2 : W + w * 2), y: S.y - rnd(80, 200) }, rnd(1400, 2000), 0.5, 1, function () { doboz.remove(); }); };
+          if (hp2) repul(hp2, rnd(1500, 2100), 0.6, 1, function () { setTimeout(kifele, rnd(1200, 2600)); });
+          else kifele();
+        }, rnd(6000, 10000));
+      });
+    }
+    if (hp) repul(hp, rnd(1400, 2000), 0.6, 1, function () { setTimeout(dobozra, rnd(1400, 3000)); });
+    else dobozra();
+  }
+
+  // Tárgy a doboz tetején: fentről leereszkedik, enyhén lerugózik; virág lassan ring a szélben,
+  // falevél imbolyogva hull le és megpihen.
+  function targy(el, nev) {
+    var d = LAKO[nev], mobil = window.innerWidth < 700, w = Math.round(d.w * (mobil ? 0.8 : 1) * rnd(0.92, 1.08)), h = Math.round(w * arany(nev));
+    var r = dokRect(el), x = r.x + rnd(0.1, 0.9) * r.w, y = r.y + 3;
+    var doboz = document.createElement('div'); doboz.className = 'rcx-lako';
+    doboz.style.cssText += 'left:' + (x - w / 2) + 'px;top:' + (y - h) + 'px;width:' + w + 'px;height:' + h + 'px';
+    var img = kepElem(nev, w); doboz.appendChild(img); lakoReteg().appendChild(doboz);
+    var tk = Math.random() < 0.5 ? -1 : 1; img.style.transform = 'scaleX(' + tk + ')';
+    var vege = d.level ? rnd(-70, 70) : rnd(-4, 4), mag = mag = rnd(140, 220), fazis = rnd(0, 6.28), elet = true;
+    lejatsz(d.level ? 2600 : 900, function (p) {
+      var dy = d.level ? -mag * (1 - p) : -mag * (1 - rugo(p));
+      var dx = d.level ? Math.sin(p * 9 + fazis) * 26 * (1 - p) : 0;
+      var rot = d.level ? vege * p + Math.sin(p * 9 + fazis) * 30 * (1 - p) : vege;
+      doboz.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) rotate(' + rot.toFixed(1) + 'deg)';
+      doboz.style.opacity = Math.min(1, p * 3).toFixed(2);
+    }, function () {
+      if (!d.ring) return;
+      var t0 = performance.now(), mag2 = zajMag();
+      (function ring(most) { // szélben ringás a tő körül
+        if (!elet || !doboz.isConnected) return;
+        doboz.style.transform = 'rotate(' + (vege + zaj((most - t0) / 1000, mag2) * 4).toFixed(2) + 'deg)';
+        requestAnimationFrame(ring);
+      })(t0);
+    });
+    lefoglal(el, 16000);
+    setTimeout(function () { elet = false; lejatsz(900, function (p) { doboz.style.opacity = (1 - p).toFixed(2); }, function () { doboz.remove(); }); }, rnd(9000, 15000));
+  }
+
+  // Lógó tárgy: a doboz alsó peremére kötött madzagon lóg, és ingaként leng (széllökésekkel).
+  // A pók selyemszálon leereszkedik, majd visszamászik.
+  function log(el, nev, oldal) {
+    var d = LAKO[nev], mobil = window.innerWidth < 700, w = Math.round(d.w * (mobil ? 0.8 : 1) * rnd(0.92, 1.08)), h = Math.round(w * arany(nev));
+    var r = dokRect(el), x = oldal != null ? r.x + (oldal < 0 ? 0.14 : 0.86) * r.w : r.x + rnd(0.15, 0.85) * r.w, y = r.y + r.h - 2;
+    var L = d.fonal ? rnd(50, 90) : rnd(10, 22);
+    var inga = document.createElement('div'); inga.className = 'rcx-lako rcx-inga';
+    inga.style.cssText += 'left:' + (x - w / 2) + 'px;top:' + y + 'px;width:' + w + 'px';
+    var szal = document.createElement('span'); szal.className = 'rcx-szal' + (d.fonal ? ' rcx-selyem' : ''); szal.style.height = L + 'px';
+    var img = kepElem(nev, w); inga.appendChild(szal); inga.appendChild(img); lakoReteg().appendChild(inga);
+    var t0 = performance.now(), A = rnd(10, 16), elet = true, k = rnd(2.2, 3), fazis = 0, kov = t0 + rnd(3000, 6000);
+    (function leng(most) {
+      if (!elet || !inga.isConnected) return;
+      var t = (most - t0) / 1000;
+      if (most > kov) { A = Math.min(16, A + rnd(4, 9)); kov = most + rnd(3000, 7000); } // széllökés
+      A *= 0.996; fazis += k / 60;
+      var szog = A * Math.sin(fazis);
+      var ls = d.fonal ? L * (0.15 + 0.85 * (0.5 - 0.5 * Math.cos(Math.min(1, t / 3) * Math.PI))) : L;
+      szal.style.height = ls.toFixed(1) + 'px';
+      inga.style.transform = 'rotate(' + szog.toFixed(2) + 'deg)';
+      inga.style.opacity = Math.min(1, t * 2).toFixed(2);
+      requestAnimationFrame(leng);
+    })(t0);
+    lefoglal(el, 16000);
+    setTimeout(function () { elet = false; lejatsz(800, function (p) { inga.style.opacity = (1 - p).toFixed(2); }, function () { inga.remove(); }); }, rnd(10000, 16000));
+    return inga;
+  }
+
+  // Sarokra landoló sapka (Mikulás): fentről hull, a doboz/gomb sarkán megpihen, kifelé billenve;
+  // alatta, a doboz alján egy kis csizma lóg és lengedezik.
+  function sarok(el, nev) {
+    var d = LAKO[nev], mobil = window.innerWidth < 700, w = Math.round(d.w * (mobil ? 0.75 : 1) * rnd(0.9, 1.05)), h = Math.round(w * arany(nev));
+    var r = dokRect(el), bal = Math.random() < 0.5, cx = bal ? r.x + w * 0.12 : r.x + r.w - w * 0.12, cy = r.y + h * 0.2;
+    var doboz = document.createElement('div'); doboz.className = 'rcx-lako';
+    doboz.style.cssText += 'left:' + (cx - w / 2) + 'px;top:' + (cy - h) + 'px;width:' + w + 'px;height:' + h + 'px';
+    var img = kepElem(nev, w); img.style.transform = 'scaleX(' + (bal ? 1 : -1) + ')'; // a bojt kifelé lógjon
+    doboz.appendChild(img); lakoReteg().appendChild(doboz);
+    var dolés = bal ? -18 : 18, eses = rnd(180, 260), eltolX = (bal ? -1 : 1) * rnd(30, 70);
+    lejatsz(1300, function (p) {
+      var e = rugo(Math.min(1, p * 1.05));
+      var dx = eltolX * (1 - kiFut(p)), dy = -eses * (1 - e), rot = dolés * e + Math.sin(p * 10) * 12 * (1 - p);
+      doboz.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) rotate(' + rot.toFixed(1) + 'deg)';
+      doboz.style.opacity = Math.min(1, p * 4).toFixed(2);
+    });
+    var csizma = null;
+    if (d.par && LAKO_OK[d.par]) setTimeout(function () { csizma = log(el, d.par, bal ? -1 : 1); }, 900);
+    lefoglal(el, 17000);
+    setTimeout(function () {
+      lejatsz(900, function (p) { doboz.style.opacity = (1 - p).toFixed(2); }, function () { doboz.remove(); });
+    }, rnd(11000, 15000));
+  }
+
+  // Futó állat (mókus, sün): a doboz MÖGÜL bukkan elő, végigszalad a tetején, és visszabújik mögé.
+  // Egy, a doboz felső pereme fölé tett, alul vágott „ablak” adja a mögötte-hatást.
+  function futoLeny(el, nev) {
+    var d = LAKO[nev], mobil = window.innerWidth < 700, w = Math.round(d.w * (mobil ? 0.8 : 1)), h = Math.round(w * arany(nev));
+    var r = dokRect(el), abl = document.createElement('div'); abl.className = 'rcx-lako rcx-ablak';
+    abl.style.cssText += 'left:' + r.x + 'px;top:' + (r.y - h - 14) + 'px;width:' + r.w + 'px;height:' + (h + 16) + 'px';
+    var test = document.createElement('div'); test.className = 'rcx-futotest'; test.style.width = w + 'px'; test.style.height = h + 'px';
+    var img = kepElem(nev, w); test.appendChild(img); abl.appendChild(test); lakoReteg().appendChild(abl);
+    var balrol = Math.random() < 0.5, x0 = balrol ? r.w * 0.08 : r.w * 0.92 - w, x1 = balrol ? r.w * 0.92 - w : r.w * 0.08;
+    var irany = balrol ? 1 : -1, x = x0, y = h + 4;
+    function rajzol(ugr) {
+      test.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (y - (ugr || 0)).toFixed(1) + 'px)';
+      img.style.transform = 'scaleX(' + (irany * (d.irany || 1)) + ')';
+    }
+    rajzol();
+    lefoglal(el, 14000);
+    // 1) előbukkan
+    lejatsz(d.seb > 100 ? 450 : 1100, function (p) { y = (h + 4) * (1 - kiFut(p)) + 2; rajzol(); }, function () {
+      // 2) körülnéz
+      lejatsz(700, function (p) { img.style.rotate = (Math.sin(p * Math.PI * 2) * 5) + 'deg'; }, function () {
+        img.style.rotate = '0deg';
+        // 3) végigszalad (mókus: szökellve, sün: totyogva)
+        var ido = Math.abs(x1 - x0) / d.seb * 1000;
+        lejatsz(ido, function (p) {
+          x = x0 + (x1 - x0) * konnyit(p);
+          var lep = p * ido / 1000 * (d.seb > 100 ? 3.2 : 2.4);
+          rajzol(Math.abs(Math.sin(lep * Math.PI)) * d.ugras);
+        }, function () {
+          // 4) megáll, majd visszabújik a doboz mögé
+          setTimeout(function () {
+            lejatsz(d.seb > 100 ? 400 : 1000, function (p) { y = 2 + (h + 6) * (p * p); rajzol(); }, function () { abl.remove(); });
+          }, rnd(500, 1300));
+        });
+      });
+    });
+  }
+
   function ulLetrehoz() {
     var t = aktivLakok; if (!t) return;
     var nevek = elerheto(t.ul); if (!nevek.length) return;
     if (document.querySelectorAll('.rcx-lako').length >= (window.innerWidth < 700 ? 1 : 3)) return;
-    var celok = lathatoCelok(); if (!celok.length) return;
-    var el = valaszt(celok), nev = valaszt(nevek), d = LAKO[nev];
-    var mobilSz = window.innerWidth < 700 ? 0.75 : 1, w = Math.round(d.w * mobilSz * rnd(0.9, 1.1));
-    var cs = getComputedStyle(el); if (cs.position === 'static') el.style.position = 'relative';
-    var hely = valaszt(['bal', 'jobb', 'tetej']), img = document.createElement('img');
-    img.src = lakoUrl(nev); img.alt = ''; img.setAttribute('aria-hidden', 'true');
-    img.className = 'rcx-lako rcx-m-' + d.mozg;
-    var tukor = Math.random() < 0.5 ? -1 : 1;
-    img.style.width = w + 'px';
-    img.style.setProperty('--tk', tukor);
-    if (hely === 'bal') { img.style.left = (-w * 0.3) + 'px'; img.style.top = (-w * 0.62) + 'px'; }
-    else if (hely === 'jobb') { img.style.right = (-w * 0.3) + 'px'; img.style.top = (-w * 0.62) + 'px'; }
-    else { img.style.left = rnd(15, 70) + '%'; img.style.top = (-w * 0.72) + 'px'; }
-    // érkezés: távolról, nagyobb méretből „leszáll” – távozás: elrepül és elhalványul
-    var tavol = (Math.random() < 0.5 ? -1 : 1) * rnd(120, 260);
-    img.animate([{ transform: 'translate(' + tavol + 'px,-160px) scale(1.8)', opacity: 0 }, { transform: 'translate(0,0) scale(1)', opacity: 1 }],
-      { duration: 1400, easing: 'cubic-bezier(.2,.7,.2,1)' });
-    el.appendChild(img);
-    setTimeout(function () {
-      var a = img.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: 'translate(' + (-tavol) + 'px,-220px) scale(.35)', opacity: 0 }],
-        { duration: 1600, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' });
-      a.onfinish = function () { img.remove(); };
-    }, rnd(7000, 15000));
+    var nev = valaszt(nevek), d = LAKO[nev];
+    var celok = lathatoCelok(d.tip === 'futo' ? Math.max(200, d.w * 3) : d.tip === 'sarok' ? 90 : 60); if (!celok.length) return;
+    var el = valaszt(celok);
+    ({ ul: ul, targy: targy, log: log, sarok: sarok, futo: futoLeny }[d.tip] || ul)(el, nev);
   }
-  // Átrepülő lény: mélységben mozog – kicsi = távol, a kártyák mögött; nagy = közel, előttük
+
+  // Átrepülő lény: sima, véletlenszerű pályán (zajból számolt ív), a menetirányba néz;
+  // a lepke szárnyát csukja-nyitja és néha vitorlázik, a madár csapkod és siklik, a rovar cikázik.
+  // Mélység: kicsi = távol, a dobozok mögött; nagy = közel, előttük.
   function repuloLetrehoz() {
     var t = aktivLakok; if (!t) return;
     var nevek = elerheto(t.repul); if (!nevek.length) return;
     if (document.querySelectorAll('.rcx-repulo').length >= 2) return;
-    var nev = valaszt(nevek), d = LAKO[nev], W = window.innerWidth, H = window.innerHeight;
-    var img = document.createElement('img');
-    img.src = lakoUrl(nev); img.alt = ''; img.setAttribute('aria-hidden', 'true');
-    img.className = 'rcx-repulo rcx-m-' + d.mozg; img.style.width = d.w + 'px';
-    document.body.appendChild(img);
-    var balrol = Math.random() < 0.5, x0 = balrol ? -120 : W + 120, x1 = balrol ? W + 120 : -120;
-    var y0 = rnd(H * 0.15, H * 0.8), y1 = rnd(H * 0.1, H * 0.85), hossz = rnd(9000, 16000), kezd = performance.now();
-    var mely0 = rnd(0, 6.28), hullam = rnd(30, 90);
-    img.style.setProperty('--tk', balrol ? -1 : 1);
+    var nev = valaszt(nevek), d = LAKO[nev], W = window.innerWidth, H = window.innerHeight, fajta = d.repul;
+    var w = d.w * (W < 700 ? 0.75 : 1), doboz = document.createElement('div'); doboz.className = 'rcx-repulo';
+    doboz.style.width = w + 'px'; doboz.style.height = Math.round(w * arany(nev)) + 'px';
+    var img = kepElem(nev, w); doboz.appendChild(img); document.body.appendChild(doboz);
+    var balrol = Math.random() < 0.5, irany0 = balrol ? 1 : -1;
+    var seb = fajta === 'madar' ? rnd(130, 190) : fajta === 'sepru' ? rnd(150, 210) : fajta === 'lepke' ? rnd(45, 75) : rnd(60, 110); // px/s
+    var zx = zajMag(), zy = zajMag(), zm = zajMag(), y0 = rnd(H * 0.2, H * 0.7);
+    var ax = fajta === 'lepke' ? 90 : fajta === 'rovar' ? 70 : 40, ay = fajta === 'lepke' ? 110 : fajta === 'rovar' ? 60 : 70;
+    var t0 = performance.now(), elozo = t0, fazis = 0, nez = irany0, csapSeb = 1, kovValt = t0 + rnd(1500, 3500), sikl = false, regiX = null;
     (function lep(most) {
-      var p = (most - kezd) / hossz; if (p >= 1 || !img.isConnected) { img.remove(); return; }
-      // mélység: 0.35 (távol) … 1.6 (közel); közel előre kerül, távol a kártyák mögé
-      var m = 0.5 + 0.5 * Math.sin(mely0 + p * 6.28 * 0.8), sk = 0.35 + m * 1.25;
-      var x = x0 + (x1 - x0) * p, y = y0 + (y1 - y0) * p + Math.sin(p * 12) * hullam * 0.4;
-      img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + sk.toFixed(3) + ')';
-      img.style.zIndex = sk > 1 ? 56 : -1;
-      img.style.filter = 'blur(' + (sk < 0.6 ? (0.6 - sk) * 4 : sk > 1.3 ? (sk - 1.3) * 3 : 0).toFixed(2) + 'px) drop-shadow(0 ' + (6 * sk).toFixed(1) + 'px ' + (8 * sk).toFixed(1) + 'px rgba(15,23,42,.25))';
-      img.style.opacity = Math.min(1, p * 8, (1 - p) * 8).toFixed(2);
+      if (!doboz.isConnected) return;
+      var t = (most - t0) / 1000, dt = Math.min(0.05, (most - elozo) / 1000); elozo = most;
+      var x = (balrol ? -w : W + w) + irany0 * seb * t + zaj(t, zx) * ax;
+      var y = y0 + zaj(t, zy) * ay;
+      if (fajta === 'rovar') { x += Math.sin(t * 23) * 2.5; y += Math.sin(t * 31) * 2; }
+      // menetirány: a vízszintes elmozdulás előjele, simított fordulással
+      if (regiX !== null && Math.abs(x - regiX) > 0.4) nez += ((x > regiX ? 1 : -1) - nez) * Math.min(1, dt * 7);
+      regiX = x;
+      // szárnymozgás: csapkodás és siklás/vitorlázás váltakozva
+      if (most > kovValt) { sikl = fajta !== 'rovar' && Math.random() < (fajta === 'madar' ? 0.4 : 0.3); kovValt = most + (sikl ? rnd(500, 1300) : rnd(1400, 3200)); }
+      var frek = fajta === 'lepke' ? 7 : fajta === 'madar' ? (d.csapas || 6) : fajta === 'sepru' ? 0 : 0;
+      csapSeb += ((sikl ? 0 : 1) - csapSeb) * Math.min(1, dt * 5);
+      fazis += dt * frek * 6.28 * Math.max(0.15, csapSeb);
+      var sx = 1, sy = 1, bob = 0, dol = 0;
+      if (fajta === 'lepke') { sx = sikl ? 0.95 : 0.22 + 0.78 * Math.abs(Math.cos(fazis)); bob = Math.sin(fazis) * 4 * csapSeb; }
+      else if (fajta === 'madar') { var c = Math.cos(fazis); sy = 1 - (1 - c) * 0.17 * csapSeb; bob = Math.sin(fazis) * 5 * csapSeb; dol = -Math.cos(t * 1.3) * 6; }
+      else if (fajta === 'sepru') { bob = Math.sin(t * 2.4) * 6; dol = Math.sin(t * 1.1) * 7; }
+      // mélység: lassan változik; közel előre, távol a dobozok mögé
+      var m = 0.5 + 0.5 * zaj(t * 0.6, zm), sk = 0.45 + m * 1.05;
+      var lat = Math.min(1, t * 2, (balrol ? (W + w - x) : (x + w)) / 160);
+      doboz.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (y + bob).toFixed(1) + 'px) scale(' + sk.toFixed(3) + ') rotate(' + (dol * nez).toFixed(1) + 'deg)';
+      img.style.transform = 'scale(' + (nez * (d.irany || 1) * sx).toFixed(3) + ',' + sy.toFixed(3) + ')';
+      doboz.style.zIndex = sk > 1 ? 56 : -1;
+      doboz.style.filter = 'blur(' + (sk < 0.6 ? (0.6 - sk) * 3 : 0).toFixed(2) + 'px) drop-shadow(0 ' + (8 * sk).toFixed(1) + 'px ' + (10 * sk).toFixed(1) + 'px rgba(15,23,42,.22))';
+      doboz.style.opacity = Math.max(0, lat).toFixed(2);
+      if ((balrol && x > W + w * 2) || (!balrol && x < -w * 2) || t > 40) { doboz.remove(); return; }
       requestAnimationFrame(lep);
-    })(kezd);
+    })(t0);
   }
   function lakokIndit(kulcs) {
     clearInterval(lakoIdo); clearInterval(repuloIdo); lakoIdo = repuloIdo = null;
@@ -625,11 +871,13 @@
     var t = kulcs && TEMA[kulcs] && TEMA[kulcs].lakok;
     aktivLakok = t || null;
     if (!t || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    lakoBetolt((t.ul || []).concat(t.repul || []), null);
+    lakoBetolt((t.ul || []).concat(t.repul || []));
     setTimeout(ulLetrehoz, 1500); setTimeout(repuloLetrehoz, 4000);
     lakoIdo = setInterval(function () { if (!document.hidden) ulLetrehoz(); }, 4500);
     repuloIdo = setInterval(function () { if (!document.hidden && Math.random() < 0.6) repuloLetrehoz(); }, 9000);
   }
+  // átméretezéskor a dobozokhoz kötött lények eltűnnek (újak a megfelelő helyre érkeznek)
+  window.addEventListener('resize', function () { document.querySelectorAll('.rcx-lakoreteg .rcx-lako').forEach(function (e) { e.remove(); }); });
 
   var hatter, elo, tuz = null, futo = null, aktivTema = null, W = 0, H = 0;
   function meretez() {
@@ -784,7 +1032,11 @@
       var pre = new Image();
       pre.onload = function () { k.style.backgroundImage = 'url("' + u + '")'; k.setAttribute('data-url', url); k.classList.toggle('rcx-sajat-ejjel', sajat); k.style.opacity = '1'; };
       // nincs saját éjszakai kép: a nappali kép sötétítve
-      pre.onerror = function () { if (sajat) betolt(nappali, false); };
+      // nincs saját éjszakai kép: a nappali sötétítve; nincs saját nappali kép: a téma tartalék képe
+      pre.onerror = function () {
+        if (sajat) betolt(nappali, false);
+        else if (t.tartalek && u.indexOf('bg-' + t.tartalek) < 0) betolt(ALAP + 'assets/img/season/bg-' + t.tartalek + mobil + '.webp', false);
+      };
       pre.src = u;
     };
     betolt(url, ejjel);

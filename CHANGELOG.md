@@ -4,6 +4,14 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 és minden alverzió mellé rövid leírás kerül arról, melyik módosítási feladathoz tartozik.
 A verzió, az ág és a commit a footerben is látszik.
 
+## v1.16.0 – Természetes mozgású lények, háttérre érkezés, sapka és csizma
+- A repülő lények sima, véletlenszerű (zajból számolt) pályán mozognak, a menetirányba fordulnak; a madár csapkod és siklik, a lepke szárnyat nyit-csuk, néha vitorlázik. Mélység: távol kicsik, a dobozok mögött; közel nagyok, előttük.
+- Az ülő lények előbb a háttérképen (a kép szélén) pihennek meg, onnan átrepülnek egy doboz felső peremére, ott üldögélnek (biccent, fordul, ugrik, a katica mászik), majd visszarepülnek a háttérbe – ugyanarra vagy a másik oldalra – és onnan el. Soha nem kerülnek dobozon belülre.
+- Mókus és sün: a doboz mögül bukkan fel, végigszalad a tetején, és visszabújik.
+- Mikulássapka a dobozok felső sarkára száll, alatta kis csizma lóg és leng; a gömbdísz és a kokárda zsinóron leng.
+- Halloween: denevérek, faragott tökök; a boszorkány a következő képgenerálással érkezik.
+- Augusztus 20. és október 23.: amíg a saját háttér elkészül, nyári/őszi tartalék háttér.
+
 ## v1.15.0 – Valódi fotós lények, levelek, szirmok és új ünnepi hátterek
 - 30 valószerű, kivágott lény és tárgy (madarak, lepkék, katica, mókus, sün, nyuszi, tojás, mikulássapka, kokárda, virágok stb.) a kártyákon és repülve (assets/img/season/lako-*.webp), Banana (Gemini) generálással, magenta háttérről kulcsolva.
 - A hulló falevelek, szirmok és a húsvéti tojások valódi fotós sprite-ok lettek a rajzolt formák helyett; kevesebb, de nagyobb elem.
