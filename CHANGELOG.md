@@ -4,6 +4,12 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 és minden alverzió mellé rövid leírás kerül arról, melyik módosítási feladathoz tartozik.
 A verzió, az ág és a commit a footerben is látszik.
 
+## v1.16.1 – Élő mozgású sün, nyuszi; élettelen képek kivonva
+- Sün: apró, totyogó léptek, ringó test, változó tempó, meg-megáll szimatolni, néha megfordul.
+- Nyuszi: valódi szökkenések – guggol, ívben elrugaszkodik, előre dől, puhán érkezik, közben körülnéz.
+- Futó képkockák (lako-<név>-f1/-f2) fogadása: ha elkészülnek, lépésenként cserélődnek.
+- Az ágon ülő madarak, a felülnézeti katica és a diót tartó mókus addig nem jelennek meg, amíg az ág nélküli, szárnycsapásos, oldalnézetes, futó képkockák el nem készülnek (következő képgenerálás).
+
 ## v1.16.0 – Természetes mozgású lények, háttérre érkezés, sapka és csizma
 - A repülő lények sima, véletlenszerű (zajból számolt) pályán mozognak, a menetirányba fordulnak; a madár csapkod és siklik, a lepke szárnyat nyit-csuk, néha vitorlázik. Mélység: távol kicsik, a dobozok mögött; közel nagyok, előttük.
 - Az ülő lények előbb a háttérképen (a kép szélén) pihennek meg, onnan átrepülnek egy doboz felső peremére, ott üldögélnek (biccent, fordul, ugrik, a katica mászik), majd visszarepülnek a háttérbe – ugyanarra vagy a másik oldalra – és onnan el. Soha nem kerülnek dobozon belülre.

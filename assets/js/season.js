@@ -543,11 +543,11 @@
   // repul: lepke = felülnézeti szárnycsukás | madar = oldalnézeti szárnycsapás | rovar = zümmögő, cikázó
   // irany: a fotó merre néz (1 = jobbra, -1 = balra)
   var LAKO = {
-    vorosbegy: { w: 54, tip: 'ul', madar: 1 }, sufi: { w: 52, tip: 'ul', madar: 1 }, cinege: { w: 48, tip: 'ul', madar: 1 },
-    katica: { w: 24, tip: 'ul', maszik: 1 }, pillango: { w: 58, tip: 'ul', repul: 'lepke' }, citromlepke: { w: 52, tip: 'ul', repul: 'lepke' },
+    vorosbegy: { w: 54, tip: 'ul', madar: 1, kell: ['-r1', '-r2'] }, sufi: { w: 52, tip: 'ul', madar: 1, kell: ['-r1', '-r2'] }, cinege: { w: 48, tip: 'ul', madar: 1, kell: ['-r1', '-r2'] },
+    katica: { w: 30, tip: 'ul', maszik: 1, kell: ['-r1', '-r2'] }, pillango: { w: 58, tip: 'ul', repul: 'lepke' }, citromlepke: { w: 52, tip: 'ul', repul: 'lepke' },
     meh: { w: 36, tip: 'ul', repul: 'rovar' }, szitakoto: { w: 76, tip: 'ul', repul: 'rovar' },
-    mokus: { w: 74, tip: 'futo', irany: -1, seb: 300, ugras: 12 }, sun: { w: 62, tip: 'futo', seb: 55, ugras: 1.5 },
-    nyuszi: { w: 72, tip: 'futo', seb: 150, ugras: 24 }, malac: { w: 58, tip: 'targy' }, lohere: { w: 38, tip: 'targy', ring: 1 },
+    mokus: { w: 74, tip: 'futo', irany: -1, seb: 300, ugras: 12, kocka: 1, kell: ['-f1', '-f2'] }, sun: { w: 62, tip: 'futo', seb: 48, ugras: 1.2, kocka: 1 },
+    nyuszi: { w: 72, tip: 'futo', seb: 220, ugras: 16, kocka: 1 }, malac: { w: 58, tip: 'targy' }, lohere: { w: 38, tip: 'targy', ring: 1 },
     tojas: { w: 34, tip: 'targy' }, mikulassapka: { w: 78, tip: 'sarok', par: 'csizma' }, csizma: { w: 40, tip: 'log' },
     gomb: { w: 34, tip: 'log' }, rozsa: { w: 54, tip: 'targy', ring: 1 }, tulipan: { w: 40, tip: 'targy', ring: 1 },
     gyongyvirag: { w: 50, tip: 'targy', ring: 1 }, bazsarozsa: { w: 60, tip: 'targy', ring: 1 }, kokarda: { w: 44, tip: 'log' },
@@ -564,10 +564,12 @@
       LAKO_OK[n] = false;
       var i = new Image(); i.onload = function () { LAKO_OK[n] = true; }; i.src = lakoUrl(n); LAKO_KEP[n] = i;
       if (LAKO[n].par) lakoBetolt([LAKO[n].par]);
-      if (LAKO[n].madar) ['-r1', '-r2'].forEach(function (x) { var j = new Image(); j.onload = function () { LAKO_OK[n + x] = true; }; j.src = lakoUrl(n + x); });
+      var extra = (LAKO[n].madar || LAKO[n].kell ? ['-r1', '-r2'] : []).concat(LAKO[n].kocka ? ['-f1', '-f2'] : []);
+      extra.forEach(function (x) { var j = new Image(); j.onload = function () { LAKO_OK[n + x] = true; }; j.src = lakoUrl(n + x); });
     });
   }
-  function elerheto(lista) { return (lista || []).filter(function (n) { return LAKO_OK[n] && LAKO[n]; }); }
+  // a „kell” képkockák (pl. szárnycsapás, oldalnézet) nélkül a lény inkább nem jelenik meg, mint hogy élettelen legyen
+  function elerheto(lista) { return (lista || []).filter(function (n) { return LAKO_OK[n] && LAKO[n] && (LAKO[n].kell || []).every(function (k) { return LAKO_OK[n + k]; }); }); }
   function arany(nev) { var k = LAKO_KEP[nev]; return k && k.naturalWidth ? k.naturalHeight / k.naturalWidth : 1; }
 
   // segédek: simítás, véletlen, animáció
@@ -776,36 +778,69 @@
   // Egy, a doboz felső pereme fölé tett, alul vágott „ablak” adja a mögötte-hatást.
   function futoLeny(el, nev) {
     var d = LAKO[nev], mobil = window.innerWidth < 700, w = Math.round(d.w * (mobil ? 0.8 : 1)), h = Math.round(w * arany(nev));
-    var r = dokRect(el), abl = document.createElement('div'); abl.className = 'rcx-lako rcx-ablak';
-    abl.style.cssText += 'left:' + r.x + 'px;top:' + (r.y - h - 14) + 'px;width:' + r.w + 'px;height:' + (h + 16) + 'px';
+    var r = dokRect(el), ugro = d.seb > 100, magas = h + (ugro ? 34 : 10);
+    var abl = document.createElement('div'); abl.className = 'rcx-lako rcx-ablak';
+    abl.style.cssText += 'left:' + r.x + 'px;top:' + (r.y - magas + 2) + 'px;width:' + r.w + 'px;height:' + (magas + 2) + 'px';
     var test = document.createElement('div'); test.className = 'rcx-futotest'; test.style.width = w + 'px'; test.style.height = h + 'px';
-    var img = kepElem(nev, w); test.appendChild(img); abl.appendChild(test); lakoReteg().appendChild(abl);
-    var balrol = Math.random() < 0.5, x0 = balrol ? r.w * 0.08 : r.w * 0.92 - w, x1 = balrol ? r.w * 0.92 - w : r.w * 0.08;
-    var irany = balrol ? 1 : -1, x = x0, y = h + 4;
-    function rajzol(ugr) {
-      test.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (y - (ugr || 0)).toFixed(1) + 'px)';
-      img.style.transform = 'scaleX(' + (irany * (d.irany || 1)) + ')';
+    var img = kepElem(nev, w); img.style.transformOrigin = '50% 96%'; test.appendChild(img); abl.appendChild(test); lakoReteg().appendChild(abl);
+    // futó képkockák (lako-<név>-f1/-f2), ha már elkészültek: f1 = elrugaszkodás/lépés, f2 = repülő fázis/másik lépés
+    var kocka = { alap: img.src, f1: LAKO_OK[nev + '-f1'] && lakoUrl(nev + '-f1'), f2: LAKO_OK[nev + '-f2'] && lakoUrl(nev + '-f2') };
+    function fazis(k) { var u = kocka[k] || kocka.alap; if (img.src !== u) img.src = u; }
+    var balrol = Math.random() < 0.5, x0 = balrol ? r.w * 0.06 : r.w * 0.94 - w, x1 = balrol ? r.w * 0.94 - w : r.w * 0.06;
+    var irany = balrol ? 1 : -1, x = x0, y = magas, emel = 0, sx = 1, sy = 1, dol = 0;
+    function rajzol() {
+      test.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (y - h - emel).toFixed(1) + 'px)';
+      img.style.transform = 'scaleX(' + (irany * (d.irany || 1)) + ') rotate(' + (dol * (d.irany || 1)).toFixed(2) + 'deg) scale(' + sx.toFixed(3) + ',' + sy.toFixed(3) + ')';
     }
-    rajzol();
-    lefoglal(el, 14000);
-    // 1) előbukkan
-    lejatsz(d.seb > 100 ? 450 : 1100, function (p) { y = (h + 4) * (1 - kiFut(p)) + 2; rajzol(); }, function () {
-      // 2) körülnéz
-      lejatsz(700, function (p) { img.style.rotate = (Math.sin(p * Math.PI * 2) * 5) + 'deg'; }, function () {
-        img.style.rotate = '0deg';
-        // 3) végigszalad (mókus: szökellve, sün: totyogva)
-        var ido = Math.abs(x1 - x0) / d.seb * 1000;
-        lejatsz(ido, function (p) {
-          x = x0 + (x1 - x0) * konnyit(p);
-          var lep = p * ido / 1000 * (d.seb > 100 ? 3.2 : 2.4);
-          rajzol(Math.abs(Math.sin(lep * Math.PI)) * d.ugras);
+    rajzol(); lefoglal(el, 30000);
+    function vege() { lejatsz(ugro ? 380 : 900, function (p) { y = magas + (h + 4) * p * p; dol = 0; rajzol(); }, function () { abl.remove(); }); }
+    // körülnéz / szimatol / rágcsál: apró, gyors, szabálytalan fejmozgás, közben néha megfordul
+    function pihen(kesz) {
+      var ms = rnd(500, 1400), mod = Math.random(), f = zajMag();
+      lejatsz(ms, function (p) {
+        var t = p * ms / 1000;
+        if (mod < 0.4) { dol = zaj(t * 3, f) * 7; sy = 1 + zaj(t * 2, f) * 0.02; }            // körülnéz
+        else if (mod < 0.75) { dol = -4 + Math.sin(t * 38) * 1.4; sy = 1 + Math.sin(t * 38) * 0.012; } // szimatol / rágcsál
+        else { dol = 0; sy = 1 + Math.sin(t * 6) * 0.025; sx = 1 - Math.sin(t * 6) * 0.015; }   // lélegzik, figyel
+        rajzol();
+      }, function () { dol = 0; sx = sy = 1; rajzol(); if (Math.random() < 0.18) { irany *= -1; rajzol(); setTimeout(function () { irany *= -1; rajzol(); kesz(); }, rnd(350, 700)); } else kesz(); });
+    }
+    // mókus/nyuszi: valódi szökkenések – guggol, elrugaszkodik ívben (előre dől, megnyúlik), puhán érkezik
+    function szokken() {
+      var hatra = (x1 - x) * irany; if (hatra < 8) return pihen(vege);
+      var tav = Math.min(hatra, rnd(55, 115)), xa = x, mag = d.ugras * rnd(1.4, 2.2), lmS = tav / d.seb * 1000 + 160;
+      fazis('f1');
+      lejatsz(110, function (p) { sy = 1 - 0.12 * p; sx = 1 + 0.06 * p; dol = 4 * p; rajzol(); }, function () {
+        fazis('f2');
+        lejatsz(lmS, function (p) {
+          x = xa + irany * tav * p; emel = Math.sin(p * Math.PI) * mag;
+          sy = 1 + 0.08 * Math.sin(p * Math.PI); sx = 1 - 0.04 * Math.sin(p * Math.PI); dol = -14 + 26 * p; rajzol();
         }, function () {
-          // 4) megáll, majd visszabújik a doboz mögé
-          setTimeout(function () {
-            lejatsz(d.seb > 100 ? 400 : 1000, function (p) { y = 2 + (h + 6) * (p * p); rajzol(); }, function () { abl.remove(); });
-          }, rnd(500, 1300));
+          emel = 0; fazis('f1');
+          lejatsz(130, function (p) { var q = Math.sin(p * Math.PI); sy = 1 - 0.1 * q; sx = 1 + 0.05 * q; dol = 10 * (1 - p); rajzol(); }, function () {
+            fazis('alap'); sx = sy = 1; dol = 0; rajzol();
+            if (Math.random() < 0.35) pihen(szokken); else setTimeout(szokken, rnd(60, 220));
+          });
         });
       });
+    }
+    // sün: totyogó, apró léptek – ringó test, változó tempó, meg-megáll szimatolni
+    function totyog() {
+      var hatra = (x1 - x) * irany; if (hatra < 6) return pihen(vege);
+      var tav = Math.min(hatra, rnd(40, 110)), xa = x, ms = tav / (d.seb * rnd(0.8, 1.2)) * 1000, f = zajMag();
+      lejatsz(ms, function (p) {
+        var t = p * ms / 1000, lep = t * 7.5;
+        x = xa + irany * tav * p;
+        emel = Math.abs(Math.sin(lep * Math.PI)) * d.ugras;
+        dol = Math.sin(lep * Math.PI) * 2.2 + zaj(t, f) * 1.2;
+        sx = 1 + Math.sin(lep * Math.PI * 2) * 0.018; sy = 1 - Math.sin(lep * Math.PI * 2) * 0.018;
+        fazis(Math.sin(lep * Math.PI) > 0 ? 'f1' : 'f2'); rajzol();
+      }, function () { emel = 0; fazis('alap'); rajzol(); if (Math.random() < 0.5) pihen(totyog); else totyog(); });
+    }
+    // 1) előbukkan a doboz mögül (előbb a fül/orr, aztán az egész), megtorpan, körülnéz
+    y = magas + h + 4; rajzol();
+    lejatsz(ugro ? 520 : 1300, function (p) { var q = p < 0.55 ? kiFut(p / 0.55) * 0.45 : 0.45 + kiFut((p - 0.55) / 0.45) * 0.55; y = magas + (h + 4) * (1 - q); rajzol(); }, function () {
+      y = magas; rajzol(); pihen(ugro ? szokken : totyog);
     });
   }
 
