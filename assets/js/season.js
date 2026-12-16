@@ -217,7 +217,7 @@
     'html[data-napszak="ejjel"] .rcx-mozgas{background:rgba(15,23,42,.7);border-color:rgba(255,255,255,.18);color:#fde68a}',
     'html[data-napszak="ejjel"] .rcx-mozgas[aria-pressed="false"]{color:#64748b}',
     '.rcx-mozgas-lebeg{position:fixed;left:auto;right:100px;top:16px;z-index:1000}',
-    '@media(max-width:420px){.rcx-mozgas{width:34px;height:34px;margin-right:6px}.rcx-mozgas svg{width:17px;height:17px}}',
+    '@media(max-width:420px){.rcx-mozgas{width:32px;height:32px;margin-right:4px}.rcx-mozgas svg{width:16px;height:16px}.rcx-sky-hely:not(.rcx-sky-lebeg){zoom:.82}}',
     'html.rcx-teszt .rcx-mozgas-lebeg{top:auto;bottom:22px;right:168px}',
     'html.rcx-teszt .rcx-sky-lebeg{top:auto;bottom:22px;right:84px}',
     '.rcx-sky{--pad:4px;position:relative;display:block;width:76px;height:40px;padding:0;border:0;border-radius:999px;cursor:pointer;background:transparent}',

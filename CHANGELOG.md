@@ -5,7 +5,7 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 A verzió, az ág és a commit a footerben is látszik.
 
 ## v1.18.1 – Fejléc elfér az animáció kapcsolóval
-- 1024–1279 px között a Kapcsolat gomb csak ikon, kisebb logó (172 px) és menütávolság, hogy a nyelvváltó, az animáció kapcsoló és a nappal/éjjel gomb kiférjen.
+- 1024–1279 px között a Kapcsolat gomb csak ikon, kisebb logó (172 px) és menütávolság; mobilon kisebb logó, sűrűbb fejléc és kicsinyített nappal/éjjel gomb, hogy a menügomb is kiférjen, és hogy a nyelvváltó, az animáció kapcsoló és a nappal/éjjel gomb kiférjen.
 
 ## v1.18.0 – Animáció kapcsoló, valódi csapkodás, kinövő virágok
 - Animáció ki-be kapcsoló a nappal/éjjel gomb mellett: a háttérkép marad, csak a mozgás áll le; a böngésző megjegyzi (élesen is).

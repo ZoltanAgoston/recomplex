@@ -129,9 +129,9 @@ export function header(site, activePath = '/', base = '') {
 
   return `<header class="sticky top-0 z-50 glass-light border-b border-slate-200/70">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="h-[80px] flex items-center justify-between gap-4">
+    <div class="h-[80px] flex items-center justify-between gap-1.5 sm:gap-4">
       <a href="${attr(base)}" class="flex items-center gap-2.5 shrink-0">
-        <img src="${attr(base)}assets/img/original-company-logo.png" alt="ReComplex Kft." class="w-[190px] sm:w-[248px] lg:w-[172px] xl:w-[248px] h-[68px] object-contain">
+        <img src="${attr(base)}assets/img/original-company-logo.png" alt="ReComplex Kft." class="w-[138px] min-[400px]:w-[170px] sm:w-[248px] lg:w-[172px] xl:w-[248px] h-[68px] object-contain">
       </a>
       <nav class="hidden lg:flex items-center gap-2.5 xl:gap-4 text-sm">${nav}</nav>
       <div class="hidden lg:flex items-center gap-3">
@@ -139,7 +139,7 @@ export function header(site, activePath = '/', base = '') {
       </div>
       ${nyelvValto(site, activePath, base)}
       <span data-rcx-sky class="shrink-0"></span>
-      <button onclick="toggleMobileMenu()" class="lg:hidden text-slate-600 p-2 text-xl"><i class="fa-solid fa-bars" id="menu-icon"></i></button>
+      <button onclick="toggleMobileMenu()" class="lg:hidden text-slate-600 p-1.5 sm:p-2 text-xl"><i class="fa-solid fa-bars" id="menu-icon"></i></button>
     </div>
     <div class="hidden md:flex items-center gap-2.5 overflow-x-auto pb-3 -mx-1 px-1">${bar}</div>
   </div>
