@@ -131,9 +131,9 @@ export function header(site, activePath = '/', base = '') {
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="h-[80px] flex items-center justify-between gap-4">
       <a href="${attr(base)}" class="flex items-center gap-2.5 shrink-0">
-        <img src="${attr(base)}assets/img/original-company-logo.png" alt="ReComplex Kft." class="w-[190px] sm:w-[248px] lg:w-[200px] xl:w-[248px] h-[68px] object-contain">
+        <img src="${attr(base)}assets/img/original-company-logo.png" alt="ReComplex Kft." class="w-[190px] sm:w-[248px] lg:w-[172px] xl:w-[248px] h-[68px] object-contain">
       </a>
-      <nav class="hidden lg:flex items-center gap-3 xl:gap-4 text-sm">${nav}</nav>
+      <nav class="hidden lg:flex items-center gap-2.5 xl:gap-4 text-sm">${nav}</nav>
       <div class="hidden lg:flex items-center gap-3">
         <a href="mailto:${attr(site.email)}" class="bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white text-sm font-semibold px-3 xl:px-5 py-2.5 rounded-xl shadow-lg shadow-blue-500/20 transition-all flex items-center gap-2" aria-label="Kapcsolat"><i class="fa-solid fa-envelope"></i><span class="hidden xl:inline">Kapcsolat</span></a>
       </div>
