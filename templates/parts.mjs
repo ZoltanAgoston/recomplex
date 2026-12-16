@@ -226,7 +226,7 @@ export function footer(site, base = '') {
   </div>
 </footer>
 <script>
-function toggleMobileMenu(){const m=document.getElementById('mobile-menu'),h=document.getElementById('mobile-menu-hatter'),g=document.getElementById('menu-gomb'),i=document.getElementById('menu-icon');const nyit=m.classList.contains('hidden');m.classList.toggle('hidden',!nyit);if(h)h.classList.toggle('hidden',!nyit);if(g)g.setAttribute('aria-expanded',nyit);i.className=nyit?"fa-solid fa-xmark":"fa-solid fa-bars";}
+function toggleMobileMenu(){const m=document.getElementById('mobile-menu'),h=document.getElementById('mobile-menu-hatter'),g=document.getElementById('menu-gomb'),i=document.getElementById('menu-icon');const nyit=m.classList.contains('hidden');m.classList.toggle('hidden',!nyit);if(h)h.classList.toggle('hidden',!nyit);if(g)g.setAttribute('aria-expanded',nyit);document.documentElement.classList.toggle('rcx-menu-nyitva',nyit);document.body.style.overflow=nyit?'hidden':'';i.className=nyit?"fa-solid fa-xmark":"fa-solid fa-bars";}
 </script>`;
 }
 

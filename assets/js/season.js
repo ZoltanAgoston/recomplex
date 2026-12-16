@@ -280,6 +280,13 @@
     'html[data-napszak=ejjel] .text-slate-700,html[data-napszak=ejjel] .text-slate-600{color:#cbd5e1!important}',
     'html[data-napszak=ejjel] .text-slate-500,html[data-napszak=ejjel] .text-slate-400{color:#94a3b8!important}',
     'html[data-napszak=ejjel] [class*=border-slate-1],html[data-napszak=ejjel] [class*=border-slate-2]{border-color:rgba(255,255,255,.12)!important}',
+    // mobil menü: éjjel is tömör, jól elváló panel
+    'html[data-napszak=ejjel] .rcx-mmenu{background:#0f172a!important;border-color:rgba(255,255,255,.14)!important;box-shadow:0 24px 60px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06)!important}',
+    'html[data-napszak=ejjel] .rcx-mmenu .bg-slate-50{background:#111c33!important;border-color:rgba(255,255,255,.1)!important}',
+    'html[data-napszak=ejjel] .rcx-mmenu .bg-slate-50 a.bg-white{background:#1e293b!important;border-color:rgba(255,255,255,.12)!important}',
+    'html[data-napszak=ejjel] .rcx-mmenu nav a{border-color:rgba(255,255,255,.08)!important;color:#f1f5f9!important}',
+    'html[data-napszak=ejjel] #menu-gomb{background:rgba(15,23,42,.7)!important;border-color:rgba(255,255,255,.18)!important;color:#f1f5f9!important}',
+    'html.rcx-menu-nyitva .rcx-anim,html.rcx-menu-nyitva .rcx-lako,html.rcx-menu-nyitva .rcx-repulo,html.rcx-menu-nyitva .rcx-lakoreteg{visibility:hidden!important}',
     'html[data-napszak=ejjel] header.sticky{background:rgba(8,12,28,.7)!important;border-color:rgba(255,255,255,.08)!important}',
     // a sötét logó éjjel világos üveglapot kap, hogy olvasható maradjon
     'html[data-napszak=ejjel] header img[src*="original-company-logo"]{background:rgba(255,255,255,.88);border-radius:14px;padding:4px 10px;box-shadow:0 0 22px -6px rgba(255,255,255,.5)}',
