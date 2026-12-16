@@ -32,7 +32,7 @@
     h1, h2, h3 { overflow-wrap:anywhere; hyphens:auto; }
     /* Mobil lenyíló menü: tömör, jól elváló panel (szándékosan nem üveghatású) */
     #mobile-menu:not(.hidden) .rcx-mmenu { animation:rcxMenuBe .22s ease-out; }
-    @keyframes rcxMenuBe { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:none; } }
+    @keyframes rcxMenuBe { from { transform:translateY(-10px); } to { transform:none; } }
     .rcx-mmenu { background:#ffffff; border:1px solid #cbd5e1; border-radius:18px; overflow:hidden; overflow-y:auto; max-height:calc(100vh - 100px); max-height:calc(100dvh - 100px); box-shadow:0 24px 60px -12px rgba(15,23,42,.45),0 0 0 1px rgba(15,23,42,.04); }
     .rcx-mmenu-pont { color:#1e293b; border-bottom:1px solid #eef2f7; border-radius:12px; }
     .rcx-mmenu-pont:last-child { border-bottom:0; }
@@ -143,7 +143,7 @@
       <span class="leading-tight"><span class="block text-sm font-bold">Departify</span><span class="block text-[11px] text-slate-400">Business OS</span></span>
     </a></div>
   </div>
-  <div id="mobile-menu-hatter" class="hidden lg:hidden absolute left-0 right-0 top-full h-[100dvh] bg-slate-900/45 z-40" onclick="toggleMobileMenu()"></div>
+  <div id="mobile-menu-hatter" class="hidden lg:hidden absolute left-0 right-0 top-full h-[100dvh] bg-slate-900/60 z-40" onclick="toggleMobileMenu()"></div>
   <div id="mobile-menu" class="hidden lg:hidden absolute left-0 right-0 top-full z-50 px-3 pt-2">
     <div class="rcx-mmenu">
       <div class="h-1 bg-gradient-to-r from-blue-600 via-violet-600 to-orange-500"></div>
@@ -367,7 +367,7 @@
       <div class="flex flex-wrap items-center justify-center gap-2 text-[10px] font-mono">
         <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">VERSION:</span> <span class="text-orange-400">v1.18.3</span></span>
         <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">BRANCH:</span> <span class="text-sky-400">preview</span></span>
-        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">COMMIT:</span> <span class="text-emerald-400">48c913f</span></span>
+        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">COMMIT:</span> <span class="text-emerald-400">d1bdf48</span></span>
       </div>
     </div>
   </div>

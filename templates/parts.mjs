@@ -51,7 +51,7 @@ export function head(site, { title, description, path, base = '' }) {
     h1, h2, h3 { overflow-wrap:anywhere; hyphens:auto; }
     /* Mobil lenyíló menü: tömör, jól elváló panel (szándékosan nem üveghatású) */
     #mobile-menu:not(.hidden) .rcx-mmenu { animation:rcxMenuBe .22s ease-out; }
-    @keyframes rcxMenuBe { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:none; } }
+    @keyframes rcxMenuBe { from { transform:translateY(-10px); } to { transform:none; } }
     .rcx-mmenu { background:#ffffff; border:1px solid #cbd5e1; border-radius:18px; overflow:hidden; overflow-y:auto; max-height:calc(100vh - 100px); max-height:calc(100dvh - 100px); box-shadow:0 24px 60px -12px rgba(15,23,42,.45),0 0 0 1px rgba(15,23,42,.04); }
     .rcx-mmenu-pont { color:#1e293b; border-bottom:1px solid #eef2f7; border-radius:12px; }
     .rcx-mmenu-pont:last-child { border-bottom:0; }
@@ -153,7 +153,7 @@ export function header(site, activePath = '/', base = '') {
     </div>
     <div class="hidden md:flex items-center gap-2.5 overflow-x-auto pb-3 -mx-1 px-1">${bar}</div>
   </div>
-  <div id="mobile-menu-hatter" class="hidden lg:hidden absolute left-0 right-0 top-full h-[100dvh] bg-slate-900/45 z-40" onclick="toggleMobileMenu()"></div>
+  <div id="mobile-menu-hatter" class="hidden lg:hidden absolute left-0 right-0 top-full h-[100dvh] bg-slate-900/60 z-40" onclick="toggleMobileMenu()"></div>
   <div id="mobile-menu" class="hidden lg:hidden absolute left-0 right-0 top-full z-50 px-3 pt-2">
     <div class="rcx-mmenu">
       <div class="h-1 bg-gradient-to-r from-blue-600 via-violet-600 to-orange-500"></div>

@@ -5,7 +5,7 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 A verzió, az ág és a commit a footerben is látszik.
 
 ## v1.18.3 – Mobil menü és kapcsolók javítása, ritkább lények
-- Mobil menü: saját, tömör (nem üveghatású) panel – az általános üveghatás miatt első nyitáskor szinte átlátszó volt. Finom lenyíló animáció.
+- Mobil menü: saját, tömör (nem üveghatású) panel – az általános üveghatás miatt első nyitáskor szinte átlátszó volt. Finom lenyíló mozgás (átlátszóság nélkül), sötétebb háttér alatta.
 - Mobilon a nappal/éjjel kapcsoló nem kicsinyített (a kicsinyítés szétszedte), a hely a logóból jön.
 - Ritkább lények: ülő lény kb. 9 mp-enként 60% eséllyel, egyszerre legfeljebb kettő (mobilon egy); repülő kb. 15 mp-enként 45% eséllyel.
 
