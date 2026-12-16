@@ -130,8 +130,8 @@ export function header(site, activePath = '/', base = '') {
   return `<header class="sticky top-0 z-50 glass-light border-b border-slate-200/70">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="h-[80px] flex items-center justify-between gap-1.5 sm:gap-4">
-      <a href="${attr(base)}" class="flex items-center gap-2.5 shrink-0">
-        <img src="${attr(base)}assets/img/original-company-logo.png" alt="ReComplex Kft." class="w-[138px] min-[400px]:w-[170px] sm:w-[248px] lg:w-[172px] xl:w-[248px] h-[68px] object-contain">
+      <a href="${attr(base)}" class="flex items-center min-w-0 shrink">
+        <img src="${attr(base)}assets/img/original-company-logo.png" alt="ReComplex Kft." class="block w-full max-w-[170px] sm:max-w-[248px] lg:max-w-[172px] xl:max-w-[248px] h-[56px] sm:h-[68px] object-contain object-left">
       </a>
       <nav class="hidden lg:flex items-center gap-2.5 xl:gap-4 text-sm">${nav}</nav>
       <div class="hidden lg:flex items-center gap-3">
@@ -139,25 +139,32 @@ export function header(site, activePath = '/', base = '') {
       </div>
       ${nyelvValto(site, activePath, base)}
       <span data-rcx-sky class="shrink-0"></span>
-      <button onclick="toggleMobileMenu()" class="lg:hidden text-slate-600 p-1.5 sm:p-2 text-xl"><i class="fa-solid fa-bars" id="menu-icon"></i></button>
+      <button onclick="toggleMobileMenu()" id="menu-gomb" aria-label="Menü" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden shrink-0 w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200/80 bg-white/80 text-slate-700 text-lg shadow-sm"><i class="fa-solid fa-bars" id="menu-icon"></i></button>
     </div>
     <div class="hidden md:flex items-center gap-2.5 overflow-x-auto pb-3 -mx-1 px-1">${bar}</div>
   </div>
-  <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-6 py-4 space-y-3">
-    ${site.nav.map(n => `<a href="${attr(base + n.href.replace(/^\//,''))}" onclick="toggleMobileMenu()" class="block text-slate-600 hover:text-slate-900 py-1 font-medium">${esc(n.label)}</a>`).join('')}
-    <div class="pt-2 border-t border-slate-100">
-      <p class="text-[10px] font-bold tracking-[0.2em] text-slate-400 py-2">SZOLGÁLTATÁSOK</p>
-      <div class="grid grid-cols-2 gap-2">
-        ${site.serviceBar.map(s => {
-          const c = colorMap[s.color] || colorMap.sky;
-          return `<a href="${attr(base + s.href.replace(/^\//,''))}" onclick="toggleMobileMenu()" class="flex items-center gap-2 bg-slate-50 rounded-xl px-3 py-2.5">
-            <i class="fa-solid ${s.icon} ${c.icon}"></i>
-            <span class="text-xs font-semibold text-slate-700">${esc(s.name)}</span>
-          </a>`;
-        }).join('')}
+  <div id="mobile-menu-hatter" class="hidden lg:hidden absolute left-0 right-0 top-full h-[100dvh] bg-slate-900/45 z-40" onclick="toggleMobileMenu()"></div>
+  <div id="mobile-menu" class="hidden lg:hidden absolute left-0 right-0 top-full z-50 px-3 pt-2">
+    <div class="rcx-mmenu bg-white rounded-2xl border border-slate-200 shadow-2xl shadow-slate-900/30 ring-1 ring-slate-900/5 overflow-hidden max-h-[calc(100dvh-96px)] overflow-y-auto">
+      <div class="h-1 bg-gradient-to-r from-blue-600 via-violet-600 to-orange-500"></div>
+      <p class="text-[10px] font-bold tracking-[0.2em] text-slate-400 px-5 pt-4 pb-1">MENÜ</p>
+      <nav class="px-2">
+        ${site.nav.map(n => `<a href="${attr(base + n.href.replace(/^\//,''))}" onclick="toggleMobileMenu()" class="flex items-center justify-between px-3 py-3 rounded-xl text-[15px] font-semibold text-slate-800 hover:bg-slate-50 border-b border-slate-100 last:border-0">${esc(n.label)}<i class="fa-solid fa-chevron-right text-xs text-slate-300"></i></a>`).join('')}
+      </nav>
+      <div class="bg-slate-50 border-t border-slate-200 px-4 pt-3 pb-4 mt-1">
+        <p class="text-[10px] font-bold tracking-[0.2em] text-slate-400 pb-2 px-1">SZOLGÁLTATÁSOK</p>
+        <div class="grid grid-cols-2 gap-2">
+          ${site.serviceBar.map(s => {
+            const c = colorMap[s.color] || colorMap.sky;
+            return `<a href="${attr(base + s.href.replace(/^\//,''))}" onclick="toggleMobileMenu()" class="flex items-center gap-2 bg-white border border-slate-200 shadow-sm rounded-xl px-3 py-2.5 active:scale-[.98] transition">
+              <i class="fa-solid ${s.icon} ${c.icon}"></i>
+              <span class="text-xs font-semibold text-slate-700">${esc(s.name)}</span>
+            </a>`;
+          }).join('')}
+        </div>
+        <a href="mailto:${attr(site.email)}" class="mt-3 flex items-center justify-center gap-2 w-full bg-gradient-to-r from-blue-600 to-violet-600 text-white py-3 rounded-xl font-semibold text-sm shadow-lg shadow-blue-500/25"><i class="fa-solid fa-envelope"></i>Kapcsolat</a>
       </div>
     </div>
-    <a href="mailto:${attr(site.email)}" class="block w-full bg-gradient-to-r from-blue-600 to-violet-600 text-white text-center py-2.5 rounded-xl font-semibold text-sm">Kapcsolat</a>
   </div>
 </header>`;
 }
@@ -219,7 +226,7 @@ export function footer(site, base = '') {
   </div>
 </footer>
 <script>
-function toggleMobileMenu(){const m=document.getElementById('mobile-menu'),i=document.getElementById('menu-icon');m.classList.toggle('hidden');i.className=m.classList.contains('hidden')?"fa-solid fa-bars":"fa-solid fa-xmark";}
+function toggleMobileMenu(){const m=document.getElementById('mobile-menu'),h=document.getElementById('mobile-menu-hatter'),g=document.getElementById('menu-gomb'),i=document.getElementById('menu-icon');const nyit=m.classList.contains('hidden');m.classList.toggle('hidden',!nyit);if(h)h.classList.toggle('hidden',!nyit);if(g)g.setAttribute('aria-expanded',nyit);i.className=nyit?"fa-solid fa-xmark":"fa-solid fa-bars";}
 </script>`;
 }
 

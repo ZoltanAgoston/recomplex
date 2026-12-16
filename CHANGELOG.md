@@ -4,6 +4,10 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 és minden alverzió mellé rövid leírás kerül arról, melyik módosítási feladathoz tartozik.
 A verzió, az ág és a commit a footerben is látszik.
 
+## v1.18.2 – Mobil fejléc és lenyíló menü
+- A logó szükség esetén zsugorodik, így a szendvicsmenü gomb keskeny (320–360 px) telefonon sem lóg ki; a menügomb keretes, jól látható gomb lett.
+- Lenyíló mobil menü: lebegő, lekerekített panel árnyékkal és színes felső sávval, alatta elsötétített háttér (rákattintva bezárul). A menüpontok elválasztott sorok nyíllal, a szolgáltatások keretes csempék külön szürke sávban, a Kapcsolat kiemelt gomb.
+
 ## v1.18.1 – Fejléc elfér az animáció kapcsolóval
 - 1024–1279 px között a Kapcsolat gomb csak ikon, kisebb logó (172 px) és menütávolság; mobilon kisebb logó, sűrűbb fejléc és kicsinyített nappal/éjjel gomb, hogy a menügomb is kiférjen, és hogy a nyelvváltó, az animáció kapcsoló és a nappal/éjjel gomb kiférjen.
 
