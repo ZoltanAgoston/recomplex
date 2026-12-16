@@ -124,7 +124,7 @@
   var HO_KRISTALY = { f: 'flake', n: 14, r: [9, 20], v: [0.35, 0.8] };
   var HO_ELO = { f: 'flake', n: 5, r: [22, 36], v: [0.8, 1.3] };
   var TEMA = {
-    winter: { a: '#3b6fb6', b: '#8fb8ea', c: '#eef4fb', lakok: { ul: ['vorosbegy', 'cinege', 'sufi'], repul: [] }, nev: 'Tél', kep: 'winter',
+    winter: { a: '#3b6fb6', b: '#8fb8ea', c: '#eef4fb', lakok: { ul: ['vorosbegy', 'cinege', 'sufi'], repul: ['cinege', 'vorosbegy'] }, nev: 'Tél', kep: 'winter',
       bg: [HO_HAT, HO_KRISTALY, { f: 'bokeh', n: 8, r: [24, 60], v: [0.04, 0.12], sz: ['#ffffff', '#cfe0f7'] }], fg: [HO_ELO] },
     spring: { a: '#4f9a5b', b: '#f2a7c3', c: '#f6fbf3', lakok: { ul: ['katica', 'pillango'], repul: ['pillango', 'citromlepke', 'meh'] }, nev: 'Tavasz', kep: 'spring',
       bg: [{ f: 'petal', n: 9, r: [10, 16], v: [0.35, 0.85], sz: ['#fbd3e1', '#f7b8cf', '#ffffff', '#fce4ec'] }, { f: 'bokeh', n: 10, r: [18, 46], v: [-0.05, -0.15], sz: ['#fff7d6', '#ffffff'] }],
@@ -134,7 +134,7 @@
     autumn: { a: '#c2571a', b: '#e9a23b', c: '#fdf7f0', lakok: { ul: ['mokus', 'mokus', 'sun', 'juharlevel', 'tolgylevel'], repul: [] }, nev: 'Ősz', kep: 'autumn',
       bg: [{ f: 'leaf', n: 7, r: [15, 26], v: [0.45, 1.0], sz: ['#c0392b', '#d35400', '#e67e22', '#b8860b', '#a0522d'] }],
       fg: [{ f: 'leaf', n: 3, r: [32, 46], v: [1, 1.5], sz: ['#c0392b', '#d35400', '#e08a1e'] }] },
-    christmas: { a: '#b3202a', b: '#c9a24a', c: '#fbf8f3', lakok: { ul: ['vorosbegy', 'gomb', 'gomb'], repul: [] }, nev: 'Karácsony', kep: 'christmas',
+    christmas: { a: '#b3202a', b: '#c9a24a', c: '#fbf8f3', lakok: { ul: ['vorosbegy', 'gomb', 'gomb'], repul: ['sufi'] }, nev: 'Karácsony', kep: 'christmas',
       bg: [HO_HAT, HO_KRISTALY, { f: 'bokeh', n: 14, r: [10, 34], v: [0.03, 0.1], sz: ['#ffd98a', '#ffe9b8', '#ffffff'] }], fg: [HO_ELO] },
     mikulas: { a: '#c62828', b: '#e2b04a', c: '#fbf8f3', lakok: { ul: ['mikulassapka', 'mikulassapka', 'gomb'], repul: [] }, nev: 'Mikulás', kep: 'mikulas',
       bg: [HO_HAT, HO_KRISTALY, { f: 'bokeh', n: 10, r: [10, 30], v: [0.03, 0.1], sz: ['#ffd98a', '#ffffff'] }], fg: [HO_ELO] },
@@ -146,7 +146,7 @@
       bg: [{ f: 'egg', n: 4, r: [16, 24], v: [0.3, 0.6] }, { f: 'petal', n: 6, r: [9, 14], v: [0.3, 0.8], sz: ['#ffffff', '#fdf3d0', '#fbd3e1'] }, { f: 'bokeh', n: 10, r: [14, 40], v: [-0.05, -0.15], sz: ['#fff6cc', '#ffffff'] }], fg: [{ f: 'egg', n: 2, r: [30, 40], v: [0.6, 0.9] }] },
     march15: { a: '#b22234', b: '#3f7a4b', c: '#fafbfa', lakok: { ul: ['kokarda'], repul: [] }, nev: 'Nemzeti ünnep', kep: 'national',
       bg: [{ f: 'bokeh', n: 14, r: [14, 42], v: [-0.04, -0.12], sz: ['#ffffff', '#f5d0d4', '#d3e8d6'] }], fg: [] },
-    halloween: { a: '#c2410c', b: '#7c3aed', c: '#fbf6f1', lakok: { ul: ['tok', 'tok', 'pok', 'gyertya'], repul: ['denever', 'denever', 'boszorkany'] }, nev: 'Halloween', kep: 'halloween',
+    halloween: { a: '#c2410c', b: '#7c3aed', c: '#fbf6f1', lakok: { ul: ['tok', 'tok', 'pok', 'gyertya'], repul: ['denever', 'denever', 'denever', 'boszorkany'] }, nev: 'Halloween', kep: 'halloween',
       bg: [{ f: 'leaf', n: 6, r: [15, 24], v: [0.4, 0.95], kepek: ['p-tolgylevel', 'p-bukklevel', 'tolgylevel'], sz: ['#b45309', '#c2410c', '#92400e', '#78350f'] }, { f: 'bokeh', n: 10, r: [12, 34], v: [-0.04, -0.12], sz: ['#ffb067', '#ffd29a'] }], fg: [] },
   };
   // Minden esemény saját képet és saját lényeket kap
@@ -543,11 +543,11 @@
   // repul: lepke = felülnézeti szárnycsukás | madar = oldalnézeti szárnycsapás | rovar = zümmögő, cikázó
   // irany: a fotó merre néz (1 = jobbra, -1 = balra)
   var LAKO = {
-    vorosbegy: { w: 54, tip: 'ul', madar: 1, kell: ['-r1', '-r2'] }, sufi: { w: 52, tip: 'ul', madar: 1, kell: ['-r1', '-r2'] }, cinege: { w: 48, tip: 'ul', madar: 1, kell: ['-r1', '-r2'] },
-    katica: { w: 30, tip: 'ul', maszik: 1, kell: ['-r1', '-r2'] }, pillango: { w: 58, tip: 'ul', repul: 'lepke' }, citromlepke: { w: 52, tip: 'ul', repul: 'lepke' },
+    vorosbegy: { w: 60, tip: 'ul', madar: 1, repul: 'madar', csapas: 9, kell: ['-r1', '-r2'] }, sufi: { w: 58, tip: 'ul', madar: 1, repul: 'madar', csapas: 8, kell: ['-r1', '-r2'] }, cinege: { w: 52, tip: 'ul', madar: 1, repul: 'madar', csapas: 10, kell: ['-r1', '-r2'] },
+    katica: { w: 38, tip: 'ul', maszik: 1, kell: ['-r1', '-r2'] }, pillango: { w: 58, tip: 'ul', repul: 'lepke' }, citromlepke: { w: 52, tip: 'ul', repul: 'lepke' },
     meh: { w: 36, tip: 'ul', repul: 'rovar' }, szitakoto: { w: 76, tip: 'ul', repul: 'rovar' },
-    mokus: { w: 74, tip: 'futo', irany: -1, seb: 300, ugras: 12, kocka: 1, kell: ['-f1', '-f2'] }, sun: { w: 62, tip: 'futo', seb: 48, ugras: 1.2, kocka: 1 },
-    nyuszi: { w: 72, tip: 'futo', seb: 220, ugras: 16, kocka: 1 }, malac: { w: 58, tip: 'targy' }, lohere: { w: 38, tip: 'targy', ring: 1 },
+    mokus: { w: 92, tip: 'futo', seb: 300, ugras: 12, kocka: 1, kell: ['-f1', '-f2'] }, sun: { w: 66, tip: 'futo', seb: 48, ugras: 1.2, kocka: 1 },
+    nyuszi: { w: 104, tip: 'futo', seb: 220, ugras: 16, kocka: 1 }, malac: { w: 58, tip: 'targy' }, lohere: { w: 38, tip: 'targy', ring: 1 },
     tojas: { w: 34, tip: 'targy' }, mikulassapka: { w: 78, tip: 'sarok', par: 'csizma' }, csizma: { w: 40, tip: 'log' },
     gomb: { w: 34, tip: 'log' }, rozsa: { w: 54, tip: 'targy', ring: 1 }, tulipan: { w: 40, tip: 'targy', ring: 1 },
     gyongyvirag: { w: 50, tip: 'targy', ring: 1 }, bazsarozsa: { w: 60, tip: 'targy', ring: 1 }, kokarda: { w: 44, tip: 'log' },
@@ -849,6 +849,7 @@
     var nevek = elerheto(t.ul); if (!nevek.length) return;
     if (document.querySelectorAll('.rcx-lako').length >= (window.innerWidth < 700 ? 1 : 3)) return;
     var nev = valaszt(nevek), d = LAKO[nev];
+    if (document.querySelectorAll('.rcx-lako img[src*="lako-' + nev + '"]').length >= 2) return; // egyfajtából legfeljebb kettő
     var celok = lathatoCelok(d.tip === 'futo' ? Math.max(200, d.w * 3) : d.tip === 'sarok' ? 90 : 60); if (!celok.length) return;
     var el = valaszt(celok);
     ({ ul: ul, targy: targy, log: log, sarok: sarok, futo: futoLeny }[d.tip] || ul)(el, nev);
@@ -862,9 +863,12 @@
     var nevek = elerheto(t.repul); if (!nevek.length) return;
     if (document.querySelectorAll('.rcx-repulo').length >= 2) return;
     var nev = valaszt(nevek), d = LAKO[nev], W = window.innerWidth, H = window.innerHeight, fajta = d.repul;
+    if (nev === 'boszorkany' && document.querySelector('.rcx-repulo img[src*="boszorkany"]')) return; // egyszerre egy boszorkány
     var w = d.w * (W < 700 ? 0.75 : 1), doboz = document.createElement('div'); doboz.className = 'rcx-repulo';
     doboz.style.width = w + 'px'; doboz.style.height = Math.round(w * arany(nev)) + 'px';
     var img = kepElem(nev, w); doboz.appendChild(img); document.body.appendChild(doboz);
+    var kockak = LAKO_OK[nev + '-r1'] && LAKO_OK[nev + '-r2'] ? [lakoUrl(nev + '-r1'), lakoUrl(nev + '-r2')] : null;
+    if (kockak) img.src = kockak[0];
     var balrol = Math.random() < 0.5, irany0 = balrol ? 1 : -1;
     var seb = fajta === 'madar' ? rnd(130, 190) : fajta === 'sepru' ? rnd(150, 210) : fajta === 'lepke' ? rnd(45, 75) : rnd(60, 110); // px/s
     var zx = zajMag(), zy = zajMag(), zm = zajMag(), y0 = rnd(H * 0.2, H * 0.7);
@@ -886,7 +890,11 @@
       fazis += dt * frek * 6.28 * Math.max(0.15, csapSeb);
       var sx = 1, sy = 1, bob = 0, dol = 0;
       if (fajta === 'lepke') { sx = sikl ? 0.95 : 0.22 + 0.78 * Math.abs(Math.cos(fazis)); bob = Math.sin(fazis) * 4 * csapSeb; }
-      else if (fajta === 'madar') { var c = Math.cos(fazis); sy = 1 - (1 - c) * 0.17 * csapSeb; bob = Math.sin(fazis) * 5 * csapSeb; dol = -Math.cos(t * 1.3) * 6; }
+      else if (fajta === 'madar') {
+        var c = Math.cos(fazis); bob = Math.sin(fazis) * 5 * csapSeb; dol = -Math.cos(t * 1.3) * 6;
+        if (kockak) { var u = (sikl && csapSeb < 0.3) || c > 0 ? kockak[0] : kockak[1]; if (img.src !== u) img.src = u; } // valódi szárnycsapás képkockákkal
+        else sy = 1 - (1 - c) * 0.17 * csapSeb;
+      }
       else if (fajta === 'sepru') { bob = Math.sin(t * 2.4) * 6; dol = Math.sin(t * 1.1) * 7; }
       // mélység: lassan változik; közel előre, távol a dobozok mögé
       var m = 0.5 + 0.5 * zaj(t * 0.6, zm), sk = 0.45 + m * 1.05;

@@ -4,6 +4,14 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 és minden alverzió mellé rövid leírás kerül arról, melyik módosítási feladathoz tartozik.
 A verzió, az ág és a commit a footerben is látszik.
 
+## v1.17.0 – Valódi szárnycsapás, futó mókus, oldalnézetes katica, aug. 20 / okt. 23 háttér
+- Madarak (vörösbegy, cinege, süvöltő): ág nélkül, a doboz tetején állnak; repülés közben valódi szárny fent / lent képkockák váltakoznak. Télen és karácsonykor újra repülnek át a képen.
+- Katica: oldalnézetből mászik a doboz tetején; repüléskor kinyitja a fedőszárnyát és csapkod.
+- Mókus: négy lábon áll, futás közben összehúzott és kinyújtott fázis váltakozik (valódi szökkenés).
+- Sün: két lépésfázis váltakozik a totyogáshoz. Nyuszi: guggoló és ugró fázis.
+- Halloween: boszorkány seprűn (egyszerre legfeljebb egy); egyfajta lényből egyszerre legfeljebb kettő.
+- Saját háttér: augusztus 20. (Duna, tűzijáték, zászlók, kenyér) és október 23. (Parlament, zászlók, gyertyák).
+
 ## v1.16.1 – Élő mozgású sün, nyuszi; élettelen képek kivonva
 - Sün: apró, totyogó léptek, ringó test, változó tempó, meg-megáll szimatolni, néha megfordul.
 - Nyuszi: valódi szökkenések – guggol, ívben elrugaszkodik, előre dől, puhán érkezik, közben körülnéz.
