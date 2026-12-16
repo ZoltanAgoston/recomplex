@@ -69,17 +69,17 @@
   </style>
   <!-- Szezonális és ünnepi design réteg (assets/js/season.js) -->
   <script>window.RCX_SEASON={switcher:true};</script>
-  <script src="../../assets/js/season.js?v=1.18.0" defer></script>
-  <script src="../../assets/js/ui.js?v=1.18.0" defer></script>
+  <script src="../../assets/js/season.js?v=1.18.1" defer></script>
+  <script src="../../assets/js/ui.js?v=1.18.1" defer></script>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased">
 <header class="sticky top-0 z-50 glass-light border-b border-slate-200/70">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="h-[80px] flex items-center justify-between gap-4">
       <a href="../../en/" class="flex items-center gap-2.5 shrink-0">
-        <img src="../../assets/img/original-company-logo.png" alt="ReComplex Kft." class="w-[210px] sm:w-[248px] h-[68px] object-contain">
+        <img src="../../assets/img/original-company-logo.png" alt="ReComplex Kft." class="w-[190px] sm:w-[248px] lg:w-[200px] xl:w-[248px] h-[68px] object-contain">
       </a>
-      <nav class="hidden lg:flex items-center gap-4 text-sm"><a href="../../en/" class="text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap">Home</a><div class="relative group">
+      <nav class="hidden lg:flex items-center gap-3 xl:gap-4 text-sm"><a href="../../en/" class="text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap">Home</a><div class="relative group">
         <a href="../../en/#szolgaltatasok" class="text-slate-600 hover:text-slate-900 transition-colors flex items-center whitespace-nowrap">Health &amp; fitness <i class="fa-solid fa-chevron-down text-[9px] ml-1"></i></a>
         <div class="absolute left-1/2 -translate-x-1/2 top-full pt-4 hidden group-hover:block z-50">
           <div class="w-72 bg-white rounded-2xl border border-slate-200 soft-shadow p-2"><a href="../../en/reactive/" class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50 transition-colors">
@@ -104,7 +104,7 @@
         </div>
       </div><a href="../../en/#technologia" class="text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap">Technology</a><a href="../../en/departify/" class="text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap">Departify</a><a href="../../en/#rolunk" class="text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap">About us</a><a href="../../en/#kapcsolat" class="text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap">Contact</a></nav>
       <div class="hidden lg:flex items-center gap-3">
-        <a href="mailto:hello@recomplex.hu" class="bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-blue-500/20 transition-all flex items-center gap-2"><i class="fa-solid fa-envelope"></i> Contact</a>
+        <a href="mailto:hello@recomplex.hu" class="bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white text-sm font-semibold px-3 xl:px-5 py-2.5 rounded-xl shadow-lg shadow-blue-500/20 transition-all flex items-center gap-2" aria-label="Contact"><i class="fa-solid fa-envelope"></i><span class="hidden xl:inline">Contact</span></a>
       </div>
       <div class="relative group shrink-0 ml-auto lg:ml-0">
         <button type="button" class="rcx-nyelv flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 px-2.5 py-2 rounded-xl border border-slate-200/80 bg-white/70" aria-label="Language" onclick="this.nextElementSibling.classList.toggle('hidden')"><i class="fa-solid fa-globe text-[13px]"></i>EN</button>
@@ -215,9 +215,9 @@
       <p class="text-xs text-slate-500">© 2026 ReComplex Kft. | Engineered by Ágoston Zoltán · <a href="https://omtg.hu" target="_blank" class="text-orange-400 hover:underline">OMTG</a></p>
       <!-- Verzió, ág és commit: build közben töltődik ki (build.mjs → site.buildInfo) -->
       <div class="flex flex-wrap items-center justify-center gap-2 text-[10px] font-mono">
-        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">VERSION:</span> <span class="text-orange-400">v1.18.0</span></span>
+        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">VERSION:</span> <span class="text-orange-400">v1.18.1</span></span>
         <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">BRANCH:</span> <span class="text-sky-400">preview</span></span>
-        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">COMMIT:</span> <span class="text-emerald-400">e91ba65</span></span>
+        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">COMMIT:</span> <span class="text-emerald-400">6b75ebf</span></span>
       </div>
     </div>
   </div>

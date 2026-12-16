@@ -4,6 +4,9 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 és minden alverzió mellé rövid leírás kerül arról, melyik módosítási feladathoz tartozik.
 A verzió, az ág és a commit a footerben is látszik.
 
+## v1.18.1 – Fejléc elfér az animáció kapcsolóval
+- 1024–1279 px között a Kapcsolat gomb csak ikon, kisebb logó és menütávolság, hogy a nyelvváltó, az animáció kapcsoló és a nappal/éjjel gomb kiférjen.
+
 ## v1.18.0 – Animáció kapcsoló, valódi csapkodás, kinövő virágok
 - Animáció ki-be kapcsoló a nappal/éjjel gomb mellett: a háttérkép marad, csak a mozgás áll le; a böngésző megjegyzi (élesen is).
 - Madarak: lassabb, valódi szárnycsapás (fent/lent képkocka), közben siklás kitárt szárnnyal – siklásnál nincs rezgés, billegés.
