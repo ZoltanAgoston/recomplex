@@ -4,6 +4,11 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 és minden alverzió mellé rövid leírás kerül arról, melyik módosítási feladathoz tartozik.
 A verzió, az ág és a commit a footerben is látszik.
 
+## v1.18.3 – Mobil menü és kapcsolók javítása, ritkább lények
+- Mobil menü: saját, tömör (nem üveghatású) panel – az általános üveghatás miatt első nyitáskor szinte átlátszó volt. Finom lenyíló animáció.
+- Mobilon a nappal/éjjel kapcsoló nem kicsinyített (a kicsinyítés szétszedte), a hely a logóból jön.
+- Ritkább lények: ülő lény kb. 9 mp-enként 60% eséllyel, egyszerre legfeljebb kettő (mobilon egy); repülő kb. 15 mp-enként 45% eséllyel.
+
 ## v1.18.2 – Mobil fejléc és lenyíló menü
 - A logó szükség esetén zsugorodik, így a szendvicsmenü gomb keskeny (320–360 px) telefonon sem lóg ki; a menügomb keretes, jól látható gomb lett.
 - Lenyíló mobil menü: lebegő, lekerekített panel árnyékkal és színes felső sávval, alatta elsötétített háttér (rákattintva bezárul); éjjel is tömör sötét panel, nyitott menünél a hó és a lények nem takarják, az oldal nem görget alatta. A menüpontok elválasztott sorok nyíllal, a szolgáltatások keretes csempék külön szürke sávban, a Kapcsolat kiemelt gomb.

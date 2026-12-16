@@ -49,6 +49,16 @@ export function head(site, { title, description, path, base = '' }) {
     html { touch-action:pan-y; } body { touch-action:pan-y; }
     img, video, svg { max-width:100%; }
     h1, h2, h3 { overflow-wrap:anywhere; hyphens:auto; }
+    /* Mobil lenyíló menü: tömör, jól elváló panel (szándékosan nem üveghatású) */
+    #mobile-menu:not(.hidden) .rcx-mmenu { animation:rcxMenuBe .22s ease-out; }
+    @keyframes rcxMenuBe { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:none; } }
+    .rcx-mmenu { background:#ffffff; border:1px solid #cbd5e1; border-radius:18px; overflow:hidden; overflow-y:auto; max-height:calc(100vh - 100px); max-height:calc(100dvh - 100px); box-shadow:0 24px 60px -12px rgba(15,23,42,.45),0 0 0 1px rgba(15,23,42,.04); }
+    .rcx-mmenu-pont { color:#1e293b; border-bottom:1px solid #eef2f7; border-radius:12px; }
+    .rcx-mmenu-pont:last-child { border-bottom:0; }
+    .rcx-mmenu-pont:active,.rcx-mmenu-pont:hover { background:#f1f5f9; }
+    .rcx-mmenu-also { background:#f1f5f9; border-top:1px solid #e2e8f0; }
+    .rcx-mmenu-csempe { background:#ffffff; border:1px solid #d5dde8; border-radius:12px; box-shadow:0 1px 2px rgba(15,23,42,.06); }
+    .rcx-mmenu-csempe:active { transform:scale(.98); }
     .glass-light { background:rgba(255,255,255,.72); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
     .gradient-text { background:linear-gradient(135deg,#3b82f6 0%,#8b5cf6 50%,#14b8a6 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
     .hero-mesh { background:radial-gradient(900px 500px at 15% 10%,rgba(59,130,246,.14),transparent 55%),radial-gradient(700px 400px at 85% 20%,rgba(139,92,246,.12),transparent 55%),radial-gradient(600px 400px at 50% 100%,rgba(20,184,166,.1),transparent 60%); }
@@ -139,24 +149,24 @@ export function header(site, activePath = '/', base = '') {
       </div>
       ${nyelvValto(site, activePath, base)}
       <span data-rcx-sky class="shrink-0"></span>
-      <button onclick="toggleMobileMenu()" id="menu-gomb" aria-label="Menü" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden shrink-0 w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200/80 bg-white/80 text-slate-700 text-lg shadow-sm"><i class="fa-solid fa-bars" id="menu-icon"></i></button>
+      <button onclick="toggleMobileMenu()" id="menu-gomb" aria-label="Menü" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden shrink-0 w-10 h-10 flex items-center justify-center rounded-xl border border-slate-300 text-slate-700 text-lg shadow-sm" style="background:#fff"><i class="fa-solid fa-bars" id="menu-icon"></i></button>
     </div>
     <div class="hidden md:flex items-center gap-2.5 overflow-x-auto pb-3 -mx-1 px-1">${bar}</div>
   </div>
   <div id="mobile-menu-hatter" class="hidden lg:hidden absolute left-0 right-0 top-full h-[100dvh] bg-slate-900/45 z-40" onclick="toggleMobileMenu()"></div>
   <div id="mobile-menu" class="hidden lg:hidden absolute left-0 right-0 top-full z-50 px-3 pt-2">
-    <div class="rcx-mmenu bg-white rounded-2xl border border-slate-200 shadow-2xl shadow-slate-900/30 ring-1 ring-slate-900/5 overflow-hidden max-h-[calc(100dvh-96px)] overflow-y-auto">
+    <div class="rcx-mmenu">
       <div class="h-1 bg-gradient-to-r from-blue-600 via-violet-600 to-orange-500"></div>
       <p class="text-[10px] font-bold tracking-[0.2em] text-slate-400 px-5 pt-4 pb-1">MENÜ</p>
       <nav class="px-2">
-        ${site.nav.map(n => `<a href="${attr(base + n.href.replace(/^\//,''))}" onclick="toggleMobileMenu()" class="flex items-center justify-between px-3 py-3 rounded-xl text-[15px] font-semibold text-slate-800 hover:bg-slate-50 border-b border-slate-100 last:border-0">${esc(n.label)}<i class="fa-solid fa-chevron-right text-xs text-slate-300"></i></a>`).join('')}
+        ${site.nav.map(n => `<a href="${attr(base + n.href.replace(/^\//,''))}" onclick="toggleMobileMenu()" class="rcx-mmenu-pont flex items-center justify-between px-3 py-3 text-[15px] font-semibold">${esc(n.label)}<i class="fa-solid fa-chevron-right text-xs text-slate-300"></i></a>`).join('')}
       </nav>
-      <div class="bg-slate-50 border-t border-slate-200 px-4 pt-3 pb-4 mt-1">
+      <div class="rcx-mmenu-also px-4 pt-3 pb-4 mt-1">
         <p class="text-[10px] font-bold tracking-[0.2em] text-slate-400 pb-2 px-1">SZOLGÁLTATÁSOK</p>
         <div class="grid grid-cols-2 gap-2">
           ${site.serviceBar.map(s => {
             const c = colorMap[s.color] || colorMap.sky;
-            return `<a href="${attr(base + s.href.replace(/^\//,''))}" onclick="toggleMobileMenu()" class="flex items-center gap-2 bg-white border border-slate-200 shadow-sm rounded-xl px-3 py-2.5 active:scale-[.98] transition">
+            return `<a href="${attr(base + s.href.replace(/^\//,''))}" onclick="toggleMobileMenu()" class="rcx-mmenu-csempe flex items-center gap-2 px-3 py-2.5">
               <i class="fa-solid ${s.icon} ${c.icon}"></i>
               <span class="text-xs font-semibold text-slate-700">${esc(s.name)}</span>
             </a>`;

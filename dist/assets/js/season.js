@@ -217,7 +217,7 @@
     'html[data-napszak="ejjel"] .rcx-mozgas{background:rgba(15,23,42,.7);border-color:rgba(255,255,255,.18);color:#fde68a}',
     'html[data-napszak="ejjel"] .rcx-mozgas[aria-pressed="false"]{color:#64748b}',
     '.rcx-mozgas-lebeg{position:fixed;left:auto;right:100px;top:16px;z-index:1000}',
-    '@media(max-width:420px){.rcx-mozgas{width:32px;height:32px;margin-right:4px}.rcx-mozgas svg{width:16px;height:16px}.rcx-sky-hely:not(.rcx-sky-lebeg){zoom:.82}}',
+    '@media(max-width:420px){.rcx-mozgas{width:32px;height:32px;margin-right:4px}.rcx-mozgas svg{width:16px;height:16px}}',
     'html.rcx-teszt .rcx-mozgas-lebeg{top:auto;bottom:22px;right:168px}',
     'html.rcx-teszt .rcx-sky-lebeg{top:auto;bottom:22px;right:84px}',
     '.rcx-sky{--pad:4px;position:relative;display:block;width:76px;height:40px;padding:0;border:0;border-radius:999px;cursor:pointer;background:transparent}',
@@ -281,11 +281,13 @@
     'html[data-napszak=ejjel] .text-slate-500,html[data-napszak=ejjel] .text-slate-400{color:#94a3b8!important}',
     'html[data-napszak=ejjel] [class*=border-slate-1],html[data-napszak=ejjel] [class*=border-slate-2]{border-color:rgba(255,255,255,.12)!important}',
     // mobil menü: éjjel is tömör, jól elváló panel
-    'html[data-napszak=ejjel] header .rcx-mmenu.bg-white.rounded-2xl{background:#0f172a!important;border-color:rgba(255,255,255,.14)!important;box-shadow:0 24px 60px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06)!important}',
-    'html[data-napszak=ejjel] .rcx-mmenu .bg-slate-50{background:#111c33!important;border-color:rgba(255,255,255,.1)!important}',
-    'html[data-napszak=ejjel] header .rcx-mmenu .bg-slate-50 a.bg-white.rounded-xl{background:#1e293b!important;border-color:rgba(255,255,255,.12)!important}',
-    'html[data-napszak=ejjel] .rcx-mmenu nav a{border-color:rgba(255,255,255,.08)!important;color:#f1f5f9!important}',
-    'html[data-napszak=ejjel] #menu-gomb{background:rgba(15,23,42,.7)!important;border-color:rgba(255,255,255,.18)!important;color:#f1f5f9!important}',
+    'html[data-napszak=ejjel] .rcx-mmenu{background:#0f172a;border-color:rgba(255,255,255,.16);box-shadow:0 24px 60px -12px rgba(0,0,0,.8)}',
+    'html[data-napszak=ejjel] .rcx-mmenu-pont{color:#f1f5f9;border-color:rgba(255,255,255,.08)}',
+    'html[data-napszak=ejjel] .rcx-mmenu-pont:active,html[data-napszak=ejjel] .rcx-mmenu-pont:hover{background:#1e293b}',
+    'html[data-napszak=ejjel] .rcx-mmenu-also{background:#111c33;border-color:rgba(255,255,255,.1)}',
+    'html[data-napszak=ejjel] .rcx-mmenu-csempe{background:#1e293b;border-color:rgba(255,255,255,.14)}',
+    'html[data-napszak=ejjel] .rcx-mmenu-csempe span{color:#e2e8f0}',
+    'html[data-napszak=ejjel] #menu-gomb{background:#1e293b!important;border-color:rgba(255,255,255,.22)!important;color:#f1f5f9!important}',
     'html.rcx-menu-nyitva .rcx-anim,html.rcx-menu-nyitva .rcx-lako,html.rcx-menu-nyitva .rcx-repulo,html.rcx-menu-nyitva .rcx-lakoreteg{visibility:hidden!important}',
     'html[data-napszak=ejjel] header.sticky{background:rgba(8,12,28,.7)!important;border-color:rgba(255,255,255,.08)!important}',
     // a sötét logó éjjel világos üveglapot kap, hogy olvasható maradjon
@@ -940,7 +942,7 @@
   function ulLetrehoz() {
     var t = aktivLakok; if (!t) return;
     var nevek = elerheto(t.ul); if (!nevek.length) return;
-    if (document.querySelectorAll('.rcx-lako').length >= (window.innerWidth < 700 ? 1 : 3)) return;
+    if (document.querySelectorAll('.rcx-lako').length >= (window.innerWidth < 700 ? 1 : 2)) return;
     var nev = valaszt(nevek), d = LAKO[nev];
     if (document.querySelectorAll('.rcx-lako img[src*="lako-' + nev + '"]').length >= 2) return; // egyfajtából legfeljebb kettő
     if (!bogarHely(nev)) return;
@@ -1012,9 +1014,9 @@
     aktivLakok = t || null;
     if (!t || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     lakoBetolt((t.ul || []).concat(t.repul || []));
-    setTimeout(ulLetrehoz, 1500); setTimeout(repuloLetrehoz, 4000);
-    lakoIdo = setInterval(function () { if (!document.hidden) ulLetrehoz(); }, 4500);
-    repuloIdo = setInterval(function () { if (!document.hidden && Math.random() < 0.6) repuloLetrehoz(); }, 9000);
+    setTimeout(ulLetrehoz, 3500); setTimeout(repuloLetrehoz, 9000);
+    lakoIdo = setInterval(function () { if (!document.hidden && Math.random() < 0.6) ulLetrehoz(); }, 9000);
+    repuloIdo = setInterval(function () { if (!document.hidden && Math.random() < 0.45) repuloLetrehoz(); }, 15000);
   }
   // átméretezéskor a dobozokhoz kötött lények eltűnnek (újak a megfelelő helyre érkeznek)
   window.addEventListener('resize', function () { document.querySelectorAll('.rcx-lakoreteg .rcx-lako').forEach(function (e) { e.remove(); }); });
