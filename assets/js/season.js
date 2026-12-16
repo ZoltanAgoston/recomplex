@@ -61,9 +61,9 @@
   // A <html lang> alapján; a teszt váltópanel magyar marad
   var NYELV = (document.documentElement.lang || 'hu').slice(0, 2);
   var SZOVEG = {
-    en: { 'Boldog új évet!': 'Happy New Year!', 'Boldog Valentin-napot!': "Happy Valentine's Day!", 'Március 15.': '15 March – Hungarian national holiday', 'Kellemes húsvéti ünnepeket!': 'Happy Easter!', 'Boldog anyák napját!': "Happy Mother's Day!", 'Áldott pünkösdöt!': 'Happy Pentecost!', 'Augusztus 20.': '20 August – Hungarian State Foundation Day', 'Október 23.': '23 October – Hungarian national holiday', 'Boldog Mikulást!': 'Happy St Nicholas Day!', 'Kellemes karácsonyi ünnepeket!': 'Merry Christmas!', 'Bezárás': 'Close', 'Napkelte': 'Sunrise', 'Napnyugta': 'Sunset', 'automatikus': 'automatic', 'kézi (kattints a visszaállításhoz)': 'manual (click to reset)', 'Nappali vagy éjszakai nézet': 'Day or night view' },
-    de: { 'Boldog új évet!': 'Frohes neues Jahr!', 'Boldog Valentin-napot!': 'Schönen Valentinstag!', 'Március 15.': '15. März – ungarischer Nationalfeiertag', 'Kellemes húsvéti ünnepeket!': 'Frohe Ostern!', 'Boldog anyák napját!': 'Alles Gute zum Muttertag!', 'Áldott pünkösdöt!': 'Frohe Pfingsten!', 'Augusztus 20.': '20. August – ungarischer Staatsgründungstag', 'Október 23.': '23. Oktober – ungarischer Nationalfeiertag', 'Boldog Mikulást!': 'Schönen Nikolaustag!', 'Kellemes karácsonyi ünnepeket!': 'Frohe Weihnachten!', 'Bezárás': 'Schließen', 'Napkelte': 'Sonnenaufgang', 'Napnyugta': 'Sonnenuntergang', 'automatikus': 'automatisch', 'kézi (kattints a visszaállításhoz)': 'manuell (zum Zurücksetzen klicken)', 'Nappali vagy éjszakai nézet': 'Tag- oder Nachtansicht' },
-    es: { 'Boldog új évet!': '¡Feliz Año Nuevo!', 'Boldog Valentin-napot!': '¡Feliz San Valentín!', 'Március 15.': '15 de marzo – fiesta nacional de Hungría', 'Kellemes húsvéti ünnepeket!': '¡Felices Pascuas!', 'Boldog anyák napját!': '¡Feliz Día de la Madre!', 'Áldott pünkösdöt!': '¡Feliz Pentecostés!', 'Augusztus 20.': '20 de agosto – fiesta de la fundación del Estado húngaro', 'Október 23.': '23 de octubre – fiesta nacional de Hungría', 'Boldog Mikulást!': '¡Feliz día de San Nicolás!', 'Kellemes karácsonyi ünnepeket!': '¡Feliz Navidad!', 'Bezárás': 'Cerrar', 'Napkelte': 'Amanecer', 'Napnyugta': 'Atardecer', 'automatikus': 'automático', 'kézi (kattints a visszaállításhoz)': 'manual (haz clic para restablecer)', 'Nappali vagy éjszakai nézet': 'Vista de día o de noche' }
+    en: { 'Boldog új évet!': 'Happy New Year!', 'Boldog Valentin-napot!': "Happy Valentine's Day!", 'Március 15.': '15 March – Hungarian national holiday', 'Kellemes húsvéti ünnepeket!': 'Happy Easter!', 'Boldog anyák napját!': "Happy Mother's Day!", 'Áldott pünkösdöt!': 'Happy Pentecost!', 'Augusztus 20.': '20 August – Hungarian State Foundation Day', 'Október 23.': '23 October – Hungarian national holiday', 'Boldog Mikulást!': 'Happy St Nicholas Day!', 'Kellemes karácsonyi ünnepeket!': 'Merry Christmas!', 'Bezárás': 'Close', 'Napkelte': 'Sunrise', 'Napnyugta': 'Sunset', 'automatikus': 'automatic', 'kézi (kattints a visszaállításhoz)': 'manual (click to reset)', 'Nappali vagy éjszakai nézet': 'Day or night view', 'Animációk be- és kikapcsolása': 'Turn animations on or off' },
+    de: { 'Boldog új évet!': 'Frohes neues Jahr!', 'Boldog Valentin-napot!': 'Schönen Valentinstag!', 'Március 15.': '15. März – ungarischer Nationalfeiertag', 'Kellemes húsvéti ünnepeket!': 'Frohe Ostern!', 'Boldog anyák napját!': 'Alles Gute zum Muttertag!', 'Áldott pünkösdöt!': 'Frohe Pfingsten!', 'Augusztus 20.': '20. August – ungarischer Staatsgründungstag', 'Október 23.': '23. Oktober – ungarischer Nationalfeiertag', 'Boldog Mikulást!': 'Schönen Nikolaustag!', 'Kellemes karácsonyi ünnepeket!': 'Frohe Weihnachten!', 'Bezárás': 'Schließen', 'Napkelte': 'Sonnenaufgang', 'Napnyugta': 'Sonnenuntergang', 'automatikus': 'automatisch', 'kézi (kattints a visszaállításhoz)': 'manuell (zum Zurücksetzen klicken)', 'Nappali vagy éjszakai nézet': 'Tag- oder Nachtansicht', 'Animációk be- és kikapcsolása': 'Animationen ein- oder ausschalten' },
+    es: { 'Boldog új évet!': '¡Feliz Año Nuevo!', 'Boldog Valentin-napot!': '¡Feliz San Valentín!', 'Március 15.': '15 de marzo – fiesta nacional de Hungría', 'Kellemes húsvéti ünnepeket!': '¡Felices Pascuas!', 'Boldog anyák napját!': '¡Feliz Día de la Madre!', 'Áldott pünkösdöt!': '¡Feliz Pentecostés!', 'Augusztus 20.': '20 de agosto – fiesta de la fundación del Estado húngaro', 'Október 23.': '23 de octubre – fiesta nacional de Hungría', 'Boldog Mikulást!': '¡Feliz día de San Nicolás!', 'Kellemes karácsonyi ünnepeket!': '¡Feliz Navidad!', 'Bezárás': 'Cerrar', 'Napkelte': 'Amanecer', 'Napnyugta': 'Atardecer', 'automatikus': 'automático', 'kézi (kattints a visszaállításhoz)': 'manual (haz clic para restablecer)', 'Nappali vagy éjszakai nézet': 'Vista de día o de noche', 'Animációk be- és kikapcsolása': 'Activar o desactivar animaciones' }
   };
   function T(s) { var d = SZOVEG[NYELV]; return (d && d[s]) || s; }
 
@@ -146,15 +146,15 @@
       bg: [{ f: 'egg', n: 4, r: [16, 24], v: [0.3, 0.6] }, { f: 'petal', n: 6, r: [9, 14], v: [0.3, 0.8], sz: ['#ffffff', '#fdf3d0', '#fbd3e1'] }, { f: 'bokeh', n: 10, r: [14, 40], v: [-0.05, -0.15], sz: ['#fff6cc', '#ffffff'] }], fg: [{ f: 'egg', n: 2, r: [30, 40], v: [0.6, 0.9] }] },
     march15: { a: '#b22234', b: '#3f7a4b', c: '#fafbfa', lakok: { ul: ['kokarda'], repul: [] }, nev: 'Nemzeti ünnep', kep: 'national',
       bg: [{ f: 'bokeh', n: 14, r: [14, 42], v: [-0.04, -0.12], sz: ['#ffffff', '#f5d0d4', '#d3e8d6'] }], fg: [] },
-    halloween: { a: '#c2410c', b: '#7c3aed', c: '#fbf6f1', lakok: { ul: ['tok', 'tok', 'pok', 'gyertya'], repul: ['denever', 'denever', 'denever', 'boszorkany'] }, nev: 'Halloween', kep: 'halloween',
+    halloween: { a: '#c2410c', b: '#7c3aed', c: '#fbf6f1', lakok: { ul: ['tok', 'tok', 'pok', 'gyertya', 'denever-log', 'pokhalo'], repul: ['denever', 'denever', 'denever', 'boszorkany'] }, nev: 'Halloween', kep: 'halloween',
       bg: [{ f: 'leaf', n: 6, r: [15, 24], v: [0.4, 0.95], kepek: ['p-tolgylevel', 'p-bukklevel', 'tolgylevel'], sz: ['#b45309', '#c2410c', '#92400e', '#78350f'] }, { f: 'bokeh', n: 10, r: [12, 34], v: [-0.04, -0.12], sz: ['#ffb067', '#ffd29a'] }], fg: [] },
   };
   // Minden esemény saját képet és saját lényeket kap
   TEMA.mothersday = Object.assign({}, TEMA.spring, { a: '#c2185b', b: '#f48fb1', c: '#fff7fa', nev: 'Anyák napja', kep: 'mothersday',
-    lakok: { ul: ['tulipan', 'gyongyvirag'], repul: ['pillango', 'citromlepke'] } });
+    lakok: { ul: ['tulipan', 'tulipan', 'gyongyvirag', 'tulipan-2', 'tulipan-3', 'nefelejcs'], repul: ['pillango', 'citromlepke'] } });
   TEMA.pentecost = Object.assign({}, TEMA.spring, { a: '#c0392b', b: '#f4c542', c: '#fffaf5', nev: 'Pünkösd', kep: 'pentecost',
     bg: [{ f: 'petal', n: 9, r: [11, 17], v: [0.35, 0.85], kepek: ['p-rozsaszirom', 'p-cseresznyeszirom'], sz: ['#e75480', '#f7a1c4', '#ffffff'] }, { f: 'bokeh', n: 10, r: [16, 40], v: [-0.05, -0.12], sz: ['#fff3c4', '#ffffff'] }],
-    lakok: { ul: ['bazsarozsa'], repul: ['galamb'] } });
+    lakok: { ul: ['bazsarozsa', 'rozsa', 'pipacs', 'bodza', 'bazsarozsa-2', 'vadrozsa'], repul: ['galamb', 'pillango'] } });
   TEMA.aug20 = Object.assign({}, TEMA.march15, { nev: 'Augusztus 20.', kep: 'aug20', tartalek: 'summer', tuzijatek: true, tuzSzin: ['#ce2939', '#ffffff', '#4caf50', '#ffd27a'],
     lakok: { ul: ['kenyer', 'kokarda'], repul: [] } });
   TEMA.oct23 = Object.assign({}, TEMA.march15, { nev: 'Október 23.', kep: 'oct23', tartalek: 'autumn', c: '#f9f8f6',
@@ -205,6 +205,20 @@
     // nap/hold kapcsoló – a Kell Egy Sofőr / omtg.hu „sky-switch” portja (Ágoston Zoltán)
     '.rcx-sky-hely{position:relative;display:block;width:76px;height:40px;flex-shrink:0}',
     '.rcx-sky-lebeg{position:fixed;right:16px;top:16px;z-index:1000}',
+    // animáció ki-be kapcsoló a nappal/éjjel gomb mellett
+    '.rcx-mozgas{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex-shrink:0;margin-right:8px;padding:0;border:1px solid rgba(15,23,42,.12);border-radius:999px;background:rgba(255,255,255,.85);color:#334155;cursor:pointer;transition:background .3s,color .3s,box-shadow .3s;box-shadow:0 2px 8px rgba(15,23,42,.08)}',
+    '.rcx-mozgas:hover{box-shadow:0 4px 14px rgba(15,23,42,.16)}',
+    '.rcx-mozgas svg{width:20px;height:20px}',
+    '.rcx-mozgas .rcx-mozgas-vonal{opacity:0;transition:opacity .25s}',
+    '.rcx-mozgas[aria-pressed="false"]{color:#94a3b8}',
+    '.rcx-mozgas[aria-pressed="false"] .rcx-mozgas-vonal{opacity:1}',
+    '.rcx-mozgas[aria-pressed="true"] .rcx-mozgas-szikra{animation:rcxSzikra 2.4s ease-in-out infinite}',
+    '@keyframes rcxSzikra{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.8);opacity:.7}}',
+    'html[data-napszak="ejjel"] .rcx-mozgas{background:rgba(15,23,42,.7);border-color:rgba(255,255,255,.18);color:#fde68a}',
+    'html[data-napszak="ejjel"] .rcx-mozgas[aria-pressed="false"]{color:#64748b}',
+    '.rcx-mozgas-lebeg{position:fixed;left:auto;right:100px;top:16px;z-index:1000}',
+    '@media(max-width:420px){.rcx-mozgas{width:34px;height:34px;margin-right:6px}.rcx-mozgas svg{width:17px;height:17px}}',
+    'html.rcx-teszt .rcx-mozgas-lebeg{top:auto;bottom:22px;right:168px}',
     'html.rcx-teszt .rcx-sky-lebeg{top:auto;bottom:22px;right:84px}',
     '.rcx-sky{--pad:4px;position:relative;display:block;width:76px;height:40px;padding:0;border:0;border-radius:999px;cursor:pointer;background:transparent}',
     '.rcx-sky:focus-visible{outline:2px solid #f6b139;outline-offset:3px}',
@@ -543,17 +557,21 @@
   // repul: lepke = felülnézeti szárnycsukás | madar = oldalnézeti szárnycsapás | rovar = zümmögő, cikázó
   // irany: a fotó merre néz (1 = jobbra, -1 = balra)
   var LAKO = {
-    vorosbegy: { w: 60, tip: 'ul', madar: 1, repul: 'madar', csapas: 9, kell: ['-r1', '-r2'] }, sufi: { w: 58, tip: 'ul', madar: 1, repul: 'madar', csapas: 8, kell: ['-r1', '-r2'] }, cinege: { w: 52, tip: 'ul', madar: 1, repul: 'madar', csapas: 10, kell: ['-r1', '-r2'] },
+    vorosbegy: { w: 60, tip: 'ul', madar: 1, repul: 'madar', csapas: 4.6, kell: ['-r1', '-r2'] }, sufi: { w: 58, tip: 'ul', madar: 1, repul: 'madar', csapas: 4.2, kell: ['-r1', '-r2'] }, cinege: { w: 52, tip: 'ul', madar: 1, repul: 'madar', csapas: 5, kell: ['-r1', '-r2'] },
     katica: { w: 38, tip: 'ul', maszik: 1, kell: ['-r1', '-r2'] }, pillango: { w: 58, tip: 'ul', repul: 'lepke' }, citromlepke: { w: 52, tip: 'ul', repul: 'lepke' },
-    meh: { w: 36, tip: 'ul', repul: 'rovar' }, szitakoto: { w: 76, tip: 'ul', repul: 'rovar' },
+    meh: { w: 36, tip: 'ul', repul: 'rovar', kell: ['-r1', '-r2'] }, szitakoto: { w: 76, tip: 'ul', repul: 'rovar', kell: ['-r1', '-r2'] },
     mokus: { w: 92, tip: 'futo', seb: 300, ugras: 12, kocka: 1, kell: ['-f1', '-f2'] }, sun: { w: 66, tip: 'futo', seb: 48, ugras: 1.2, kocka: 1 },
     nyuszi: { w: 104, tip: 'futo', seb: 220, ugras: 16, kocka: 1 }, malac: { w: 58, tip: 'targy' }, lohere: { w: 38, tip: 'targy', ring: 1 },
     tojas: { w: 34, tip: 'targy' }, mikulassapka: { w: 78, tip: 'sarok', par: 'csizma' }, csizma: { w: 40, tip: 'log' },
-    gomb: { w: 34, tip: 'log' }, rozsa: { w: 54, tip: 'targy', ring: 1 }, tulipan: { w: 40, tip: 'targy', ring: 1 },
-    gyongyvirag: { w: 50, tip: 'targy', ring: 1 }, bazsarozsa: { w: 60, tip: 'targy', ring: 1 }, kokarda: { w: 44, tip: 'log' },
+    gomb: { w: 34, tip: 'log' }, rozsa: { w: 54, tip: 'virag', szinek: [0, -18, 300] }, tulipan: { w: 40, tip: 'virag', szinek: [0, 35, 55, 300, 320, 270, 200] },
+    gyongyvirag: { w: 50, tip: 'virag' }, bazsarozsa: { w: 60, tip: 'virag', szinek: [0, -20, 20, 330] }, kokarda: { w: 44, tip: 'log' },
     kenyer: { w: 66, tip: 'targy' }, gyertya: { w: 30, tip: 'targy' }, tok: { w: 62, tip: 'targy' }, pok: { w: 30, tip: 'log', fonal: 1 },
     juharlevel: { w: 44, tip: 'targy', level: 1 }, tolgylevel: { w: 40, tip: 'targy', level: 1 },
-    galamb: { w: 84, repul: 'madar', csapas: 5.5 }, denever: { w: 66, repul: 'madar', csapas: 9 },
+    galamb: { w: 84, repul: 'madar', csapas: 3.2, kell: ['-r1', '-r2'] }, denever: { w: 66, repul: 'madar', csapas: 5.5, kell: ['-r1', '-r2'] },
+    // fejjel lefelé lógó denevér a kártya alján, sűrű pókháló két doboz között (képek a következő generálásból)
+    'denever-log': { w: 46, tip: 'fejjel' }, pokhalo: { w: 150, tip: 'halo' },
+    'tulipan-2': { w: 42, tip: 'virag', szinek: [0, 40, 300] }, 'tulipan-3': { w: 44, tip: 'virag', szinek: [0, 330, 30] }, nefelejcs: { w: 46, tip: 'virag' },
+    pipacs: { w: 46, tip: 'virag' }, bodza: { w: 56, tip: 'virag' }, 'bazsarozsa-2': { w: 58, tip: 'virag', szinek: [0, 20] }, vadrozsa: { w: 48, tip: 'virag', szinek: [0, -15] },
     boszorkany: { w: 120, repul: 'sepru' },
   };
   function lakoUrl(nev) { return ALAP + 'assets/img/season/lako-' + nev + '.webp'; }
@@ -641,7 +659,7 @@
     function repul(hova, ms, sk1, tav1, kesz) {
       var x0 = S.x, y0 = S.y, sk0 = S.sk, tav0 = S.tav, ivm = Math.min(160, Math.hypot(hova.x - x0, hova.y - y0) * 0.35);
       S.irany = hova.x >= x0 ? 1 : -1; repulKep(true);
-      var csapF = lepke ? 7 : d.maszik ? 14 : 8.5;
+      var csapF = lepke ? 6 : d.maszik ? 7 : (d.csapas || 5);
       lejatsz(ms, function (p) {
         var e = konnyit(p);
         S.x = x0 + (hova.x - x0) * e; S.y = y0 + (hova.y - y0) * e - Math.sin(e * Math.PI) * ivm;
@@ -750,6 +768,66 @@
     return inga;
   }
 
+  // Virág: nem pottyan, hanem a doboz pereméből halványan kinő (alulról felfelé nyúlik), ring a szélben,
+  // majd elhalványodva eltűnik. Fajta- és formabeli változatosság: színárnyalat, méret, karcsúság, tükrözés.
+  function virag(el, nev) {
+    var d = LAKO[nev], mobil = window.innerWidth < 700, w = Math.round(d.w * (mobil ? 0.8 : 1) * rnd(0.8, 1.25)), h = Math.round(w * arany(nev) * rnd(0.85, 1.2));
+    var r = dokRect(el), x = r.x + rnd(0.1, 0.9) * r.w, y = r.y + 4;
+    var doboz = document.createElement('div'); doboz.className = 'rcx-lako';
+    doboz.style.cssText += 'left:' + (x - w / 2) + 'px;top:' + (y - h) + 'px;width:' + w + 'px;height:' + h + 'px;transform-origin:50% 100%';
+    var img = kepElem(nev, w); doboz.appendChild(img); lakoReteg().appendChild(doboz);
+    var szin = d.szinek ? valaszt(d.szinek) : 0, tk = Math.random() < 0.5 ? -1 : 1;
+    img.style.transform = 'scaleX(' + tk + ')';
+    img.style.filter = 'hue-rotate(' + szin + 'deg) saturate(' + rnd(0.9, 1.15).toFixed(2) + ') brightness(' + rnd(0.95, 1.06).toFixed(2) + ')';
+    var dol = rnd(-6, 6), elet = true, t0 = performance.now(), mag = zajMag();
+    lefoglal(el, 18000);
+    lejatsz(rnd(1800, 2600), function (p) {
+      var e = kiFut(p);
+      doboz.style.transform = 'rotate(' + (dol * e).toFixed(2) + 'deg) scale(' + (0.55 + 0.45 * e).toFixed(3) + ',' + e.toFixed(3) + ')';
+      doboz.style.opacity = Math.min(1, p * 1.6).toFixed(2);
+    }, function () {
+      (function ring(most) {
+        if (!elet || !doboz.isConnected) return;
+        doboz.style.transform = 'rotate(' + (dol + zaj((most - t0) / 1000, mag) * 3.5).toFixed(2) + 'deg)';
+        requestAnimationFrame(ring);
+      })(t0);
+      setTimeout(function () { elet = false; lejatsz(1800, function (p) { doboz.style.opacity = (1 - p).toFixed(2); }, function () { doboz.remove(); }); }, rnd(8000, 13000));
+    });
+  }
+
+  // Fejjel lefelé lógó denevér a kártya alján: felhalványul, alig leng, néha kicsit kinyújtja a szárnyát, majd eltűnik.
+  function fejjel(el, nev) {
+    var d = LAKO[nev], w = Math.round(d.w * (window.innerWidth < 700 ? 0.8 : 1) * rnd(0.9, 1.1)), h = Math.round(w * arany(nev));
+    var r = dokRect(el), x = r.x + rnd(0.15, 0.85) * r.w, y = r.y + r.h - 3;
+    var doboz = document.createElement('div'); doboz.className = 'rcx-lako';
+    doboz.style.cssText += 'left:' + (x - w / 2) + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px;transform-origin:50% 0';
+    var img = kepElem(nev, w); doboz.appendChild(img); lakoReteg().appendChild(doboz);
+    var elet = true, t0 = performance.now(), mag = zajMag();
+    lefoglal(el, 18000);
+    (function leng(most) {
+      if (!elet || !doboz.isConnected) return;
+      var t = (most - t0) / 1000;
+      doboz.style.transform = 'rotate(' + (zaj(t * 0.5, mag) * 3).toFixed(2) + 'deg)';
+      doboz.style.opacity = Math.min(1, t / 1.8).toFixed(2);
+      requestAnimationFrame(leng);
+    })(t0);
+    setTimeout(function () { elet = false; lejatsz(1800, function (p) { doboz.style.opacity = (1 - p).toFixed(2); }, function () { doboz.remove(); }); }, rnd(9000, 14000));
+  }
+
+  // Sűrű pókháló két egymás melletti doboz közötti résben (vagy a doboz sarkán): felhalványul, majd eltűnik.
+  function halo(el, nev) {
+    var d = LAKO[nev], r = dokRect(el), w = Math.round(d.w * (window.innerWidth < 700 ? 0.7 : 1) * rnd(0.85, 1.2)), h = Math.round(w * arany(nev));
+    var jobb = Math.random() < 0.5, x = jobb ? r.x + r.w - w * 0.35 : r.x - w * 0.65, y = r.y + rnd(0.05, 0.5) * r.h;
+    var doboz = document.createElement('div'); doboz.className = 'rcx-lako';
+    doboz.style.cssText += 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px;z-index:-1';
+    var img = kepElem(nev, w); img.style.transform = 'scaleX(' + (jobb ? 1 : -1) + ') rotate(' + rnd(-10, 10).toFixed(1) + 'deg)';
+    doboz.appendChild(img); lakoReteg().appendChild(doboz);
+    lefoglal(el, 16000);
+    lejatsz(2500, function (p) { doboz.style.opacity = (p * 0.85).toFixed(2); }, function () {
+      setTimeout(function () { lejatsz(2500, function (p) { doboz.style.opacity = (0.85 * (1 - p)).toFixed(2); }, function () { doboz.remove(); }); }, rnd(7000, 11000));
+    });
+  }
+
   // Sarokra landoló sapka (Mikulás): fentről hull, a doboz/gomb sarkán megpihen, kifelé billenve;
   // alatta, a doboz alján egy kis csizma lóg és lengedezik.
   function sarok(el, nev) {
@@ -844,15 +922,24 @@
     });
   }
 
+  // bogarak (katica, méh, szitakötő, lepke): egy fajtából egyszerre egy, összesen legfeljebb kettő az oldalon
+  var BOGAR = ['katica', 'meh', 'szitakoto', 'pillango', 'citromlepke'];
+  function bogarHely(nev) {
+    if (BOGAR.indexOf(nev) < 0) return true;
+    var van = Array.prototype.map.call(document.querySelectorAll('.rcx-lako img, .rcx-repulo img'), function (i) { var m = (i.getAttribute('src') || '').match(/lako-([a-z]+)/); return m && m[1]; })
+      .filter(function (n) { return BOGAR.indexOf(n) >= 0; });
+    return van.indexOf(nev) < 0 && van.length < 2;
+  }
   function ulLetrehoz() {
     var t = aktivLakok; if (!t) return;
     var nevek = elerheto(t.ul); if (!nevek.length) return;
     if (document.querySelectorAll('.rcx-lako').length >= (window.innerWidth < 700 ? 1 : 3)) return;
     var nev = valaszt(nevek), d = LAKO[nev];
     if (document.querySelectorAll('.rcx-lako img[src*="lako-' + nev + '"]').length >= 2) return; // egyfajtából legfeljebb kettő
+    if (!bogarHely(nev)) return;
     var celok = lathatoCelok(d.tip === 'futo' ? Math.max(200, d.w * 3) : d.tip === 'sarok' ? 90 : 60); if (!celok.length) return;
     var el = valaszt(celok);
-    ({ ul: ul, targy: targy, log: log, sarok: sarok, futo: futoLeny }[d.tip] || ul)(el, nev);
+    ({ ul: ul, targy: targy, log: log, sarok: sarok, futo: futoLeny, virag: virag, fejjel: fejjel, halo: halo }[d.tip] || ul)(el, nev);
   }
 
   // Átrepülő lény: sima, véletlenszerű pályán (zajból számolt ív), a menetirányba néz;
@@ -864,6 +951,7 @@
     if (document.querySelectorAll('.rcx-repulo').length >= 2) return;
     var nev = valaszt(nevek), d = LAKO[nev], W = window.innerWidth, H = window.innerHeight, fajta = d.repul;
     if (nev === 'boszorkany' && document.querySelector('.rcx-repulo img[src*="boszorkany"]')) return; // egyszerre egy boszorkány
+    if (!bogarHely(nev)) return;
     var w = d.w * (W < 700 ? 0.75 : 1), doboz = document.createElement('div'); doboz.className = 'rcx-repulo';
     doboz.style.width = w + 'px'; doboz.style.height = Math.round(w * arany(nev)) + 'px';
     var img = kepElem(nev, w); doboz.appendChild(img); document.body.appendChild(doboz);
@@ -879,22 +967,24 @@
       var t = (most - t0) / 1000, dt = Math.min(0.05, (most - elozo) / 1000); elozo = most;
       var x = (balrol ? -w : W + w) + irany0 * seb * t + zaj(t, zx) * ax;
       var y = y0 + zaj(t, zy) * ay;
-      if (fajta === 'rovar') { x += Math.sin(t * 23) * 2.5; y += Math.sin(t * 31) * 2; }
+      
       // menetirány: a vízszintes elmozdulás előjele, simított fordulással
       if (regiX !== null && Math.abs(x - regiX) > 0.4) nez += ((x > regiX ? 1 : -1) - nez) * Math.min(1, dt * 7);
       regiX = x;
       // szárnymozgás: csapkodás és siklás/vitorlázás váltakozva
       if (most > kovValt) { sikl = fajta !== 'rovar' && Math.random() < (fajta === 'madar' ? 0.4 : 0.3); kovValt = most + (sikl ? rnd(500, 1300) : rnd(1400, 3200)); }
       var frek = fajta === 'lepke' ? 7 : fajta === 'madar' ? (d.csapas || 6) : fajta === 'sepru' ? 0 : 0;
-      csapSeb += ((sikl ? 0 : 1) - csapSeb) * Math.min(1, dt * 5);
+      csapSeb += ((sikl ? 0 : 1) - csapSeb) * Math.min(1, dt * 8);
       fazis += dt * frek * 6.28 * Math.max(0.15, csapSeb);
       var sx = 1, sy = 1, bob = 0, dol = 0;
       if (fajta === 'lepke') { sx = sikl ? 0.95 : 0.22 + 0.78 * Math.abs(Math.cos(fazis)); bob = Math.sin(fazis) * 4 * csapSeb; }
       else if (fajta === 'madar') {
-        var c = Math.cos(fazis); bob = Math.sin(fazis) * 5 * csapSeb; dol = -Math.cos(t * 1.3) * 6;
-        if (kockak) { var u = (sikl && csapSeb < 0.3) || c > 0 ? kockak[0] : kockak[1]; if (img.src !== u) img.src = u; } // valódi szárnycsapás képkockákkal
-        else sy = 1 - (1 - c) * 0.17 * csapSeb;
+        // valódi szárnycsapás képkockákkal (fent / lent); siklásnál kitárt, nyugodt szárny, se rezgés, se billegés
+        var c = Math.cos(fazis), csapol = csapSeb > 0.35;
+        bob = csapol ? Math.sin(fazis) * 3 * csapSeb : 0; dol = -Math.cos(t * 0.9) * 4;
+        if (kockak) { var u = !csapol ? kockak[0] : (c > 0 ? kockak[0] : kockak[1]); if (img.src !== u) img.src = u; }
       }
+      else if (fajta === 'rovar' && kockak) { var u2 = Math.sin(t * 2 * Math.PI * 9) > 0 ? kockak[0] : kockak[1]; if (img.src !== u2) img.src = u2; }
       else if (fajta === 'sepru') { bob = Math.sin(t * 2.4) * 6; dol = Math.sin(t * 1.1) * 7; }
       // mélység: lassan változik; közel előre, távol a dobozok mögé
       var m = 0.5 + 0.5 * zaj(t * 0.6, zm), sk = 0.45 + m * 1.05;
@@ -943,7 +1033,7 @@
       window.addEventListener('resize', function () { meretez(); });
       document.addEventListener('visibilitychange', function () {
         if (document.hidden && futo) { cancelAnimationFrame(futo); futo = null; }
-        else if (!document.hidden && aktivTema && !futo && allapot.anim) futo = requestAnimationFrame(ciklus);
+        else if (!document.hidden && aktivTema && !futo && allapot.anim && animBe) futo = requestAnimationFrame(ciklus);
       });
     }
     hatter.c.style.display = elo.c.style.display = ki ? 'none' : '';
@@ -975,6 +1065,8 @@
     else if (q) { allapot.event = q; }
   }
 
+  var ANIM_KULCS = 'rcx-anim', animBe = true;
+  try { animBe = localStorage.getItem(ANIM_KULCS) !== 'ki'; } catch (e) {}
   function alkalmaz() {
     var most = new Date();
     var s = allapot.season === 'auto' ? evszak(most) : allapot.season;
@@ -985,8 +1077,9 @@
     // Az ünnep témája felülírja az évszakét (színek, minta, dekoráció, animáció)
     var kulcs = e && TEMA[e.id] ? e.id : s;
     temaAlkalmaz(kulcs);
-    animacio(allapot.anim ? kulcs : null);
-    lakokIndit(allapot.anim ? kulcs : null);
+    var mozog = allapot.anim && animBe; // a háttérkép marad, csak a mozgás áll le
+    animacio(mozog ? kulcs : null);
+    lakokIndit(mozog ? kulcs : null);
     var udv = document.querySelector('.rcx-udv');
     if (e && sessionStorage.getItem('rcx-udv-zarva') !== e.id) {
       if (!udv) {
@@ -1107,6 +1200,29 @@
     setInterval(function () { if (napszakValasztas === 'auto') napszakAlkalmaz(true); }, 60000);
   }
 
+  // Animáció kapcsoló: a nappal/éjjel gomb mellett; a választást a böngésző megjegyzi
+  function animGomb() {
+    var sky = document.querySelector('.rcx-sky-hely');
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'rcx-mozgas' + (sky && sky.classList.contains('rcx-sky-lebeg') ? ' rcx-mozgas-lebeg' : '');
+    b.setAttribute('aria-label', T('Animációk be- és kikapcsolása')); b.title = T('Animációk be- és kikapcsolása');
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<g class="rcx-mozgas-szikra" style="transform-origin:12px 12px"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></g>' +
+      '<path class="rcx-mozgas-vonal" d="M4 4l16 16"/></svg>';
+    function frissit() { b.setAttribute('aria-pressed', animBe ? 'true' : 'false'); }
+    frissit();
+    b.onclick = function () {
+      animBe = !animBe; frissit();
+      try { localStorage.setItem(ANIM_KULCS, animBe ? 'be' : 'ki'); } catch (e) {}
+      alkalmaz();
+    };
+    if (sky && !sky.classList.contains('rcx-sky-lebeg')) {
+      var tarto = sky.parentNode; // a fejlécben: a gomb a kapcsoló elé kerül, egy sorban
+      if (tarto && tarto.hasAttribute('data-rcx-sky')) { tarto.style.display = 'inline-flex'; tarto.style.alignItems = 'center'; tarto.insertBefore(b, sky); return; }
+      sky.parentNode.insertBefore(b, sky); return;
+    }
+    document.body.appendChild(b);
+  }
+
   function valtoGomb() {
     var dob = document.createElement('div');
     dob.className = 'rcx-valto';
@@ -1125,6 +1241,7 @@
     for (var li = 0; li < 2; li++) { var l = document.createElement('div'); l.className = 'rcx-lampa rcx-lampa' + li; l.setAttribute('aria-hidden', 'true'); fatyol.after(l); }
     var csillag = document.createElement('div'); csillag.className = 'rcx-csillagok'; csillag.setAttribute('aria-hidden', 'true'); fatyol.after(csillag);
     napGomb();
+    animGomb();
     if (KAPCSOLO) { document.documentElement.classList.add('rcx-teszt'); valtoGomb(); }
     napszakAlkalmaz(false);
     alkalmaz();

@@ -4,6 +4,15 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 és minden alverzió mellé rövid leírás kerül arról, melyik módosítási feladathoz tartozik.
 A verzió, az ág és a commit a footerben is látszik.
 
+## v1.18.0 – Animáció kapcsoló, valódi csapkodás, kinövő virágok
+- Animáció ki-be kapcsoló a nappal/éjjel gomb mellett: a háttérkép marad, csak a mozgás áll le; a böngésző megjegyzi (élesen is).
+- Madarak: lassabb, valódi szárnycsapás (fent/lent képkocka), közben siklás kitárt szárnnyal – siklásnál nincs rezgés, billegés.
+- Katica: lassabb, jól látható szárnycsapás repülés közben.
+- Galamb, denevér, méh, szitakötő: amíg nincs saját szárnycsapás-képkockájuk, nem jelennek meg (rázkódás helyett).
+- Bogarak: egy fajtából egyszerre egy, összesen legfeljebb kettő.
+- Virágok (anyák napja, pünkösd, Valentin): nem pottyannak, hanem halványan kinőnek a doboz pereméből, ringanak, majd elhalványulnak; szín-, méret- és formaváltozatok.
+- Előkészítve (képek a következő generálásban): fejjel lefelé lógó denevér a kártyák alján, halványuló pókháló a dobozok között, további tulipán- és pünkösdi virágfajták.
+
 ## v1.17.1 – Saját éjszakai hátterek (1. adag)
 - Tél, karácsony, ősz és tavasz: saját éjszakai kép (hold, csillagok, meleg lámpafények) a sötétített nappali helyett. A többi téma éjszakai képe a következő generálásban.
 
