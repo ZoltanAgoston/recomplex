@@ -4,6 +4,9 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 és minden alverzió mellé rövid leírás kerül arról, melyik módosítási feladathoz tartozik.
 A verzió, az ág és a commit a footerben is látszik.
 
+## v1.17.1 – Saját éjszakai hátterek (1. adag)
+- Tél, karácsony, ősz és tavasz: saját éjszakai kép (hold, csillagok, meleg lámpafények) a sötétített nappali helyett. A többi téma éjszakai képe a következő generálásban.
+
 ## v1.17.0 – Valódi szárnycsapás, futó mókus, oldalnézetes katica, aug. 20 / okt. 23 háttér
 - Madarak (vörösbegy, cinege, süvöltő): ág nélkül, a doboz tetején állnak; repülés közben valódi szárny fent / lent képkockák váltakoznak. Télen és karácsonykor újra repülnek át a képen.
 - Katica: oldalnézetből mászik a doboz tetején; repüléskor kinyitja a fedőszárnyát és csapkod.
