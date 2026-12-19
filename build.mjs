@@ -57,7 +57,7 @@ copyDir(path.join(ROOT, 'assets', 'img'), path.join(DIST, 'assets', 'img'));
    Csak egy "Hamarosan" oldal készül, a teljes oldal nem kerül ki élesre. */
 if (process.argv.includes('--coming-soon')) {
   fs.copyFileSync(path.join(ROOT, 'assets', 'img', 'original-emblem.png'), path.join(DIST, 'favicon.png'));
-  // Négy nyelv: / (magyar), /en/, /de/, /es/
+  // Öt nyelv: / (magyar), /en/, /de/, /es/, /ro/
   for (const lang of CS_LANGS) {
     write(path.join(DIST, csPath(lang).slice(1), 'index.html'), renderComingSoon(site, lang));
   }
@@ -75,8 +75,8 @@ const oldalak = [
   [path.join('legal', 'index.html'), (st, base) => renderLegal(st, { base, path: '/legal/' }), '/legal/'],
 ];
 
-// Departify hivatalos oldalának nyelvi útvonalai (németnek nincs, oda az angol megy)
-const DEP = { hu: 'https://www.departify.app/hu', en: 'https://www.departify.app/en', de: 'https://www.departify.app/en', es: 'https://www.departify.app/' };
+// Departify hivatalos oldalának nyelvi útvonalai (németnek és románnak nincs, oda az angol megy)
+const DEP = { hu: 'https://www.departify.app/hu', en: 'https://www.departify.app/en', de: 'https://www.departify.app/en', es: 'https://www.departify.app/', ro: 'https://www.departify.app/en' };
 
 const hianyzik = {};
 for (const nyelv of NYELVEK) {

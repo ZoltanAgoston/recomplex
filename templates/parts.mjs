@@ -1,7 +1,7 @@
 import { esc, attr } from '../lib/html.mjs';
 import { NYELVEK, NYELV_NEV } from '../lib/i18n.mjs';
 
-// Nyelvi előtag: magyar a gyökérben, a többi /en/, /de/, /es/ alatt
+// Nyelvi előtag: magyar a gyökérben, a többi /en/, /de/, /es/, /ro/ alatt
 const elotag = (l) => (l && l !== 'hu' ? l + '/' : '');
 
 const colorMap = {

@@ -12,11 +12,11 @@ const ikonSzin = {
 };
 
 /* Nyelvek: magyar a gyökérben (/), a többi saját útvonalon. */
-export const CS_LANGS = ['hu', 'en', 'de', 'es'];
+export const CS_LANGS = ['hu', 'en', 'de', 'es', 'ro'];
 export const csPath = (lang) => (lang === 'hu' ? '/' : `/${lang}/`);
 
 // departify.app nyelvi útvonalai (német nincs, ott az angolt használjuk)
-const DEP_URL = { hu: 'https://www.departify.app/hu', en: 'https://www.departify.app/en', de: 'https://www.departify.app/en', es: 'https://www.departify.app/' };
+const DEP_URL = { hu: 'https://www.departify.app/hu', en: 'https://www.departify.app/en', de: 'https://www.departify.app/en', es: 'https://www.departify.app/', ro: 'https://www.departify.app/en' };
 
 const T = {
   hu: { label: 'Magyar', badge: 'HAMAROSAN', title: 'ReComplex Kft. | Hamarosan',
@@ -55,6 +55,15 @@ const T = {
     depMore: 'departify.app ↗', ask: '¿Tienes alguna pregunta o quieres ser el primero en enterarte?',
     legal: 'ReComplex Kft. · Dunaszeg, Hungría', dev: 'desarrollo web',
     subs: { removepain: 'Fisioterapia', renter: 'Alquiler de espacios y equipos' } },
+  ro: { label: 'Română', badge: 'ÎN CURÂND', title: 'ReComplex Kft. | În curând',
+    desc: 'Noul nostru site va fi gata în curând. ReComplex – calitatea vieții, sănătate și tehnologie într-un singur loc.',
+    h1: 'Calitatea vieții. Sănătate. Tehnologie.', h1em: 'În curând, într-un singur loc.',
+    lead: 'Lucrăm la noul nostru site. În curând vom prezenta aici ecosistemul de servicii ReComplex – de la diviziile de sănătate și bunăstare până la sistemul de afaceri Departify.',
+    health: 'Sănătate și bunăstare · în curs de lansare', launch: 'Se lansează în curând · lansarea este așteptată spre sfârșitul lunii ianuarie', tech: 'Tehnologie · nouă divizie de afaceri',
+    dep: 'Software de management pentru firme mici: clienți, facturi, social media și calendar într-un singur loc, cu o echipă digitală.',
+    depMore: 'departify.app ↗', ask: 'Ai o întrebare sau vrei să afli primul?',
+    legal: 'ReComplex Kft. · Dunaszeg, Ungaria', dev: 'dezvoltare web',
+    subs: { removepain: 'Fizioterapie', renter: 'Închiriere de spații și echipamente' } },
 };
 
 export function renderComingSoon(site, lang = 'hu') {

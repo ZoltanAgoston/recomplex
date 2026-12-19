@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ro" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Informații juridice | ReComplex Kft.</title>
+  <meta name="description" content="Rezumatul informațiilor despre operatorul site-ului și al datelor de bază privind prelucrarea datelor.">
+  <link rel="canonical" href="https://recomplex.hu/ro/legal/">
+  <link rel="alternate" hreflang="hu" href="https://recomplex.hu/legal/">
+  <link rel="alternate" hreflang="en" href="https://recomplex.hu/en/legal/">
+  <link rel="alternate" hreflang="de" href="https://recomplex.hu/de/legal/">
+  <link rel="alternate" hreflang="es" href="https://recomplex.hu/es/legal/">
+  <link rel="alternate" hreflang="ro" href="https://recomplex.hu/ro/legal/">
+  <link rel="alternate" hreflang="x-default" href="https://recomplex.hu/legal/">
+  <meta property="og:title" content="Informații juridice | ReComplex Kft.">
+  <meta property="og:description" content="Rezumatul informațiilor despre operatorul site-ului și al datelor de bază privind prelucrarea datelor.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://recomplex.hu/ro/legal/">
+  <meta property="og:image" content="https://recomplex.hu/assets/img/upload-2.png">
+  <link rel="icon" href="../../assets/img/original-emblem.png?v=1.2.2" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme:{ extend:{ fontFamily:{ sans:['Inter','sans-serif'] }, colors:{ brand:{ orange:'#ff6b00', teal:'#10b981', blue:'#0284c7', violet:'#8b5cf6' } } } } }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { font-family:'Inter',sans-serif; }
+    /* Mobil: fix oldal, nincs vízszintes elcsúszás, nincs dupla koppintásos nagyítás */
+    html, body { max-width:100%; overflow-x:clip; overscroll-behavior-x:none; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    html { touch-action:pan-y; } body { touch-action:pan-y; }
+    img, video, svg { max-width:100%; }
+    h1, h2, h3 { overflow-wrap:anywhere; hyphens:auto; }
+    /* Mobil lenyíló menü: tömör, jól elváló panel (szándékosan nem üveghatású) */
+    #mobile-menu:not(.hidden) .rcx-mmenu { animation:rcxMenuBe .22s ease-out; }
+    @keyframes rcxMenuBe { from { transform:translateY(-10px); } to { transform:none; } }
+    .rcx-mmenu { background:#ffffff; border:1px solid #cbd5e1; border-radius:18px; overflow:hidden; overflow-y:auto; max-height:calc(100vh - 100px); max-height:calc(100dvh - 100px); box-shadow:0 24px 60px -12px rgba(15,23,42,.45),0 0 0 1px rgba(15,23,42,.04); }
+    .rcx-mmenu-pont { color:#1e293b; border-bottom:1px solid #eef2f7; border-radius:12px; }
+    .rcx-mmenu-pont:last-child { border-bottom:0; }
+    .rcx-mmenu-pont:active,.rcx-mmenu-pont:hover { background:#f1f5f9; }
+    .rcx-mmenu-also { background:#f1f5f9; border-top:1px solid #e2e8f0; }
+    .rcx-mmenu-csempe { background:#ffffff; border:1px solid #d5dde8; border-radius:12px; box-shadow:0 1px 2px rgba(15,23,42,.06); }
+    .rcx-mmenu-csempe:active { transform:scale(.98); }
+    .glass-light { background:rgba(255,255,255,.72); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
+    .gradient-text { background:linear-gradient(135deg,#3b82f6 0%,#8b5cf6 50%,#14b8a6 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .hero-mesh { background:radial-gradient(900px 500px at 15% 10%,rgba(59,130,246,.14),transparent 55%),radial-gradient(700px 400px at 85% 20%,rgba(139,92,246,.12),transparent 55%),radial-gradient(600px 400px at 50% 100%,rgba(20,184,166,.1),transparent 60%); }
+    /* Rétegzett, természetes árnyék minden dobozon */
+    .soft-shadow { box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 2px rgba(15,23,42,.06),0 8px 20px -8px rgba(15,23,42,.12),0 24px 48px -18px rgba(15,23,42,.18); }
+    .card-hover { transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+    .card-hover:hover { transform:translateY(-4px); box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 4px rgba(15,23,42,.06),0 28px 56px -18px rgba(15,23,42,.26); }
+    /* Apple-szerű üveghatás: áttetsző, homályosító, telítő háttér, finom fehér perem */
+    .bg-white.rounded-xl,.bg-white.rounded-2xl,.bg-white.rounded-3xl,.rounded-3xl.bg-white/40 {
+      background:rgba(255,255,255,.62)!important;
+      -webkit-backdrop-filter:blur(20px) saturate(180%); backdrop-filter:blur(20px) saturate(180%);
+      border-color:rgba(255,255,255,.75)!important;
+    }
+    @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+      .bg-white.rounded-xl,.bg-white.rounded-2xl,.bg-white.rounded-3xl { background:rgba(255,255,255,.92)!important; }
+    }
+    /* 3D kártyák (assets/js/ui.js) */
+    /* Régiós fotókártyák: átmenetes fehér szövegmező, napszaktól függetlenül olvasható */
+    .rcx-regio-szoveg { background:linear-gradient(to bottom,rgba(255,255,255,0) 0,rgba(255,255,255,.85) 44px,#fff 72px,#fff 100%); }
+    .rcx-regio:hover img { transform:scale(1.05); }
+    html[data-napszak=ejjel] .rcx-nyelv { background:rgba(15,23,42,.6); border-color:rgba(255,255,255,.18); color:#e2e8f0; }
+    html[data-napszak=ejjel] .rcx-regio-szoveg { background:linear-gradient(to bottom,rgba(255,255,255,0) 0,rgba(255,255,255,.82) 44px,rgba(255,255,255,.94) 72px,rgba(255,255,255,.94) 100%); }
+    html[data-napszak=ejjel] .rcx-regio img { filter:brightness(.82) saturate(.9); }
+    .rcx-3d { transform-style:preserve-3d; will-change:transform; transition:transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .6s ease; }
+    .rcx-3d.rcx-3d-aktiv { transition:transform .12s ease-out, box-shadow .2s ease-out; }
+    .rcx-feny { position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:2; opacity:0; transition:opacity .4s;
+      background:radial-gradient(600px circle at var(--fx,50%) var(--fy,0%),rgba(255,255,255,.35),transparent 40%); mix-blend-mode:soft-light; }
+    .rcx-3d-aktiv .rcx-feny { opacity:1; }
+    /* nem 3D dobozok: az egér alatt halvány, az évszak színét öltő ragyogás */
+    .rcx-fenyes:not(.rcx-3d).rcx-3d-aktiv .rcx-feny { animation:none; background:radial-gradient(420px circle at var(--fx,50%) var(--fy,0%),color-mix(in srgb,var(--rcx-a,#3b82f6) 18%,transparent),transparent 45%); mix-blend-mode:normal; }
+    .rcx-fenyes:not(.rcx-3d).rcx-3d-aktiv { box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 0 1px color-mix(in srgb,var(--rcx-a,#3b82f6) 25%,transparent),0 0 34px -8px color-mix(in srgb,var(--rcx-a,#3b82f6) 45%,transparent),0 24px 48px -18px rgba(15,23,42,.22); }
+    @media (prefers-reduced-motion:no-preference) {
+      .hero-mesh .rcx-3d:not(.rcx-3d-aktiv) { animation:rcxUszik 9s ease-in-out infinite; }
+      .hero-mesh .rcx-3d:nth-child(2):not(.rcx-3d-aktiv) { animation-delay:-4.5s; }
+    }
+    @keyframes rcxUszik { 0%,100% { translate:0 0; rotate:x 0deg; } 50% { translate:0 -6px; rotate:x 1.5deg; } }
+  </style>
+  <!-- Szezonális és ünnepi design réteg (assets/js/season.js) -->
+  <script>window.RCX_SEASON={switcher:true};</script>
+  <script src="../../assets/js/season.js?v=1.20.0" defer></script>
+  <script src="../../assets/js/ui.js?v=1.20.0" defer></script>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+<header class="sticky top-0 z-50 glass-light border-b border-slate-200/70">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="h-[80px] flex items-center justify-between gap-1.5 sm:gap-4">
+      <a href="../../ro/" class="flex items-center min-w-0 shrink">
+        <img src="../../assets/img/original-company-logo.png" alt="ReComplex Kft." class="block w-full max-w-[170px] sm:max-w-[248px] lg:max-w-[172px] xl:max-w-[248px] h-[56px] sm:h-[68px] object-contain object-left">
+      </a>
+      <nav class="hidden lg:flex items-center gap-2.5 xl:gap-4 text-sm"><a href="../../ro/" class="text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap">Acasă</a><div class="relative group">
+        <a href="../../ro/#szolgaltatasok" class="text-slate-600 hover:text-slate-900 transition-colors flex items-center whitespace-nowrap">Sănătate și fitness <i class="fa-solid fa-chevron-down text-[9px] ml-1"></i></a>
+        <div class="absolute left-1/2 -translate-x-1/2 top-full pt-4 hidden group-hover:block z-50">
+          <div class="w-72 bg-white rounded-2xl border border-slate-200 soft-shadow p-2"><a href="../../ro/reactive/" class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50 transition-colors">
+      <span class="w-8 h-8 rounded-lg bg-orange-50 text-orange-500 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-person-running"></i></span>
+      <span class="leading-tight"><span class="block text-sm font-semibold text-slate-800">ReActive</span><span class="block text-[10px] text-slate-400">Fitness GYM</span></span>
+    </a><a href="../../ro/removepain/" class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50 transition-colors">
+      <span class="w-8 h-8 rounded-lg bg-teal-50 text-teal-500 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-hand-holding-medical"></i></span>
+      <span class="leading-tight"><span class="block text-sm font-semibold text-slate-800">ReMovePain</span><span class="block text-[10px] text-slate-400">Fizioterapie</span></span>
+    </a><a href="../../ro/resauna/" class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50 transition-colors">
+      <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-500 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-hot-tub-person"></i></span>
+      <span class="leading-tight"><span class="block text-sm font-semibold text-slate-800">ReSauna</span><span class="block text-[10px] text-slate-400">Rooftop Sauna</span></span>
+    </a><a href="../../ro/refuel/" class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50 transition-colors">
+      <span class="w-8 h-8 rounded-lg bg-lime-50 text-lime-500 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-blender"></i></span>
+      <span class="leading-tight"><span class="block text-sm font-semibold text-slate-800">ReFuel</span><span class="block text-[10px] text-slate-400">Health Food</span></span>
+    </a><a href="../../ro/renter/" class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50 transition-colors">
+      <span class="w-8 h-8 rounded-lg bg-sky-50 text-sky-500 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-key"></i></span>
+      <span class="leading-tight"><span class="block text-sm font-semibold text-slate-800">ReNTer</span><span class="block text-[10px] text-slate-400">Închiriere de spații și echipamente</span></span>
+    </a><a href="../../ro/departify/" class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50 transition-colors">
+      <span class="w-8 h-8 rounded-lg bg-violet-50 text-violet-500 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-layer-group"></i></span>
+      <span class="leading-tight"><span class="block text-sm font-semibold text-slate-800">Departify</span><span class="block text-[10px] text-slate-400">Business OS</span></span>
+    </a></div>
+        </div>
+      </div><a href="../../ro/#technologia" class="text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap">Tehnologie</a><a href="../../ro/departify/" class="text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap">Departify</a><a href="../../ro/#rolunk" class="text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap">Despre noi</a><a href="../../ro/#kapcsolat" class="text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap">Contact</a></nav>
+      <div class="hidden lg:flex items-center gap-3">
+        <a href="mailto:hello@recomplex.hu" class="bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white text-sm font-semibold px-3 xl:px-5 py-2.5 rounded-xl shadow-lg shadow-blue-500/20 transition-all flex items-center gap-2" aria-label="Contact"><i class="fa-solid fa-envelope"></i><span class="hidden xl:inline">Contact</span></a>
+      </div>
+      <div class="relative group shrink-0 ml-auto lg:ml-0">
+        <button type="button" class="rcx-nyelv flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 px-2.5 py-2 rounded-xl border border-slate-200/80 bg-white/70" aria-label="Limbă / Language" onclick="this.nextElementSibling.classList.toggle('hidden')"><i class="fa-solid fa-globe text-[13px]"></i>RO</button>
+        <div class="hidden group-hover:block absolute right-0 top-full pt-2 z-50"><div class="w-44 bg-white rounded-xl border border-slate-200 soft-shadow p-1.5"><a hreflang="hu" href="../../legal/" class="flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 hover:bg-slate-50"><span>Magyar</span><span class="text-[10px] font-mono text-slate-400">HU</span></a><a hreflang="en" href="../../en/legal/" class="flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 hover:bg-slate-50"><span>English</span><span class="text-[10px] font-mono text-slate-400">EN</span></a><a hreflang="de" href="../../de/legal/" class="flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 hover:bg-slate-50"><span>Deutsch</span><span class="text-[10px] font-mono text-slate-400">DE</span></a><a hreflang="es" href="../../es/legal/" class="flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 hover:bg-slate-50"><span>Español</span><span class="text-[10px] font-mono text-slate-400">ES</span></a><a hreflang="ro" href="../../ro/legal/" class="flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-sm font-bold text-slate-900 bg-slate-50"><span>Română</span><span class="text-[10px] font-mono text-slate-400">RO</span></a></div></div>
+      </div>
+      <span data-rcx-sky class="shrink-0"></span>
+      <button onclick="toggleMobileMenu()" id="menu-gomb" aria-label="Meniu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden shrink-0 w-10 h-10 flex items-center justify-center rounded-xl border border-slate-300 text-slate-700 text-lg shadow-sm" style="background:#fff"><i class="fa-solid fa-bars" id="menu-icon"></i></button>
+    </div>
+    <div class="hidden md:flex items-center gap-2.5 overflow-x-auto pb-3 -mx-1 px-1"><a href="../../ro/reactive/" class="bg-white/80 hover:bg-white text-orange-600 border border-slate-200/80 rounded-2xl px-4 py-3 flex items-center gap-3 min-w-[170px] card-hover">
+      <i class="fa-solid fa-person-running text-lg text-orange-500"></i>
+      <span class="leading-tight"><span class="block text-sm font-bold">ReActive</span><span class="block text-[11px] text-slate-400">Fitness GYM</span></span>
+    </a><a href="../../ro/removepain/" class="bg-white/80 hover:bg-white text-teal-600 border border-slate-200/80 rounded-2xl px-4 py-3 flex items-center gap-3 min-w-[170px] card-hover">
+      <i class="fa-solid fa-hand-holding-medical text-lg text-teal-500"></i>
+      <span class="leading-tight"><span class="block text-sm font-bold">ReMovePain</span><span class="block text-[11px] text-slate-400">Fizioterapie</span></span>
+    </a><a href="../../ro/resauna/" class="bg-white/80 hover:bg-white text-amber-600 border border-slate-200/80 rounded-2xl px-4 py-3 flex items-center gap-3 min-w-[170px] card-hover">
+      <i class="fa-solid fa-hot-tub-person text-lg text-amber-500"></i>
+      <span class="leading-tight"><span class="block text-sm font-bold">ReSauna</span><span class="block text-[11px] text-slate-400">Rooftop Sauna</span></span>
+    </a><a href="../../ro/refuel/" class="bg-white/80 hover:bg-white text-lime-600 border border-slate-200/80 rounded-2xl px-4 py-3 flex items-center gap-3 min-w-[170px] card-hover">
+      <i class="fa-solid fa-blender text-lg text-lime-500"></i>
+      <span class="leading-tight"><span class="block text-sm font-bold">ReFuel</span><span class="block text-[11px] text-slate-400">Health Food</span></span>
+    </a><a href="../../ro/renter/" class="bg-white/80 hover:bg-white text-sky-600 border border-slate-200/80 rounded-2xl px-4 py-3 flex items-center gap-3 min-w-[170px] card-hover">
+      <i class="fa-solid fa-key text-lg text-sky-500"></i>
+      <span class="leading-tight"><span class="block text-sm font-bold">ReNTer</span><span class="block text-[11px] text-slate-400">Închiriere de spații și echipamente</span></span>
+    </a><a href="../../ro/departify/" class="bg-white/80 hover:bg-white text-violet-600 border border-slate-200/80 rounded-2xl px-4 py-3 flex items-center gap-3 min-w-[170px] card-hover">
+      <i class="fa-solid fa-layer-group text-lg text-violet-500"></i>
+      <span class="leading-tight"><span class="block text-sm font-bold">Departify</span><span class="block text-[11px] text-slate-400">Business OS</span></span>
+    </a></div>
+  </div>
+  <div id="mobile-menu-hatter" class="hidden lg:hidden absolute left-0 right-0 top-full h-[100dvh] bg-slate-900/60 z-40" onclick="toggleMobileMenu()"></div>
+  <div id="mobile-menu" class="hidden lg:hidden absolute left-0 right-0 top-full z-50 px-3 pt-2">
+    <div class="rcx-mmenu">
+      <div class="h-1 bg-gradient-to-r from-blue-600 via-violet-600 to-orange-500"></div>
+      <p class="text-[10px] font-bold tracking-[0.2em] text-slate-400 px-5 pt-4 pb-1">MENIU</p>
+      <nav class="px-2">
+        <a href="../../ro/" onclick="toggleMobileMenu()" class="rcx-mmenu-pont flex items-center justify-between px-3 py-3 text-[15px] font-semibold">Acasă<i class="fa-solid fa-chevron-right text-xs text-slate-300"></i></a><a href="../../ro/#szolgaltatasok" onclick="toggleMobileMenu()" class="rcx-mmenu-pont flex items-center justify-between px-3 py-3 text-[15px] font-semibold">Sănătate și fitness<i class="fa-solid fa-chevron-right text-xs text-slate-300"></i></a><a href="../../ro/#technologia" onclick="toggleMobileMenu()" class="rcx-mmenu-pont flex items-center justify-between px-3 py-3 text-[15px] font-semibold">Tehnologie<i class="fa-solid fa-chevron-right text-xs text-slate-300"></i></a><a href="../../ro/departify/" onclick="toggleMobileMenu()" class="rcx-mmenu-pont flex items-center justify-between px-3 py-3 text-[15px] font-semibold">Departify<i class="fa-solid fa-chevron-right text-xs text-slate-300"></i></a><a href="../../ro/#rolunk" onclick="toggleMobileMenu()" class="rcx-mmenu-pont flex items-center justify-between px-3 py-3 text-[15px] font-semibold">Despre noi<i class="fa-solid fa-chevron-right text-xs text-slate-300"></i></a><a href="../../ro/#kapcsolat" onclick="toggleMobileMenu()" class="rcx-mmenu-pont flex items-center justify-between px-3 py-3 text-[15px] font-semibold">Contact<i class="fa-solid fa-chevron-right text-xs text-slate-300"></i></a>
+      </nav>
+      <div class="rcx-mmenu-also px-4 pt-3 pb-4 mt-1">
+        <p class="text-[10px] font-bold tracking-[0.2em] text-slate-400 pb-2 px-1">SERVICII</p>
+        <div class="grid grid-cols-2 gap-2">
+          <a href="../../ro/reactive/" onclick="toggleMobileMenu()" class="rcx-mmenu-csempe flex items-center gap-2 px-3 py-2.5">
+              <i class="fa-solid fa-person-running text-orange-500"></i>
+              <span class="text-xs font-semibold text-slate-700">ReActive</span>
+            </a><a href="../../ro/removepain/" onclick="toggleMobileMenu()" class="rcx-mmenu-csempe flex items-center gap-2 px-3 py-2.5">
+              <i class="fa-solid fa-hand-holding-medical text-teal-500"></i>
+              <span class="text-xs font-semibold text-slate-700">ReMovePain</span>
+            </a><a href="../../ro/resauna/" onclick="toggleMobileMenu()" class="rcx-mmenu-csempe flex items-center gap-2 px-3 py-2.5">
+              <i class="fa-solid fa-hot-tub-person text-amber-500"></i>
+              <span class="text-xs font-semibold text-slate-700">ReSauna</span>
+            </a><a href="../../ro/refuel/" onclick="toggleMobileMenu()" class="rcx-mmenu-csempe flex items-center gap-2 px-3 py-2.5">
+              <i class="fa-solid fa-blender text-lime-500"></i>
+              <span class="text-xs font-semibold text-slate-700">ReFuel</span>
+            </a><a href="../../ro/renter/" onclick="toggleMobileMenu()" class="rcx-mmenu-csempe flex items-center gap-2 px-3 py-2.5">
+              <i class="fa-solid fa-key text-sky-500"></i>
+              <span class="text-xs font-semibold text-slate-700">ReNTer</span>
+            </a><a href="../../ro/departify/" onclick="toggleMobileMenu()" class="rcx-mmenu-csempe flex items-center gap-2 px-3 py-2.5">
+              <i class="fa-solid fa-layer-group text-violet-500"></i>
+              <span class="text-xs font-semibold text-slate-700">Departify</span>
+            </a>
+        </div>
+        <a href="mailto:hello@recomplex.hu" class="mt-3 flex items-center justify-center gap-2 w-full bg-gradient-to-r from-blue-600 to-violet-600 text-white py-3 rounded-xl font-semibold text-sm shadow-lg shadow-blue-500/25"><i class="fa-solid fa-envelope"></i>Contact</a>
+      </div>
+    </div>
+  </div>
+</header>
+<section class="hero-mesh">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
+    <div class="inline-flex items-center gap-2 bg-orange-50 border border-orange-200 px-4 py-1.5 rounded-full text-xs font-bold text-orange-600 mb-5"><i class="fa-solid fa-scale-balanced"></i> Juridic</div>
+    <h1 class="text-4xl font-black tracking-tight text-slate-900 mb-3">Informații juridice</h1>
+    <p class="text-slate-600 text-lg">Rezumatul informațiilor despre operatorul site-ului și al datelor de bază privind prelucrarea datelor.</p>
+  </div>
+</section>
+<section class="py-10 pb-16">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+    
+    <section class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 soft-shadow">
+      <h2 class="text-xl font-extrabold text-slate-900 mb-4">Operator</h2>
+      <p class="text-slate-600 text-sm leading-relaxed mb-3 last:mb-0">ReComplex Kft (Trading and Services Limited Liability)</p><p class="text-slate-600 text-sm leading-relaxed mb-3 last:mb-0">Sediu: Deák Ferenc utca 13, 9174 Dunaszeg, Ungaria</p><p class="text-slate-600 text-sm leading-relaxed mb-3 last:mb-0">Nr. de înregistrare: 0809012945 · Cod fiscal: 10702545-2-08 · Cod TVA UE: HU10702545</p><p class="text-slate-600 text-sm leading-relaxed mb-3 last:mb-0">Proprietar: Ágoston Zoltán · E-mail: hello@recomplex.hu</p>
+    </section>
+    <section class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 soft-shadow">
+      <h2 class="text-xl font-extrabold text-slate-900 mb-4">Conținut și răspundere</h2>
+      <p class="text-slate-600 text-sm leading-relaxed mb-3 last:mb-0">Informațiile de pe acest site au caracter informativ. Serviciile marcate „Deschidem în curând” / „În curs de amenajare” nu sunt încă disponibile.</p>
+    </section>
+    <section class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 soft-shadow">
+      <h2 class="text-xl font-extrabold text-slate-900 mb-4">Protecția datelor și cookie-uri</h2>
+      <p class="text-slate-600 text-sm leading-relaxed mb-3 last:mb-0">Prelucrăm date personale doar în măsura necesară, conform GDPR. Site-ul nu folosește cookie-uri de publicitate sau de profilare. Contact: hello@recomplex.hu</p>
+    </section>
+    <p class="text-slate-400 text-sm">Ultima actualizare: 28 noiembrie 2026</p>
+  </div>
+</section>
+<footer class="bg-slate-950 text-slate-400 text-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8">
+    <div class="grid gap-8 md:grid-cols-3 md:items-start">
+      <div class="flex flex-col items-center md:items-start gap-3">
+        <a href="../../ro/" class="flex items-center gap-3" aria-label="ReComplex Kft. – pagina principală">
+          <img src="../../assets/img/rcx-mark-light.png" alt="RCX" width="300" height="127" class="h-11 w-auto">
+          <span class="h-8 w-px bg-slate-700"></span>
+          <span class="text-lg font-extrabold tracking-tight text-white"><span class="text-orange-400">Re</span>Complex <span class="font-semibold text-slate-400">Kft.</span></span>
+        </a>
+        <p class="text-xs text-slate-500 text-center md:text-left max-w-xs">Calitatea vieții, sănătate și tehnologie într-un singur loc, la poarta Szigetköz.</p>
+      </div>
+      <div class="flex flex-col items-center md:items-start gap-2">
+        <p class="text-[11px] font-extrabold tracking-[0.2em] text-slate-500 mb-1">CONTACT</p>
+        <a href="mailto:hello@recomplex.hu" class="flex items-center gap-2 hover:text-white transition-colors"><i class="fa-solid fa-envelope text-orange-400 w-4"></i>hello@recomplex.hu</a>
+        <a href="tel:+36301468885" class="flex items-center gap-2 hover:text-white transition-colors"><i class="fa-solid fa-phone text-orange-400 w-4"></i>+36 30 146 8885</a>
+      </div>
+      <div class="flex flex-col items-center md:items-start gap-1 text-xs text-slate-500">
+        <p class="text-[11px] font-extrabold tracking-[0.2em] text-slate-500 mb-1">DATELE FIRMEI</p>
+        <p class="text-slate-300 font-semibold">ReComplex Kft.</p>
+        <p><i class="fa-solid fa-location-dot text-slate-600 w-4"></i>Dunaszeg</p>
+        <p>Cod fiscal: <span class="font-mono text-slate-400">10702545-2-08</span></p>
+        <p>Nr. de înregistrare: <span class="font-mono text-slate-400">08-09-012945</span></p>
+      </div>
+    </div>
+    <div class="mt-10 pt-6 border-t border-slate-800/80 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-xs text-slate-500">© 2026 ReComplex Kft. | Engineered by Ágoston Zoltán · <a href="https://omtg.hu" target="_blank" class="text-orange-400 hover:underline">OMTG</a></p>
+      <!-- Verzió, ág és commit: build közben töltődik ki (build.mjs → site.buildInfo) -->
+      <div class="flex flex-wrap items-center justify-center gap-2 text-[10px] font-mono">
+        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">VERSION:</span> <span class="text-orange-400">v1.20.0</span></span>
+        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">BRANCH:</span> <span class="text-sky-400">claude/project-thread-jz7e7l</span></span>
+        <span class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5"><span class="text-slate-500">COMMIT:</span> <span class="text-emerald-400">f392a53</span></span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleMobileMenu(){const m=document.getElementById('mobile-menu'),h=document.getElementById('mobile-menu-hatter'),g=document.getElementById('menu-gomb'),i=document.getElementById('menu-icon');const nyit=m.classList.contains('hidden');m.classList.toggle('hidden',!nyit);if(h)h.classList.toggle('hidden',!nyit);if(g)g.setAttribute('aria-expanded',nyit);document.documentElement.classList.toggle('rcx-menu-nyitva',nyit);document.body.style.overflow=nyit?'hidden':'';i.className=nyit?"fa-solid fa-xmark":"fa-solid fa-bars";}
+</script>
+</body>
+</html>
