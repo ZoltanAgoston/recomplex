@@ -4,6 +4,12 @@ Verziózás: `fő.al.javítás`. Minden commit üzenete a verzióval kezdődik (
 és minden alverzió mellé rövid leírás kerül arról, melyik módosítási feladathoz tartozik.
 A verzió, az ág és a commit a footerben is látszik.
 
+## v1.20.0 – Román nyelvű változat (/ro/)
+- A teljes oldal románul is elérhető a /ro/ útvonalon: főoldal, minden részleg aloldala, Departify és jogi oldal (i18n/ro.json, 438 szöveg, tegező hangnem).
+- Nyelvváltóban új tétel: Română (RO); hreflang és sitemap kiegészítve.
+- Hamarosan oldal román változata (/ro/), a szezonális üdvözlések és kapcsolók román szövegei (season.js).
+- A Departify hivatalos oldalának nincs román változata, ezért a román oldalról az angolra (/en) mutat.
+
 ## v1.19.0 – Valódi szárnycsapás: galamb, denevér, méh, szitakötő; lógó denevér, pókháló
 - Új oldalnézeti képkockák (szárny fent / lent, közös vásznon, a fejhez igazítva): galamb (Valentin-nap, pünkösd), denevér (Halloween), méh és szitakötő (tavasz, nyár). Eddig rejtve voltak, mert csak rezegtek.
 - Halloween: fejjel lefelé lógó denevér összecsukott szárnnyal és sűrű fehér pókháló a kártyák között.
